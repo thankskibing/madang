@@ -111,3 +111,15 @@ body.pg-new #app .hero+.card{margin-top:12px}
 /* 마당 버튼: 위(시트) 오른쪽 위, 아래(페이지) 오른쪽 아래 하단 탭 위에 붙임 */
 .yd-br{position:absolute;right:12px;bottom:16px;display:flex;flex-direction:column;gap:22px;z-index:3}
 .gfull.talking .yd-br{opacity:0;pointer-events:none}
+/* 아래 버튼 묶음: 오른쪽 간격(12px)만큼 하단 탭과도 띄움(라벨 높이 포함) */
+.yd-br{bottom:calc(12px + 18px)}
+/* 완료 같은 하단 버튼은 항상 화면 맨 아래(하단 탭 바로 위)에 고정 */
+.dc-foot{position:fixed;left:0;right:0;bottom:var(--tbh,0px);z-index:6;max-width:480px;margin:0 auto;padding:12px 20px 16px}
+.dc{padding-bottom:92px}
+/* 꾸미기 캐릭터·마당: 마당의 오른쪽 둥근 버튼과 같은 모양(44 원 + 아래 라벨). 밝은 배경이라 라벨은 진한 회색 */
+.dc-rail.l{left:auto;right:12px;top:16px;gap:22px;padding:0;background:none;box-shadow:none;border-radius:0}
+.dc-rail.l button{position:relative;width:44px;height:44px;padding:0;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.94);box-shadow:0 2px 6px rgba(25,31,40,.14);color:var(--grey500)}
+.dc-rail.l button svg.si{width:24px;height:24px}
+.dc-rail.l button span{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-size:var(--c2);font-weight:var(--w-s);line-height:1.2;color:var(--grey700)}
+.dc-rail.l button.on{background:#fff;color:var(--green);box-shadow:0 2px 6px rgba(25,31,40,.14),inset 0 0 0 2px var(--green)}
+.dc-rail.l button.on span{color:var(--grey900)}

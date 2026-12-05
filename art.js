@@ -183,7 +183,7 @@ function normLook(L){L=L||defLook;const o={};KEYS.forEach(k=>{const n=OPT[k].len
 function drawGirl(ctx,x,footY,height,look,dir,t,ph,idle){if(!A.hair.length)return;const c=compose(normLook(look),dir|0);if(!c)return;if(!REFH){const r=compose(normLook(defLook),0);REFH=r?r.height:c.height}const s=height/REFH,w=c.width*s,h=c.height*s;const bob=t?Math.abs(Math.sin(t))*height*.025:0;if(ph==null&&idle==null){ctx.drawImage(c,x-w/2,footY-h-bob,w,h);return}
   /* 코드 리깅(임시): 다리 · 팔 · 머리를 그림에서 잘라 따로 움직인다. 걸을 땐 다리를 번갈아 들고 팔을 흔들고 머리가 끄덕이고,
      서 있을 땐 머리를 천천히 갸웃하고 팔이 숨 쉬듯 살짝 흔들린다.
-     shortcut: 팔은 옷 그림에 붙어 있어 몸통과 떨어진 모양일 때만 움직인다 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
+     shortcut: 팔이 몸통에 붙은 옷은 실루엣 바깥 24%를 팔로 어림잡는다 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
   const CW=c.width,CH=c.height,hip=CH*.915,cut=CH*.93,mv=ph!=null,sw=mv?Math.sin(ph):0,L0=x-w/2,T0=footY-h,side=(dir|0)===1||(dir|0)===2,NK=c._neck||CH*.42,it=idle||0;
   if(mv){if(c._lx==null){const D=c.getContext("2d").getImageData(0,Math.floor(CH*.95),CW,1).data;let a=-1,b=0;for(let i=0;i<CW;i++)if(D[i*4+3]>128){if(a<0)a=i;b=i}c._lx=a<0?CW/2:(a+b)/2}/* 다리 가운데(옆모습 회전축) */
     const px=L0+c._lx*s;
@@ -200,12 +200,13 @@ function drawGirl(ctx,x,footY,height,look,dir,t,ph,idle){if(!A.hair.length)retur
   if(AR){const a=mv?sw*.55:Math.sin(it*1.6)*.12;for(const [sx,ex,sg] of [[0,AR.l,1],[AR.r,CW,-1]]){ctx.save();rot(a*sg,L0+(sg>0?AR.l:AR.r)*s,T0+sh*s);ctx.beginPath();ctx.rect(L0+sx*s,T0+sh*s,(ex-sx)*s,(UH-sh)*s);ctx.clip();ctx.drawImage(c,0,0,CW,UH,L0,T0,w,UH*s);ctx.restore()}}
   /* 머리: 목을 축으로 끄덕 · 갸웃 */
   ctx.restore()}
-/* 팔이 몸통과 떨어져 있는지: 가슴 아래 한 줄에서 가운데 덩어리(몸통) 좌우에 다른 덩어리(팔)가 있으면 그 경계를 돌려준다 */
+/* 팔 경계: 팔이 몸통과 떨어져 있으면 그 경계, 붙어 있으면 실루엣 바깥 24%.
+   팔이 몸통과 떨어져 있는지: 가슴 아래 한 줄에서 가운데 덩어리(몸통) 좌우에 다른 덩어리(팔)가 있으면 그 경계를 돌려준다 */
 function armOf(c,NK,hip){try{const y=Math.round(NK+(hip-NK)*.38),W=c.width,D=c.getContext("2d").getImageData(0,y,W,1).data,runs=[];let a=-1;
   for(let i=0;i<=W;i++){const on=i<W&&D[i*4+3]>128;if(on&&a<0)a=i;if(!on&&a>=0){runs.push([a,i]);a=-1}}
   const mid=W/2,core=runs.find(([p,q])=>p<=mid&&q>=mid)||runs.sort((u,v)=>Math.abs((u[0]+u[1])/2-mid)-Math.abs((v[0]+v[1])/2-mid))[0];if(!core)return null;
   const left=runs.some(([p,q])=>q<core[0]&&q-p>W*.03),right=runs.some(([p,q])=>p>core[1]&&q-p>W*.03);
-  return left&&right?{l:core[0]-1,r:core[1]+1}:null}catch(e){return null}}
+  if(left&&right)return {l:core[0]-1,r:core[1]+1};const x0=runs.reduce((m,[p])=>Math.min(m,p),W),x1=runs.reduce((m,[,q])=>Math.max(m,q),0),aw=(x1-x0)*.24;return x1-x0>W*.2?{l:x0+aw,r:x1-aw}:null}catch(e){return null}}
 A.ready=Promise.all(Object.entries(SRC).map(([k,s])=>loadImg(s).then(i=>[k,i]))).then(list=>{const I=Object.fromEntries(list);
   FL_ORDER.forEach((names,si)=>{const cells=blobs(keyed(I["fl"+(si+1)],false),4,3);names.forEach((n,i)=>{if(cells[i])A.fl[n]=cells[i]})});
   const ic=blobs(unwhite(keyed(I.icons,false)),4,4);

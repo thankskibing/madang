@@ -212,15 +212,17 @@ function scene(cv,o){
       tag(x,y,pp.me?"나":short(pp.name||(pp.host?"마당 주인":"이웃")),!!pp.me)}}));
     if(IMG.pets)PETS.forEach(p=>items.push({y:p.y,d:()=>{const [x,y]=P(p.x,p.y),ph=p.moving?Math.abs(Math.sin(now/110)):0,[r,col]=PET_KINDS[p.k];
       shadow(x,y,.6);const cell=IMG.pets.cells[r][col];
-      /* 코드 리깅(임시): 3/4 옆모습(머리 왼쪽, 엉덩이 오른쪽). 다리 띠는 앞 · 뒤 반쪽을 엉덩이 축으로 번갈아 흔들고,
+      /* 코드 리깅(임시): 3/4 옆모습(머리 왼쪽, 엉덩이 오른쪽). 앞다리 묶음 · 뒷다리 묶음을 각각 통째로 번갈아 흔들고,
          꼬리는 움직이지 않음(사용자 요청), 귀(왼쪽 맨 위)는 가끔 쫑긋. 몸은 걸음마다 통통 튄다.
          shortcut: 꼬리 · 귀 위치는 그림 칸 비율로 어림잡음 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
-      const s=K*.045/cell.h,mv=p.moving,sw=mv?Math.sin(now/110):0,lg=cell.h*.74,cut=mv?cell.h*.83:cell.h,hop=Math.abs(sw)*cell.h*.05*s,
+      const s=K*.045/cell.h,mv=p.moving,sw=mv?Math.sin(now/110):0,lg=cell.h*.74,cut=mv?cell.h*.78:cell.h,hop=Math.abs(sw)*cell.h*.05*s,
         seed=(p.k*7.3)%6.28,ear=Math.pow(Math.max(0,Math.sin(now/520+seed)),12)*.22,
         EX1=cell.w*.5,EY1=cell.h*.2,img=(sx,sy,sw2,sh2)=>c.drawImage(cell.canvas,sx,sy,sw2,sh2,sx*s,sy*s,sw2*s,sh2*s);
       c.save();c.translate(Math.round(x),Math.round(y));if(p.face===1)c.scale(-1,1);c.translate(-cell.ox*s,-cell.oy*s);
-      if(mv)for(const k of [1,0]){const px=(k?.7:.3)*cell.w*s,py=lg*s,sx=k?cell.w*.44:0,bw=cell.w*.56;c.save();c.translate(px,py-hop*.4);c.rotate((k?-1:1)*sw*.55);c.translate(-px,-py);
-        img(sx,lg,bw,cell.h-lg);c.restore()}/* 두 반쪽을 겹쳐 가운데 틈을 막음 */
+      /* 다리: 발끝 줄에서 가장 넓은 빈틈으로 앞다리 묶음 · 뒷다리 묶음을 나누고, 묶음마다 통째로 서로 반대로 흔든다 */
+      if(cell._sp==null){let sp=cell.w*.5;try{const y=Math.floor(cell.h*.94),D=cell.canvas.getContext("2d").getImageData(0,y,cell.w,1).data,on=[];for(let i=0;i<cell.w;i++)if(D[i*4+3]>100)on.push(i);let best=0;for(let j=1;j<on.length;j++){const gap=on[j]-on[j-1];if(gap>best){best=gap;sp=(on[j]+on[j-1])/2}}}catch(e){}cell._sp=sp}
+      if(mv)for(const [x0,x1,sg] of [[0,cell._sp,1],[cell._sp,cell.w,-1]]){const px=(x0+x1)/2*s,py=lg*s;c.save();c.translate(px,py-hop*.4);c.rotate(sg*sw*.5);c.translate(-px,-py);
+        img(x0,lg,x1-x0,cell.h-lg);c.restore()}
       if(mv){c.translate(0,-hop);c.translate(cell.w*s/2,cut*s);c.rotate(sw*.03);c.translate(-cell.w*s/2,-cut*s)}
       c.save();c.beginPath();c.rect(0,0,cell.w*s,cut*s);c.rect(0,0,EX1*s,EY1*s);c.clip("evenodd");img(0,0,cell.w,cut);c.restore();
       c.save();c.translate(EX1*s*.5,EY1*s);c.rotate(-ear);c.translate(-EX1*s*.5,-EY1*s);c.beginPath();c.rect(0,0,EX1*s,EY1*s);c.clip();img(0,0,cell.w,cut);c.restore();
