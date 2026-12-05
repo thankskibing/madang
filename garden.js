@@ -700,7 +700,7 @@ function decoPage(){const {g}=GS();
   </div>
   <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>
   <div class="dc-grid ${/C$/.test(k)?"sw":""} ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${i===cur?"on":""}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:/C$/.test(k)?`<i style="background:${v}"></i>`:`<canvas width="112" height="112"></canvas>`}<em>${lab}</em>${have?(c?`<b class="dc-own" aria-hidden="true">${sol("check",12)}</b>`:""):`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+    return `<button class="${i===cur?"on":""}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:/C$/.test(k)?`<i style="background:${v}"></i>`:`<canvas width="112" height="112"></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   paintThumbs(app);
