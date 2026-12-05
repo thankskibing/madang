@@ -68,19 +68,19 @@ FX.uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2,5
 /* ---------- 아이콘 (24 격자, 1.75 선) ---------- */
 const sv = (d, w) => `<svg width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 FX.I = {
-  back: sv('<path d="M15 19 8 12l7-7"/>'),
-  x: sv('<path d="M6 6l12 12M18 6 6 18"/>'),
-  chev: sv('<path d="m9 6 6 6-6 6"/>'),
-  check: sv('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
-  pen: sv('<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/>'),
-  cam: sv('<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),
-  more: sv('<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>'),
-  cards: sv('<rect x="4" y="7" width="12" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v11"/>'),
-  plus: sv('<path d="M12 5v14M5 12h14"/>'),
-  doc: sv('<path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/>'),
-  lock: sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
-  mic: sv('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'),
-  file: sv('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/>')
+  back: sol("back"),
+  x: sol("x"),
+  chev: sol("chev"),
+  check: sol("check"),
+  pen: sol("pen"),
+  cam: sol("cam"),
+  more: sol("more"),
+  cards: sol("cards"),
+  plus: sol("plus"),
+  doc: sol("doc"),
+  lock: sol("lock"),
+  mic: sol("mic"),
+  file: sol("file")
 };
 FX.Ilock = sv('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', 14);
 

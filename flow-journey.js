@@ -1,8 +1,15 @@
 /* ===== 여정 탭: J1 오늘의 여정 · J3 단계 안내 · JM 일정 관리 · JP1/JP2 약봉투 찍기 · J4 직접 입력 · JN 병원 다녀온 날 · J5 진료 메모 · JQ 질문 카드 ===== */
 (function(){
 const {esc, I} = FX;
-const STEPS = ["과배란","채취","수정","배양","이식","판정"];
-const NOW = 4;
+/* 여정 단계(사용자 요청 2026-12-06) — journey.js 의 PROC 와 같은 내용 */
+const PROC = [
+  {t:"시술 과정 시작",per:"생리 2–3일째",todo:["시술 방법, 일정 상담 (1번 방문)","시술비 지원 신청"]},
+  {t:"과배란 주사",per:"약 10–14일",todo:["정해진 시간에 주사 맞기","초음파로 난포 확인 (3번 방문)"]},
+  {t:"난자 채취",per:"하루",todo:["병원 안내에 따라 금식 (1번 방문)","같은 날 배우자 정자 채취"]},
+  {t:"배아 이식",per:"하루",todo:["수정 결과 안내 받기 (1번 방문)","무리한 활동 피하기"]},
+  {t:"임신 확인",per:"하루 (이식 약 2주 뒤)",todo:["피검사 받기 (1번 방문)","결과에 따라 다음 진료 예약"]}];
+const STEPS = PROC.map(p => p.t);
+const NOW = 3;
 FX.STEPS = STEPS; FX.NOW = NOW;
 const VERDICT = "2026-11-24";
 
@@ -99,7 +106,8 @@ FX.rerender = () => { const y = scrollY; route(); scrollTo(0, y); };
 /* ---------------- J3 단계 안내 시트 ---------------- */
 FX.stepSheet = () => {
   const d = FX.sheet(`<span class="bdg g">지금 단계</span><h2 style="margin-top:12px">이식 단계</h2>
-    <p class="s-sub" style="font-size:16px;line-height:1.6;color:var(--grey700)">배아를 자궁에 넣은 뒤, 자리를 잡을 때까지 기다리는 시기예요. 자궁 내막을 돕는 약(먹는 약, 질정, 주사)을 판정일까지 꾸준히 써요.</p>
+    <p class="s-sub" style="font-size:17px;line-height:1.6;color:var(--grey700)">배아를 자궁에 넣은 뒤, 자리를 잡을 때까지 기다리는 시기예요. 자궁 내막을 돕는 약(먹는 약, 질정, 주사)을 판정일까지 꾸준히 써요.</p>
+    <p class="zlb">시술 과정 5단계</p><ol class="procl">${PROC.map((p,i)=>`<li class="${i<NOW?"done":i===NOW?"now":""}"><b>${i+1}. ${p.t}</b><span>${p.per}</span><ul class="dot">${p.todo.map(t=>`<li>${t}</li>`).join("")}</ul></li>`).join("")}</ol>
     <p class="zlb">몸에 생길 수 있는 변화</p><ul class="dot"><li>아랫배가 살짝 당기거나, 약 때문에 가슴이 부을 수 있어요</li><li>질정 때문에 분비물이 늘 수 있어요</li></ul>
     <p class="zlb">마음에 생길 수 있는 변화</p><ul class="dot"><li>작은 변화에도 신경이 쓰일 수 있어요. 자연스러운 일이에요</li></ul>
     <p class="fx-cap" style="margin:16px 0">걱정되는 증상이 있으면 병원에 먼저 물어보세요</p>
@@ -148,7 +156,7 @@ function manage(){
   <div class="fx-gap"></div>
   <section class="fx-sec">
     <div class="fx-hd"><h2 class="fx-h">진료 때 물어볼 것</h2><button class="zrb" aria-label="질문 적기" onclick="go('memo')">${I.plus}</button></div>
-    <div style="margin-top:6px">${s.qs.filter(q=>!q.asked).map(q => `<div class="mrow"><div class="tx"><b style="font-size:16px">${esc(q.t)}</b><span>${q.day?FX.md(FX.parse(q.day)).replace(/ \(.+/,"")+" 진료 때":""}</span></div><button class="pen" aria-label="질문 고치기" onclick="FX.qSheet('${q.id}')">${I.pen}</button></div>`).join("") || '<p class="fx-cap">아직 없어요</p>'}</div>
+    <div style="margin-top:6px">${s.qs.filter(q=>!q.asked).map(q => `<div class="mrow"><div class="tx"><b style="font-size:17px">${esc(q.t)}</b><span>${q.day?FX.md(FX.parse(q.day)).replace(/ \(.+/,"")+" 진료 때":""}</span></div><button class="pen" aria-label="질문 고치기" onclick="FX.qSheet('${q.id}')">${I.pen}</button></div>`).join("") || '<p class="fx-cap">아직 없어요</p>'}</div>
   </section>
   <div class="fx-gap"></div>
   <section class="fx-sec" id="m-sym">
@@ -308,7 +316,7 @@ const FAQ = ["이식 후 일상생활은 어디까지 괜찮나요","출혈이 �
 function memo(){
   const s = FX.S(), open = s.qs.filter(q => !q.asked), done = s.qs.filter(q => q.asked);
   FX.page(`${FX.nav("진료 메모")}
-  <div class="fx-title" style="padding-top:16px"><h1>다음 진료 때 물어볼 것</h1><p class="fx-cap" style="margin-top:8px;font-size:14px">물어본 질문은 체크해 두세요</p></div>
+  <div class="fx-title" style="padding-top:16px"><h1>다음 진료 때 물어볼 것</h1><p class="fx-cap" style="margin-top:8px;font-size:15px">물어본 질문은 체크해 두세요</p></div>
   <div class="fx-gap"></div>
   <section class="fx-sec">
     <div class="zqadd"><div class="fi"><input id="qIn" placeholder="질문을 적어 주세요" maxlength="120" aria-label="질문"></div><button class="zb p" id="qAdd">추가</button></div>

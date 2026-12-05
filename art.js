@@ -16,7 +16,7 @@ function keyed(img,strong){const c=mk(img.naturalWidth,img.naturalHeight),x=c.ge
 /* 잘라서 보이는 픽셀만 남기기 */
 function trim(src,sx,sy,sw,sh){const x=src.getContext("2d",{willReadFrequently:true});const d=x.getImageData(sx,sy,sw,sh).data;let x0=sw,y0=sh,x1=-1,y1=-1;
   for(let y=0;y<sh;y++)for(let i=0;i<sw;i++)if(d[(y*sw+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}
-  if(x1<0)return null;const c=mk(x1-x0+1,y1-y0+1);c.getContext("2d").drawImage(src,sx+x0,sy+y0,c.width,c.height,0,0,c.width,c.height);return c}
+  if(x1<0)return null;const c=mk(x1-x0+1,y1-y0+1);c._oy=y0;c.getContext("2d").drawImage(src,sx+x0,sy+y0,c.width,c.height,0,0,c.width,c.height);return c}
 /* 고른 격자 (안쪽 inset 비율만큼 테두리선 제외) */
 function grid(c,rows,cols,inset){const out=[];const cw=c.width/cols,ch=c.height/rows;
   for(let r=0;r<rows;r++)for(let k=0;k<cols;k++){const ix=cw*inset,iy=ch*inset;out.push(trim(c,Math.round(k*cw+ix),Math.round(r*ch+iy),Math.round(cw-2*ix),Math.round(ch-2*iy)))}return out}
@@ -172,16 +172,40 @@ function compose(look,dir){const key=KEYS.map(k=>look[k]|0).join(".")+"|"+dir;if
     else if(a===3){w=hw*1.3;h=w*t.height/t.width;px=hl+hw/2-w/2;py=ht+hh*.38-h}
     else{w=hw*1.02;h=w*t.height/t.width;px=hl+hw/2-w/2;py=ht-hh*.05}
     x.save();if(a===4){x.beginPath();x.rect(0,0,c.width,ht+hh*.3);x.clip()}x.drawImage(t,px,py,w,h);x.restore()}
-  let out=trim(c,0,0,c.width,c.height);
+  let out=trim(c,0,0,c.width,c.height);const NECK=neckY-(out._oy||0);
   if(flip){const f=mk(out.width,out.height),fx=f.getContext("2d");fx.translate(out.width,0);fx.scale(-1,1);fx.drawImage(out,0,0);out=f}
-  CACHE.set(key,out);return out}
+  out._neck=NECK;CACHE.set(key,out);return out}
 function bbox(x,w,h){const d=x.getImageData(0,0,w,Math.max(1,h)).data;let x0=w,y0=h,x1=0,y1=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(d[(j*w+i)*4+3]>40){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}return {x:x0,y:y0,w:Math.max(1,x1-x0),h:Math.max(1,y1-y0)}}
 
 /* 그리기: (x, footY)에 발을 두고 height 높이로 */
 function normLook(L){L=L||defLook;const o={};KEYS.forEach(k=>{const n=OPT[k].length;const v=L[k];o[k]=Number.isInteger(v)&&v>=0?v%n:defLook[k]});return o}
 /* 모든 캐릭터를 같은 비율로: 그림 전체 높이가 아니라 몸(BODY)과 얼굴 폭 기준으로 크기를 정한다. 머리 모양이 높아도 몸 · 얼굴 크기는 같다 */
-function drawGirl(ctx,x,footY,height,look,dir,t){if(!A.hair.length)return;const c=compose(normLook(look),dir|0);if(!c)return;if(!REFH){const r=compose(normLook(defLook),0);REFH=r?r.height:c.height}const s=height/REFH,w=c.width*s,h=c.height*s;const bob=t?Math.abs(Math.sin(t))*height*.025:0;ctx.drawImage(c,x-w/2,footY-h-bob,w,h)}
-
+function drawGirl(ctx,x,footY,height,look,dir,t,ph,idle){if(!A.hair.length)return;const c=compose(normLook(look),dir|0);if(!c)return;if(!REFH){const r=compose(normLook(defLook),0);REFH=r?r.height:c.height}const s=height/REFH,w=c.width*s,h=c.height*s;const bob=t?Math.abs(Math.sin(t))*height*.025:0;if(ph==null&&idle==null){ctx.drawImage(c,x-w/2,footY-h-bob,w,h);return}
+  /* 코드 리깅(임시): 다리 · 팔 · 머리를 그림에서 잘라 따로 움직인다. 걸을 땐 다리를 번갈아 들고 팔을 흔들고 머리가 끄덕이고,
+     서 있을 땐 머리를 천천히 갸웃하고 팔이 숨 쉬듯 살짝 흔들린다.
+     shortcut: 팔은 옷 그림에 붙어 있어 몸통과 떨어진 모양일 때만 움직인다 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
+  const CW=c.width,CH=c.height,hip=CH*.915,cut=CH*.93,mv=ph!=null,sw=mv?Math.sin(ph):0,L0=x-w/2,T0=footY-h,side=(dir|0)===1||(dir|0)===2,NK=c._neck||CH*.42,it=idle||0;
+  if(mv){if(c._lx==null){const D=c.getContext("2d").getImageData(0,Math.floor(CH*.95),CW,1).data;let a=-1,b=0;for(let i=0;i<CW;i++)if(D[i*4+3]>128){if(a<0)a=i;b=i}c._lx=a<0?CW/2:(a+b)/2}/* 다리 가운데(옆모습 회전축) */
+    const px=L0+c._lx*s;
+    for(const k of [0,1]){const sgn=k?-1:1,sx=side?0:k*CW/2,sw2=side?CW:CW/2;ctx.save();
+      if(side){ctx.translate(px,T0+hip*s);ctx.rotate(sgn*sw*.6);ctx.translate(-px,-(T0+hip*s))}/* 옆: 다리 띠를 두 번, 가위처럼 */
+      else ctx.translate(0,-Math.max(0,sgn*sw)*CH*.1*s);
+      ctx.drawImage(c,sx,hip,sw2,CH-hip,L0+sx*s,T0+hip*s,sw2*s,(CH-hip)*s);ctx.restore()}}
+  if(c._arm===undefined)c._arm=armOf(c,NK,hip);
+  const AR=side?null:c._arm,sh=NK+(hip-NK)*.12,UH=mv?cut:CH,rot=(ang,px,py)=>{ctx.translate(px,py);ctx.rotate(ang);ctx.translate(-px,-py)};
+  ctx.save();
+  /* 몸통(머리 포함, 움직이지 않음 — 사용자 요청): 팔 띠를 뺀 나머지 */
+  ctx.save();ctx.beginPath();ctx.rect(L0,T0,w,UH*s);if(AR){ctx.rect(L0,T0+sh*s,AR.l*s,(UH-sh)*s);ctx.rect(L0+AR.r*s,T0+sh*s,(CW-AR.r)*s,(UH-sh)*s)}ctx.clip("evenodd");ctx.drawImage(c,0,0,CW,UH,L0,T0,w,UH*s);ctx.restore();
+  /* 팔: 어깨를 축으로 흔든다(걸을 땐 크게, 서 있을 땐 아주 작게) */
+  if(AR){const a=mv?sw*.55:Math.sin(it*1.6)*.12;for(const [sx,ex,sg] of [[0,AR.l,1],[AR.r,CW,-1]]){ctx.save();rot(a*sg,L0+(sg>0?AR.l:AR.r)*s,T0+sh*s);ctx.beginPath();ctx.rect(L0+sx*s,T0+sh*s,(ex-sx)*s,(UH-sh)*s);ctx.clip();ctx.drawImage(c,0,0,CW,UH,L0,T0,w,UH*s);ctx.restore()}}
+  /* 머리: 목을 축으로 끄덕 · 갸웃 */
+  ctx.restore()}
+/* 팔이 몸통과 떨어져 있는지: 가슴 아래 한 줄에서 가운데 덩어리(몸통) 좌우에 다른 덩어리(팔)가 있으면 그 경계를 돌려준다 */
+function armOf(c,NK,hip){try{const y=Math.round(NK+(hip-NK)*.38),W=c.width,D=c.getContext("2d").getImageData(0,y,W,1).data,runs=[];let a=-1;
+  for(let i=0;i<=W;i++){const on=i<W&&D[i*4+3]>128;if(on&&a<0)a=i;if(!on&&a>=0){runs.push([a,i]);a=-1}}
+  const mid=W/2,core=runs.find(([p,q])=>p<=mid&&q>=mid)||runs.sort((u,v)=>Math.abs((u[0]+u[1])/2-mid)-Math.abs((v[0]+v[1])/2-mid))[0];if(!core)return null;
+  const left=runs.some(([p,q])=>q<core[0]&&q-p>W*.03),right=runs.some(([p,q])=>p>core[1]&&q-p>W*.03);
+  return left&&right?{l:core[0]-1,r:core[1]+1}:null}catch(e){return null}}
 A.ready=Promise.all(Object.entries(SRC).map(([k,s])=>loadImg(s).then(i=>[k,i]))).then(list=>{const I=Object.fromEntries(list);
   FL_ORDER.forEach((names,si)=>{const cells=blobs(keyed(I["fl"+(si+1)],false),4,3);names.forEach((n,i)=>{if(cells[i])A.fl[n]=cells[i]})});
   const ic=blobs(unwhite(keyed(I.icons,false)),4,4);

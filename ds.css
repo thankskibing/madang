@@ -1,0 +1,107 @@
+/* madang 디자인 시스템 (토스 DS 기반). 모든 화면은 이 값 안에서만 쓴다. 자세한 규칙은 DESIGN.md.
+   이 파일은 가장 마지막에 불려서 앞의 스타일을 덮는다. */
+:root{
+  --grey800:#333D4B;
+  /* 글자: 크기 6단계 · 굵기 3단계 */
+  --t1:26px;--t2:20px;--t3:17px;--b1:17px;--b2:15px;--c1:13px;--c2:11px;
+  --w-r:400;--w-s:600;--w-b:700;
+  /* 간격 4px 단위 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+  /* 모서리 */
+  --r-s:8px;--r-m:16px;--r-l:24px;--r-f:999px;
+  /* 높이 */
+  --h-btn:56px;--h-btn-m:48px;--h-btn-s:36px;--h-icon:44px;
+  --shadow-float:0 2px 6px rgba(25,31,40,.14);
+}
+@media (prefers-color-scheme:dark){:root{--grey800:#D5D5DC}}
+
+/* 글자 */
+.h1{font-size:var(--t1)!important;font-weight:var(--w-b)!important;line-height:1.35!important}
+.h2{font-size:var(--t2)!important;font-weight:var(--w-b)!important;line-height:1.4!important}
+.h3{font-size:var(--t3)!important;font-weight:var(--w-s)!important;line-height:1.45!important}
+.body{font-size:var(--b1)!important;font-weight:var(--w-r)!important;line-height:1.6!important;color:var(--grey700)}
+.cap{font-size:var(--b2);font-weight:var(--w-r);line-height:1.5;color:var(--grey600)}
+b,strong{font-weight:var(--w-b)}
+
+/* 카드: 흰 면, 큰 모서리, 좌우 20 */
+.card{border-radius:var(--r-l)!important;background:var(--surface)}
+
+/* 버튼: 큰 버튼 56, 보조 48, 작은 36. 모서리 16 */
+.btn{height:var(--h-btn);border-radius:var(--r-m)!important;font-size:var(--b1);font-weight:var(--w-s)}
+.btn-s{height:var(--h-btn-m)}
+.btn-t{height:auto;font-size:var(--b2);font-weight:var(--w-s)}
+.btn-p{background:var(--green);color:var(--on-green,#fff)}
+
+/* 동그란 아이콘 버튼 44 */
+.yd-ib,.yd-rb,.icon-btn{border-radius:var(--r-f)!important}
+
+/* 칩 · 입력 · 탭 */
+.fchip,.dchip,.dlv{border-radius:var(--r-f)!important}
+.inp,input[type=text]{border-radius:var(--r-m)!important;font-size:var(--b1)}
+.dc-tabs button{font-size:var(--b2);font-weight:var(--w-s)}
+.tabbar button span{font-size:var(--c2);font-weight:var(--w-s)}
+
+/* 그림 칸 이름표 · 배지 */
+.dc-grid em,.tf em,.yd-ib[data-t]::after{font-size:var(--c2)!important;font-weight:var(--w-s)!important}
+.hbadge{font-size:var(--c2);font-weight:var(--w-b)}
+.fx-top>span:not(.fx-logo){font-size:var(--t2)!important;font-weight:var(--w-b)!important}
+.dc-buy{display:flex!important;align-items:center;justify-content:center;font-size:var(--b1)!important;font-weight:var(--w-s)!important}
+/* 입력 칸(토스 TextField 모양): 회색 면, 48, 모서리 16, 오른쪽 글자 수 */
+.nk-f{position:relative;margin-top:20px}.nk-f .inp{padding-right:56px}.nk-n{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:var(--c1);color:var(--grey500)}
+.inp:focus{outline:none;box-shadow:inset 0 0 0 2px var(--green)}
+
+/* ===== 하위 화면 공통 틀 =====
+   뒤로가기+제목 머리(.nav) → 한두 줄 설명(.cap) → 흰 카드에 담긴 내용. 시트로 쓰던 화면도 이 틀(.spg)로 그린다. */
+.spg>.cap:first-child{margin:0 0 var(--s4)}
+.spg .dx-grid{max-height:none;overflow:visible}
+.spg .dx-sum{background:var(--surface)}
+.spg .dx{background:var(--surface)}.spg .dx.on,.spg .dx:not(.off){background:var(--surface);box-shadow:inset 0 0 0 2px var(--green)}
+.spg .ms-list,.spg .wea,.spg .ms-pct{background:var(--surface);border-radius:var(--r-l);padding:var(--s4) var(--s5)}
+.spg .ms-pct{margin-bottom:var(--s3)}
+.spg .btns2{margin-top:var(--s4)}
+.spg .vl{background:var(--surface)}
+/* 테스트·놀이도 같은 틀: 머리에 제목이 있으니 큰 제목은 빼고 설명만 */
+#app .nav:has(.icon-btn)~.hero .h1,#app .nav:has(.icon-btn)~.hero h1{display:none}
+#app .nav:has(.icon-btn)~.hero .body{font-size:var(--b2)!important;color:var(--grey600);margin:0}
+#app .nav:has(.icon-btn)~.hero{padding-top:0;margin-bottom:var(--s4)}
+.dc{margin-top:0}.dc-rail.l{top:16px}
+.spg .btn:disabled{background:var(--grey200)!important;color:var(--grey500)!important;opacity:1}
+.spg .btn-s{background:var(--surface);color:var(--grey700)}
+.ms-b.d{background:var(--grey100)!important;color:var(--grey700)!important}
+
+/* 마을 이웃: 3칸 그리드 흰 카드 */
+.spg .nbs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px;overflow:visible!important;margin:0!important;padding:0!important}
+.spg .nbs button{width:auto!important;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 4px;border-radius:var(--r-m);background:var(--surface)}
+.spg .nbs canvas{width:64px;height:70px}.spg .nbs span{font-size:var(--c1);font-weight:var(--w-s);color:var(--grey800)}
+/* 꽃 도감: 물 주기 버튼 · 안내 */
+.dx-act{margin:0 0 var(--s3)}.dx-act .btn{height:var(--h-btn-m)}.dx-h{margin:0 0 var(--s2)!important}
+button.dx{border:0;cursor:pointer}.dx span{font-size:var(--c1)!important;font-weight:var(--w-s)!important}
+/* 꽃 심을 자리 안내 띠 */
+.plant-bn{position:absolute;left:12px;right:68px;top:calc(64px + env(safe-area-inset-top,0px));z-index:4;display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;border-radius:var(--r-m);background:var(--grey900);color:#fff;font-size:var(--b2);font-weight:var(--w-s);box-shadow:var(--shadow-float)}
+.plant-bn span{flex:1}.plant-bn button{height:var(--h-btn-s);padding:0 12px;border-radius:var(--r-s);background:rgba(255,255,255,.16);color:#fff;font-size:var(--c1);font-weight:var(--w-s)}
+/* 하단 말풍선: 다음 표시 chevron 없음(사용자 요청) */
+.talk-box.tap{padding-bottom:20px}.talk-box.tap::after{content:none}
+.dc-foot{padding-left:20px;padding-right:20px}
+/* 마당 아이콘 색(사용자 지정 2026-12-06): 꽃 빨강, 여정 초록(키컬러), 꾸미기 브라운, 테스트 핑크, 놀이 블랙, 방명록 블루, 놀러가기 오렌지. 날씨는 그대로 */
+.dcic.f{color:#F04452}.dcic.j{color:var(--green)}
+#hDeco svg.si{color:#9C6B4E}#hTest svg.si{color:#F5679B}#hPlay svg.si{color:#191F28}#hGb svg.si{color:#3182F6}#hVil svg.si{color:#FB8800}
+/* 2026-12-06 수정: 꽃 핑크, 꾸미기 보라, 놀러가기 남색, 여정 진행 바 초록 */
+.dcic.f{color:#F5679B}#hDeco svg.si{color:#A234C7}#hVil svg.si{color:#2B3F6C}.dlv i s{background:var(--green)}
+#hPlay svg.si{color:#F04452}
+.dlv i b{color:var(--grey900)}
+.dlv i em{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:700;font-style:normal;color:#fff;pointer-events:none}
+.dlv i em{width:auto;height:auto;transform:none;background:none;box-shadow:none;border-radius:0;margin:0;padding:0;line-height:normal}
+/* 마이 상단 간격을 여정·리포트와 같게 */
+body.pg-new #app .nav{margin-bottom:0}body.pg-new #app .hero{padding:8px 0 24px}
+/* 인풋 옆 버튼은 인풋과 같은 높이 */
+.inp~.btn,#pairGo{height:var(--h-btn-m)}
+#app .hero+.card{margin-top:12px}
+body.pg-new #app .inp~.btn,body.pg-new #app #pairGo{height:var(--h-btn-m)}
+body.pg-new #app .hero+.card{margin-top:12px}
+/* 꾸미기: 선택 표시는 테두리만(체크 없음). 집 그림은 마당 이미지 맨 위 가운데의 집이 통째로 보이게 */
+.dc-grid button.on .dc-own{display:none}
+.dc-house{background-size:190% auto!important;background-position:50% 1%!important;background-color:#9BC77C}
+.dc-grid.hs i{background-size:200% auto!important;background-position:50% 0!important}
+/* 진행 바: 채움을 막대 배경 자체로 칠해 왼쪽 둥근 끝에 회색 테두리가 비치지 않게 */
+.dlv i{background:linear-gradient(90deg,var(--green) var(--p,0%),var(--grey100) var(--p,0%))}
+.dlv i em{border:0}
