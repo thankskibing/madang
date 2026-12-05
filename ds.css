@@ -105,3 +105,6 @@ body.pg-new #app .hero+.card{margin-top:12px}
 /* 진행 바: 채움을 막대 배경 자체로 칠해 왼쪽 둥근 끝에 회색 테두리가 비치지 않게 */
 .dlv i{background:linear-gradient(90deg,var(--green) var(--p,0%),var(--grey100) var(--p,0%))}
 .dlv i em{border:0}
+/* 진행 바 숫자: 검정·흰 글자를 같은 칸(막대 전체)에 같은 정렬로 두고 서로 반대쪽만 보이게 */
+.dlv i b,.dlv i em{position:absolute;inset:0;left:0;right:0;top:0;transform:none;display:grid;place-items:center;font-size:13px;font-weight:700;font-style:normal;line-height:normal;margin:0;padding:0;border:0;background:none}
+.dlv i b{color:var(--grey900)}.dlv i em{color:#fff}
