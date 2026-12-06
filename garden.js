@@ -4,6 +4,7 @@ const {loadSheet,loadImage,drawCell}=window.ISLE;
 const {OPT,randomLook,defLook,drawGirl}=window.ART;
 /* 솔리드 아이콘(UI): 사용자 요청 2026-12-06 — 우측 버튼 · 탭바. 토스 DS처럼 둥근 면 아이콘, currentColor 한 색 */
 const SI={
+drop:'<path d="M12 2.8c3.6 4.4 6.5 8 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.7 2.9-7.3 6.5-11.7z"/>',
 sun:'<circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9 6 6M18 18l1.1 1.1M4.9 19.1 6 18M18 6l1.1-1.1"/>',
 book:'<path d="M11 5.6C9.4 4.5 7.4 4 5 4c-.9 0-1.7.1-2.3.2-.4.1-.7.5-.7.9v12.5c0 .6.5 1 1.1.9.6-.1 1.2-.1 1.9-.1 2.3 0 4.3.6 6 1.8zm2 14.2c1.7-1.2 3.7-1.8 6-1.8.7 0 1.3 0 1.9.1.6.1 1.1-.3 1.1-.9V5.1c0-.4-.3-.8-.7-.9C20.7 4.1 19.9 4 19 4c-2.4 0-4.4.5-6 1.6z"/>',
 face:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM8.6 8.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm6.8 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-7.2 5.4a.9.9 0 0 0-.4 1.2A4.8 4.8 0 0 0 12 18a4.8 4.8 0 0 0 4.2-2.6.9.9 0 1 0-1.6-.8A3 3 0 0 1 12 16.2a3 3 0 0 1-2.6-1.6.9.9 0 0 0-1.2-.4z"/>',
@@ -161,7 +162,7 @@ function scene(cv,o){
   function vrect(){const side=(document.querySelector("#gfull .hud-col.r")?84:0)*dpr;return {x0:CX/DW+.03,x1:(CX+W-side)/DW-.03,y0:Math.max(WY0,(CY+.095*K)/K),y1:(CY+H-26*dpr)/K}}
   const inV=(x,y,r)=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1;
   function pickIn(r,near,vis){for(let k=0;k<(vis?80:30);k++){let tx,ty;if(near&&k<15){const a=Math.random()*Math.PI*2,d=.05+Math.random()*.12;tx=near.x+Math.cos(a)*d;ty=near.y+Math.sin(a)*d*.6}else{tx=r.x0+Math.random()*(r.x1-r.x0);ty=r.y0+Math.random()*(r.y1-r.y0)}
-      if(inV(tx,ty,r)&&walkable(tx,ty)&&(!vis||nbSpot(tx,ty))&&Math.hypot((tx-me.x)*ASP,ty-me.y)>.04)return {x:tx,y:ty}}return null}
+      if(inV(tx,ty,r)&&walkable(tx,ty)&&(!vis||nbSpot(tx,ty)&&[...WAN.values()].every(o=>o===near||Math.hypot(((o.t||o).x-tx)*ASP,(o.t||o).y-ty)>.1))&&Math.hypot((tx-me.x)*ASP,ty-me.y)>.04)return {x:tx,y:ty}}return null}
   /* 놀러 온 이웃(o.wander): 지금 보이는 화면 안에서만 천천히 돌아다니다 잠깐 서기를 되풀이. 화면 밖에 있으면 화면 안으로 걸어 들어옴. 말을 걸면 멈춰서 나를 본다 */
   const WAN=new Map();
   /* 서로 통과하지 않기: 다른 사람 발밑에 GAP보다 가까워지는 걸음은 막음. 이미 붙어 있으면 멀어지는 걸음은 허용(끼어서 굳지 않게) */
@@ -256,7 +257,7 @@ function scene(cv,o){
       if(cur)push(cur);cur="";if(c.measureText(w).width<=maxW){cur=w;continue}
       let part="";for(const ch of [...w]){if(c.measureText(part+ch).width>maxW){push(part);part=ch}else part+=ch}cur=part}
     if(cur)push(cur);if(out.length>4){out.length=4;let l=out[3];while(l&&c.measureText(l+"…").width>maxW)l=l.slice(0,-1);out[3]=l+"…"}return out}
-  function bubbles(now){const ps=people().filter(pp=>bubText(pp)),key=pp=>pp.me?"me":pp.v?"v"+pp.v.id:pp.npc?"n"+pp.npc.id:"host";
+  function bubbles(now){const drawn=[];const ps=people().filter(pp=>bubText(pp)),key=pp=>pp.me?"me":pp.v?"v"+pp.v.id:pp.npc?"n"+pp.npc.id:"host";
     if(MYSAY&&MYSAY.f){MYSAY.f=0;BUB.set("me",{t0:now})}
     for(const [k,b] of BUB)if(now-b.t0>BUB_T||k===npc||!ps.some(pp=>key(pp)===k))BUB.delete(k);
     if(now>bubNext&&BUB.size<2){const pool=ps.filter(pp=>!BUB.has(key(pp))&&key(pp)!==npc);if(pool.length){const pp=pool[Math.floor(Math.random()*pool.length)];BUB.set(key(pp),{t0:now})}bubNext=now+4500+Math.random()*1500}
@@ -267,6 +268,8 @@ function scene(cv,o){
       const ls=bubLines(bubText(pp),maxW-pad*2),w=Math.min(maxW,Math.max(...ls.map(l=>c.measureText(l).width))+pad*2),h=ls.length*lh+pad*1.1,
         rise=reduce?0:(1-Math.min(1,age/400))*4*dpr,bot=y-.082*K-9*dpr+rise,bx=Math.max(4*dpr,Math.min(W-w-4*dpr,x-w/2)),by=bot-h,
         tx=Math.max(bx+18*dpr,Math.min(bx+w-18*dpr,x));
+      /* 말풍선끼리 겹치면 나중 것은 그리지 않는다 */
+      if(drawn.some(d=>bx<d[0]+d[2]&&d[0]<bx+w&&by<d[1]+d[3]&&d[1]<by+h+8*dpr)){c.restore();continue}drawn.push([bx,by,w,h+8*dpr]);
       c.shadowColor="rgba(25,31,40,.18)";c.shadowBlur=10*dpr;c.shadowOffsetY=3*dpr;c.fillStyle="#FFFFFF";
       /* 몸통과 꼬리를 한 선으로 이어 그려 이음매가 없다 */
       const r=Math.min(10*dpr,h/2),tw=7*dpr;c.beginPath();c.moveTo(bx+r,by);c.arcTo(bx+w,by,bx+w,bot,r);c.arcTo(bx+w,bot,bx,bot,r);
@@ -275,7 +278,9 @@ function scene(cv,o){
       c.shadowColor="transparent";c.fillStyle="#191F28";c.textAlign="center";c.textBaseline="middle";ls.forEach((l,i)=>c.fillText(l,bx+w/2,by+pad*.55+lh*i+lh/2));c.restore()}}
   const held=new Set();const KD={ArrowUp:3,KeyW:3,ArrowDown:0,KeyS:0,ArrowLeft:1,KeyA:1,ArrowRight:2,KeyD:2};
   function step(dt){wanderStep(dt);petStep(dt);let vx=0,vy=0;if(held.size){for(const k of held){const d=KD[k];if(d===0)vy+=1;else if(d===3)vy-=1;else if(d===1)vx-=1;else vx+=1}me.target=null}
-    else if(me.target){vx=(me.target.x-me.x)*ASP;vy=me.target.y-me.y;if(Math.hypot(vx,vy)<.006)me.target=null}
+    else if(me.target){vx=(me.target.x-me.x)*ASP;vy=me.target.y-me.y;const dd=Math.hypot(vx,vy);if(dd<.006)me.target=null;
+      /* 분수 같은 장애물에 막혀 제자리걸음이면(1.2초 동안 목표에 가까워지지 않으면) 거기서 멈춘다: 물 주기·심기가 멈춰 버리지 않게 */
+      else{const T=me.target;if(T._best==null||dd<T._best-.004){T._best=dd;T._t=0}else if((T._t=(T._t||0)+dt)>1.2)me.target=null}}
     if(goTalk&&!me.target&&!held.size){const pp=goTalk;goTalk=null;if(Math.hypot((me.x-pp.x)*ASP,me.y-pp.y)<.12)talkTo(pp)}
     const len=Math.hypot(vx,vy);me.moving=len>1e-4&&(held.size>0||me.target!==null);if(!me.moving)return;vx/=len;vy/=len;
     const nx=me.x+vx*.2*dt/ASP,ny=me.y+vy*.2*dt,ok=(x,y)=>walkable(x,y)&&!bump(me.x,me.y,x,y,"me");if(ok(nx,ny)){me.x=nx;me.y=ny}else if(ok(nx,me.y))me.x=nx;else if(ok(me.x,ny))me.y=ny;else me.target=null;
@@ -411,19 +416,19 @@ function syncBadge(){const n=GS().g.gb.filter(v=>!v.read).length;document.queryS
 /* 선배 편지: 실제 선배 한 사람씩, 시험관 과정에서 마음이 흔들리기 쉬운 날에 한 통씩(한 번만) 도착.
    날짜는 여정의 과정과 같은 기준: at = 배아 이식일 기준 며칠(test = 임신 확인 피검사 날 기준). 마당을 처음 연 날 전에 지난 편지는 오지 않음 */
 const LETTERS=[
- {id:"l1",at:-17,from:"해솔",when:"과배란 주사 시작하는 날",body:["오늘부터 주사 시작이죠. 저는 첫 주사 앞에서 바늘만 한참을 쳐다봤어요. 알람은 세 개나 맞춰 놓고, 그래도 못 미더워서 시계를 또 봤고요.", "무서운 게 당연해요. 귀찮은 것도 당연하고요. 몸이 붓고 마음이 콕콕 예민해지는 날엔, 그게 다 몸이 제 일을 하느라 그런 거더라고요.", "너무 멀리까지 세지 말아요. 오늘 하나, 그것만 세면 돼요. 하루가 모이면 그게 길이 되더라고요."]},
- {id:"l2",at:-5,from:"다온",when:"난자 채취하는 날",body:["오늘 채취하는 날이네요. 빈속으로 병원 가던 그 길이 어찌나 길던지요. 늘 다니던 길인데, 그날은 두 배는 더 걸은 것 같았어요.", "몇 개가 나왔는지, 그 숫자가 귓가에 오래 남을 수 있어요. 그래도 숫자는 오늘의 한 장면일 뿐이에요. 여기까지 몸을 데리고 온 당신이 오늘의 주인공이에요.", "오늘은 아무것도 하지 마요. 뜨끈한 거 한 그릇 먹고, 이불 끝까지 덮고 일찍 자요. 그게 오늘 할 일의 전부예요."]},
- {id:"l3",at:0,from:"보리",when:"배아 이식하는 날",body:["이식 끝난 날이네요. 저는 집에 오는 내내 달걀 품은 사람처럼 걸었어요. 재채기 한 번에 혼자 화들짝 놀라고요.", "이제 기다리는 시간이에요. 배가 콕 하면 설렜다가, 아무렇지 않으면 철렁했다가. 하루에도 몇 번씩 마음이 물처럼 들고 나요. 원래 그래요. 이상한 거 하나도 아니에요.", "조심은 하되, 너무 숨죽이진 말아요. 밥 먹고, 볕 쬐고, 평소처럼. 그거면 돼요."]},
- {id:"l4",test:-1,from:"연두",when:"1차 임신 피검사 전날",body:["내일이 피검사네요. 저도 그 전날 밤엔 천장만 봤어요. 몸이 조금만 달라도 무슨 뜻일까 붙잡았다가, 아니야 아무것도 아니야 하고 놓았다가. 밤새 그것만 했지 뭐예요.", "지금 무슨 마음이 들어도 다 괜찮아요. 기대해도 되고, 무서워도 돼요. 내일 나올 숫자가 당신이 버텨 온 날들을 다 말해 주진 못해요. 여기까지 온 걸음은 그 숫자보다 훨씬 커요.", "오늘 밤은 따뜻한 물 한 잔 마시고 일찍 누워요. 마당에 꽃 한 송이 심어 두고 자도 좋고요. 꽃은 밤새 혼자서도 잘 크거든요."]},
- {id:"l5",test:0,from:"마루",when:"1차 임신 피검사 날",body:["검사실 앞 의자가 생각나요. 피 뽑는 건 눈 깜짝할 새인데, 연락 기다리는 몇 시간은 꼭 한 계절 같았어요.", "휴대폰을 백 번 들여다보는 거, 당연해요. 그래도 할 수 있으면 잠깐 동네 한 바퀴 걸어요. 아니면 편한 사람한테 실없는 얘기라도 걸어 보고요.", "결과가 어떻든, 오늘을 건너온 당신한테 먼저 말해 주고 싶어요. 참 애썼다고요."]},
- {id:"l6",test:3,from:"하람",when:"결과를 듣고 며칠 뒤",body:["결과 듣고 며칠 지났죠. 웃음이 나는 날이든, 아직 남 얘기 같은 날이든, 가슴이 쿵 내려앉은 날이든. 지금 그대로 괜찮아요.", "저는 결과 들은 날보다 그다음 며칠이 더 힘들었어요. 괜찮은 얼굴 하느라 진이 다 빠졌거든요. 무거운 날엔 무거운 채로 하루를 보내도 돼요. 젖은 마음도 마를 시간이 필요하니까요.", "다음 진료 때 묻고 싶은 게 생기면 적어 두세요. 사소한 거라도요. 궁금한 건 다 물어봐도 되는 거예요."]}];
+ {id:"l1",at:-17,from:"해솔",who:"2차 시험관 졸업 · 주사 공포 극복",when:"과배란 주사 시작하는 날",body:["오늘부터 주사 시작이죠. 저는 첫 주사 앞에서 바늘만 한참을 쳐다봤어요. 알람은 세 개나 맞춰 놓고, 그래도 못 미더워서 시계를 또 봤고요.", "무서운 게 당연해요. 귀찮은 것도 당연하고요. 몸이 붓고 마음이 콕콕 예민해지는 날엔, 그게 다 몸이 제 일을 하느라 그런 거더라고요.", "너무 멀리까지 세지 말아요. 오늘 하나, 그것만 세면 돼요. 하루가 모이면 그게 길이 되더라고요."]},
+ {id:"l2",at:-5,from:"다온",who:"채취 세 번 · 지금 임신 20주",when:"난자 채취하는 날",body:["오늘 채취하는 날이네요. 빈속으로 병원 가던 그 길이 어찌나 길던지요. 늘 다니던 길인데, 그날은 두 배는 더 걸은 것 같았어요.", "몇 개가 나왔는지, 그 숫자가 귓가에 오래 남을 수 있어요. 그래도 숫자는 오늘의 한 장면일 뿐이에요. 여기까지 몸을 데리고 온 당신이 오늘의 주인공이에요.", "오늘은 아무것도 하지 마요. 뜨끈한 거 한 그릇 먹고, 이불 끝까지 덮고 일찍 자요. 그게 오늘 할 일의 전부예요."]},
+ {id:"l3",at:0,from:"보리",who:"두 번째 이식에 임신 · 세 살 아들 엄마",when:"배아 이식하는 날",body:["이식 끝난 날이네요. 저는 집에 오는 내내 달걀 품은 사람처럼 걸었어요. 재채기 한 번에 혼자 화들짝 놀라고요.", "이제 기다리는 시간이에요. 배가 콕 하면 설렜다가, 아무렇지 않으면 철렁했다가. 하루에도 몇 번씩 마음이 물처럼 들고 나요. 원래 그래요. 이상한 거 하나도 아니에요.", "조심은 하되, 너무 숨죽이진 말아요. 밥 먹고, 볕 쬐고, 평소처럼. 그거면 돼요."]},
+ {id:"l4",test:-1,from:"연두",who:"1차 시험관 졸업 · 두 살 딸 엄마",when:"1차 임신 피검사 전날",body:["내일이 피검사네요. 저도 그 전날 밤엔 천장만 봤어요. 몸이 조금만 달라도 무슨 뜻일까 붙잡았다가, 아니야 아무것도 아니야 하고 놓았다가. 밤새 그것만 했지 뭐예요.", "지금 무슨 마음이 들어도 다 괜찮아요. 기대해도 되고, 무서워도 돼요. 내일 나올 숫자가 당신이 버텨 온 날들을 다 말해 주진 못해요. 여기까지 온 걸음은 그 숫자보다 훨씬 커요.", "오늘 밤은 따뜻한 물 한 잔 마시고 일찍 누워요. 마당에 꽃 한 송이 심어 두고 자도 좋고요. 꽃은 밤새 혼자서도 잘 크거든요."]},
+ {id:"l5",test:0,from:"마루",who:"피검사만 세 번 · 지금 임신 12주",when:"1차 임신 피검사 날",body:["검사실 앞 의자가 생각나요. 피 뽑는 건 눈 깜짝할 새인데, 연락 기다리는 몇 시간은 꼭 한 계절 같았어요.", "휴대폰을 백 번 들여다보는 거, 당연해요. 그래도 할 수 있으면 잠깐 동네 한 바퀴 걸어요. 아니면 편한 사람한테 실없는 얘기라도 걸어 보고요.", "결과가 어떻든, 오늘을 건너온 당신한테 먼저 말해 주고 싶어요. 참 애썼다고요."]},
+ {id:"l6",test:3,from:"하람",who:"한 번 쉬고 다시 도전 · 4차 시험관 졸업",when:"결과를 듣고 며칠 뒤",body:["결과 듣고 며칠 지났죠. 웃음이 나는 날이든, 아직 남 얘기 같은 날이든, 가슴이 쿵 내려앉은 날이든. 지금 그대로 괜찮아요.", "저는 결과 들은 날보다 그다음 며칠이 더 힘들었어요. 괜찮은 얼굴 하느라 진이 다 빠졌거든요. 무거운 날엔 무거운 채로 하루를 보내도 돼요. 젖은 마음도 마를 시간이 필요하니까요.", "다음 진료 때 묻고 싶은 게 생기면 적어 두세요. 사소한 거라도요. 궁금한 건 다 물어봐도 되는 거예요."]}];
 const D0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const LDATE=L=>{const d=D0();d.setDate(d.getDate()+(L.test!=null?ME.toTest+L.test:-ME.day+L.at));return d};
 const lSince=()=>{const {s,g}=GS();if(!g.since){g.since=todayKey();gSave(s)}const [y,m,d]=g.since.split("-").map(Number);return new Date(y,m-1,d)};
 const lGot=()=>{const t=D0(),f=lSince();return LETTERS.filter(L=>{const d=LDATE(L);return d<=t&&d>=f})};
 const lUnread=()=>{const r=GS().g.lread||{};return lGot().find(L=>!r[L.id])};
 function showLetter(id,first){const L=LETTERS.find(x=>x.id===id)||lGot()[0];if(!L)return;document.querySelectorAll(".dim").forEach(d=>d.remove());const d=document.createElement("div");d.className="dim center ldim";
-  d.innerHTML=`<div class="gletter" role="dialog" aria-modal="true" aria-labelledby="lTo" tabindex="-1"><div class="gl-env" aria-hidden="true"><i class="gl-back"></i><i class="gl-front"></i><i class="gl-flap"></i></div><div class="gl-paper"><p class="gl-to" id="lTo">${esc(myNick())}님에게</p>${L.body.map(t=>`<p>${t}</p>`).join("")}<p class="gl-from">먼저 이 길을 걸어 본<br>${L.from} 선배가</p></div><button class="btn btn-p" id="lOk">${first?"마당 둘러보기":"닫기"}</button></div>`;
+  d.innerHTML=`<div class="gletter" role="dialog" aria-modal="true" aria-labelledby="lTo" tabindex="-1"><div class="gl-env" aria-hidden="true"><i class="gl-back"></i><i class="gl-front"></i><i class="gl-flap"></i></div><div class="gl-paper"><p class="gl-to" id="lTo">${esc(myNick())}님에게</p>${L.body.map(t=>`<p>${t}</p>`).join("")}<p class="gl-from">먼저 이 길을 걸어 본<br>${L.from} 선배가</p><p class="gl-who">${L.who}</p></div><button class="btn btn-p" id="lOk">${first?"마당 둘러보기":"닫기"}</button></div>`;
   document.body.appendChild(d);const close=()=>{d.remove();removeEventListener("keydown",esk);if(first){const {s,g}=GS();const was=Object.keys(g.lread||{}).length;g.lread={...(g.lread||{}),[L.id]:Date.now()};g.letter=1;gSave(s);}};
   const esk=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esk);d.querySelector("#lOk").onclick=close;setTimeout(()=>d.querySelector(".gletter").focus({preventScroll:true}),30)}
 
@@ -436,10 +441,9 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
   const pct=dayPct();
   const ms=missions(),mdone=ms.filter(x=>x.done).length,kinds=FLOWERS.filter(([k])=>bagOf(g)[k]).length;
   /* 상단: 당근이네처럼 오른쪽 위에 재화 칩 줄(꽃 송이 · 꽃 종류) + 레벨형 칩(오늘 미션 %) */
-  fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top"><button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b class="${pct>=60?"w":""}">${pct}%</b></i></button></div>
+  fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top">${(()=>{const wn=(WEA.find(x=>x[0]===r.w)||[])[1];return `<button class="dchip wx" onclick="GD.weather()" aria-label="오늘 마음 날씨 ${wn||"고르기"}"><span class="dcic">${r.w?wIcon(r.w):si("sun")}</span><b>${wn||"날씨"}</b></button>`})()}<button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b class="${pct>=60?"w":""}">${pct}%</b></i></button></div>
   <!-- 오른쪽 버튼 한 줄, 같은 간격. 꾸미기만 전체 페이지, 나머지는 아래에서 올라오는 시트 (사용자 요청 2026-12-06) -->
   <div class="yd-tr">
-    <button class="yd-ib" id="hW" onclick="GD.weather()" data-t="날씨" aria-label="마음 날씨">${si("sun")}</button>
     <button class="yd-ib" id="hTest" onclick="GD.book('tests')" data-t="테스트" aria-label="테스트">${si("heart")}</button>
     <button class="yd-ib" id="hPlay" onclick="GD.book('games')" data-t="놀이" aria-label="놀이">${si("pad")}</button>
     <button class="yd-ib" id="hDeco" onclick="GD.deco()" data-t="꾸미기" aria-label="꾸미기">${si("paint")}</button>
@@ -451,7 +455,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
   
   /* 내 꽃밭 물 주기: 하루 한 번, 물 준 날은 흙이 촉촉하게 진해짐 */
   const myWd=()=>!!(GS().g.water||{})["me"+todayKey()];
-  const myWater=GW=()=>{const m=SC.me,pi=Object.keys(GS().g.plots).map(Number).filter(i=>GS().g.plots[i]).sort((a,b)=>Math.hypot(PLOTS[a].x-m.x,PLOTS[a].y-m.y)-Math.hypot(PLOTS[b].x-m.x,PLOTS[b].y-m.y))[0],p=PLOTS[pi>=0?pi:0];SC.act("water",p.x-.05,p.y+.004,waterNow,2)};
+  const myWater=GW=()=>{const m=SC.me,pi=Object.keys(GS().g.plots).map(Number).filter(i=>PLOTS[i]&&GS().g.plots[i]).sort((a,b)=>Math.hypot(PLOTS[a].x-m.x,PLOTS[a].y-m.y)-Math.hypot(PLOTS[b].x-m.x,PLOTS[b].y-m.y))[0],p=PLOTS[pi>=0?pi:0];SC.act("water",p.x-.05,p.y+.004,waterNow,2)};
   const waterNow=()=>{const {s,g}=GS();g.water=g.water||{};g.water["me"+todayKey()]=1;let grew=0,full=0;Object.values(g.plots).forEach(f=>{const w=wOf(f);if(w<GROW){f.w=w+1;grew++;if(f.w===GROW)full++}else f.w=GROW});gSave(s);pairPush();
     SC.say({who:"꽃밭",text:full?`물을 주니 꽃이 <em class="g">활짝</em> 피었어요.`:grew?`물을 주니 꽃이 쑥 자랐어요. 내일 또 물을 주면 더 자라요.`:`꽃이 모두 활짝 피어 있어요. 물을 주니 더 싱그러워요.`})};
   const vis=()=>{const {g}=GS();return g.gb.slice(0,VSLOT.length-1).map((v,i)=>{const n=nbByFrom(v.from);return {...v,look:n?n.look:v.look,x:VSLOT[i][0],y:VSLOT[i][1],name:n?n.name:v.from}}).concat(mates())};
@@ -472,18 +476,18 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
 /* ---------- 화면: 이웃 마당 (V3, 전체 화면) ---------- */
 function nbPage2(id){const n=nbOf(id);if(!n)return go("");const wk="nb"+id+todayKey();
   const wd=()=>!!(GS().g.water||{})[wk];const sent=()=>!!(GS().g.sent||{})[id];
-  fullShell(`<div class="hud-top"><div class="hud-row">${hb("nBack",hi("back"),"","history.length>1?history.back():go('')")}<div class="ac-plate"><b>${n.name}</b></div></div>
-    <div class="hud-row">${hb("nW",wIcon(n.w),wName(n.w),"")}</div></div>
-  <div class="hud-col r">
-    ${hb("nWater",AI("water"),wd()?"물 줬어요":"물 주기","")}
-    ${hb("nWrite",AI("gbook"),sent()?"방명록 고치기":"방명록","GD.write('"+id+"')")}
-    ${hb("nNext",AI("gate"),"다른 마당","GD.next('"+id+"')")}
+  fullShell(`<div class="hud-top"><div class="hud-row">${hb("nBack",hi("back"),"","history.length>1?history.back():go('')")}<div class="ac-plate"><b>${n.name}</b></div><span class="dchip wx" aria-label="${n.name}님 마음 날씨 ${wName(n.w)}"><span class="dcic">${wIcon(n.w)}</span><b>${wName(n.w)}</b></span></div></div>
+  <!-- 내 마당과 같은 오른쪽 버튼 줄(사용자 요청: 버튼 스타일 통일) -->
+  <div class="yd-tr">
+    <button class="yd-ib" id="nWater" data-t="${wd()?"물 줬어요":"물 주기"}" aria-label="물 주기">${si("drop")}</button>
+    <button class="yd-ib" id="nWrite" onclick="GD.write('${id}')" data-t="${sent()?"방명록 고치기":"방명록"}" aria-label="방명록">${si("book")}</button>
+    <button class="yd-ib" id="nNext" onclick="GD.next('${id}')" data-t="다른 마당" aria-label="다른 마당">${si("home")}</button>
   </div>
   ${TALK}`);
-  const water=()=>{const {s,g}=GS();g.water=g.water||{};if(g.water[wk])return;g.water[wk]=1;gSave(s);toast(`${n.name}님 마당에 물을 줬어요`);const b=$("#nWater");if(b){b.querySelector("span").textContent="물 줬어요";b.disabled=true}};
+  const water=()=>{const {s,g}=GS();g.water=g.water||{};if(g.water[wk])return;g.water[wk]=1;gSave(s);toast(`${n.name}님 마당에 물을 줬어요`);const b=$("#nWater");if(b){b.dataset.t="물 줬어요";b.disabled=true}};
   const waterTalk=()=>{const was=qDone("water");water();SC.say({who:n.name,key:"host",text:"고마워요. 꽃이 반짝반짝해졌어요.",next:()=>afterQuest("water",was)})};
   const mailTalk=()=>{const {g}=GS();if(!g.look)return writeSheet(id);
-    SC.say({who:"우편함",text:`${esc(n.name)}님에게 남길 말을 골라요. 남긴 글은 ${esc(n.name)}님만 볼 수 있어요.`,ch:PHRASES.slice(0,3).map(p=>({t:p,fn:()=>{const {s,g}=GS();g.sent=g.sent||{};g.sent[id]={msg:p,t:Date.now(),name:n.name};gSave(s);const b=$("#nWrite span");if(b)b.textContent="방명록 고치기";
+    SC.say({who:"우편함",text:`${esc(n.name)}님에게 남길 말을 골라요. 남긴 글은 ${esc(n.name)}님만 볼 수 있어요.`,ch:PHRASES.slice(0,3).map(p=>({t:p,fn:()=>{const {s,g}=GS();g.sent=g.sent||{};g.sent[id]={msg:p,t:Date.now(),name:n.name};gSave(s);const b=$("#nWrite");if(b)b.dataset.t="방명록 고치기";
       SC.say({who:n.name,key:"host",text:`'${p}' 고마워요. 덕분에 힘이 나요.`})}})).concat([{t:"직접 쓰기",fn:()=>writeSheet(id)},{t:"그만두기",q:1}])})};
   $("#nWater").onclick=()=>{if(!wd())waterTalk()};if(wd())$("#nWater").disabled=true;
   SC=scene($("#isle"),{yard:()=>n.yard,talk:$("#talk"),root:$("#gfull"),clock:$("#clk"),look:()=>myLook(GS().g),weather:()=>n.w,
@@ -545,7 +549,7 @@ function gbookPage(sent,asSheet){const {s,g}=GS();
   const row=(look,name,msg,t,id,nb)=>`<button class="card gbk" ${id!=null?`onclick="GD.gb(${id})"`:nb?`onclick="go('nbg-${nb}')"`:""}><canvas data-look='${JSON.stringify(look)}' width="96" height="96"></canvas><span class="tx"><span class="cap">${name} · ${ago(Math.max(1,Math.round((Date.now()-t)/60000)))}</span><span class="body">${msg}</span></span></button>`;
   let body;
   if(sent){const e=Object.entries(g.sent||{}).sort((a,b)=>b[1].t-a[1].t);body=e.length?e.map(([id,v])=>row(myLook(g),v.name,v.msg,v.t,null,id)).join(""):`<div class="pempty"><p class="cap">아직 남긴 방명록이 없어요.</p></div><div class="btns2"><button class="btn btn-s" onclick="GD.crit()">이웃 마당에 놀러 가기</button></div>`}
-  else{body=lGot().slice().reverse().map(L=>`<button class="card gbk" onclick="GD.gbL('${L.id}')"><canvas data-look='${JSON.stringify(SENIOR.look)}' width="96" height="96"></canvas><span class="tx"><span class="cap">${L.from} 선배 · ${L.when}</span><span class="body">${L.body[0]}</span></span></button>`).join("")+g.gb.map((v,i)=>{const n=nbByFrom(v.from);return row(n?n.look:v.look,n?n.name:v.from,v.msg,v.t,i,n&&n.id)}).join("");g.gb.forEach(v=>v.read=1);gSave(s)}
+  else{body=lGot().slice().reverse().map(L=>`<button class="card gbk" onclick="GD.gbL('${L.id}')"><canvas data-look='${JSON.stringify(SENIOR.look)}' width="96" height="96"></canvas><span class="tx"><span class="cap">${L.from} 선배 · ${L.who.split(" · ")[0]}</span><span class="body">${L.body[0]}</span></span></button>`).join("")+g.gb.map((v,i)=>{const n=nbByFrom(v.from);return row(n?n.look:v.look,n?n.name:v.from,v.msg,v.t,i,n&&n.id)}).join("");g.gb.forEach(v=>v.read=1);gSave(s)}
   if(asSheet)sheet(`<h2 class="h2">방명록</h2>${seg}${body}`,"방명록");else app.innerHTML=`${backNav("방명록")}${seg}${body}`;
   document.querySelectorAll("canvas[data-look]").forEach(cv=>drawGirl(cv.getContext("2d"),48,86,76,JSON.parse(cv.dataset.look),0,0))}
 
@@ -599,7 +603,7 @@ function visitorSheet(v,n){const name=n?n.name:String(v.from||"이웃").replace(
   const d=sheet(`<div class="wprev"><canvas id="vpc" width="160" height="160"></canvas></div><h2 class="h2 vnm"></h2><p class="cap vtm"></p>
   <div class="card" style="margin-top:12px;padding:16px"><p class="cap" style="margin:0 0 4px">내 마당에 남긴 방명록</p><p class="body vmsg" style="margin:0"></p></div>
   <div class="btns2 col">${n?`<button class="btn btn-p" id="vGo"></button>`:""}<button class="btn btn-s" id="vX">닫기</button></div>`,name+" 방명록");
-  d.querySelector(".vnm").textContent=name;d.querySelector(".vtm").textContent=t?t+" 남겼어요":"";d.querySelector(".vmsg").textContent=v.msg||"";
+  d.querySelector(".vnm").textContent=name;d.querySelector(".vtm").textContent=v.who||(t?t+" 남겼어요":"");d.querySelector(".vmsg").textContent=v.msg||"";
   drawGirl(d.querySelector("#vpc").getContext("2d"),80,150,140,v.look,0,0);
   const go_=d.querySelector("#vGo");if(go_){go_.textContent=`${name}님 마당에 놀러 가기`;go_.onclick=()=>{closeSheet();go("nbg-"+n.id)}}
   d.querySelector("#vX").onclick=()=>closeSheet()}
@@ -694,8 +698,10 @@ function bookSheet(kind){const keep=[...app.childNodes],cls=document.body.classN
   try{history.replaceState(null,"","#"+kind);kind==="tests"?testRoute():Games.route();html=["book-h","book"].map(c=>app.querySelector(":scope>."+c)?.outerHTML||"").join("")}catch(e){}
   history.replaceState(null,"",h);app.replaceChildren(...keep);document.body.className=cls;
   const d=sheet(`<h2 class="h2">${kind==="tests"?"테스트":"놀이"}</h2><div class="bk-sheet">${html}</div>`,kind==="tests"?"테스트":"놀이");
-  d.addEventListener("click",e=>{if(e.target.closest(".slot"))closeSheet()},true)}
-window.GD={deco:()=>{DS=null;decoPage()},book:k=>bookSheet(k),gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
+  d.addEventListener("click",e=>{if(e.target.closest(".slot")){BKFROM=kind;closeSheet()}},true)}
+/* 시트에서 고른 테스트·놀이 소개에서 뒤로 오면 그 시트를 다시 연다 */
+let BKFROM=null;addEventListener("hashchange",e=>{const o=(e.oldURL.split("#")[1]||"");if(!BKFROM||location.hash.replace("#",""))return;const k=BKFROM;BKFROM=null;if(/^[tg]-/.test(o))setTimeout(()=>bookSheet(k),450)});
+window.GD={deco:()=>{DS=null;decoPage()},book:k=>bookSheet(k),gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when,who:L.who},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
 app.innerHTML=`<div class="gload" role="status"><span class="sr">마당을 불러오는 중이에요</span><div class="gl-top"><i class="skel"></i><i class="skel"></i><i class="skel"></i></div><div class="gl-side">${'<i class="skel"></i>'.repeat(5)}</div><div class="gl-tabs">${'<i class="skel"></i>'.repeat(4)}</div></div>`;
 window.ART.ready.then(()=>route(),()=>route());
 
@@ -719,7 +725,7 @@ function decoPage(){const {g}=GS();
   const L0=window.ART.normLook(g.look),owned=(kk,i)=>!dCost(kk,i)||own[kk+":"+i]||(kk==="house"?myYard(g).house:L0[kk])===i;
   const need=()=>{const g0=GS().g,L0=window.ART.normLook(g0.look);let n=0;for(const [kk] of ACAT){const i=DS.look[kk];if(i!==L0[kk]&&!owned(kk,i))n+=dCost(kk,i)}if(DS.house!==myYard(g0).house&&!owned("house",DS.house))n+=dCost("house",DS.house);return n};
   const n=need();
-  const html=`<div class="dc dc-sh">
+  const html=`<h2 class="h2">꾸미기</h2><div class="dc dc-sh">
   <div class="dc-seg" role="tablist">${DCAT.map((c,i)=>`<button role="tab" aria-selected="${i===DS.cat}" data-c="${i}">${c[1]}</button>`).join("")}</div>
   <div class="dc-stage">
     ${isH?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}

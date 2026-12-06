@@ -253,3 +253,26 @@ body.pg-t #app .notice{border-radius:16px;margin:0 0 12px}
 body.pg-t #app .r-top{padding:24px 20px!important}
 body.pg-t #app .stage .deco,body.pg-t #app .r-top .deco{display:none!important}
 body.pg-t #app .badges{margin-bottom:16px}body.pg-t #app .r-top .badges{margin-bottom:0}
+.gl-who{margin:4px 0 0;text-align:right;font-size:13px;color:var(--grey500,#8B95A1)}
+.dim .sheet>.h2.vnm+.cap.vtm{display:block!important;margin-top:4px}
+/* 간격 검수(2026-12-06): 제목과 바로 아래 내용이 붙지 않게 */
+.dim .sheet>.h2{margin:0 0 16px!important}
+.dim .sheet>.h2.vnm{margin-bottom:0!important}
+.h3+.cap,.h3+p.cap,div.h3+.cap,.tcard .h3+.cap{margin-top:4px!important}
+.tx>b+span,.tx>b+.cap,.vl .tx b+.cap,.ms-big .tx b+.cap{display:block;margin-top:4px!important}
+.zdrow .tx b+span,.linkrow b+span,.snapcta b+span,.reccta b+span{display:block;margin-top:4px!important}
+.mp-tx .cap+.cap{margin-top:2px!important}
+/* QA: 보조 버튼도 비활성일 때 회색 (보조 색 규칙이 더 강해 녹색으로 보이던 문제) */
+html body .btn:disabled:not(.btn-p):not(.btn-t),html body .btn-p:disabled,html body .dim .btn:disabled{background:var(--grey200)!important;color:var(--grey500)!important;cursor:default}
+/* 날씨 칩: 상단 맨 왼쪽, 오늘 마음 날씨 아이콘 + 이름 */
+.dchip.wx .dcic{display:flex;align-items:center;justify-content:center;width:32px;height:32px}
+.dchip.wx .dcic svg,.dchip.wx .dcic img{width:24px!important;height:24px!important;display:block!important}
+.dchip.wx .dcic svg.si{color:#FF9F0A}
+html body .dg-top{right:68px!important;justify-content:flex-start!important}
+html body .dg-top .dlv{flex:1 1 auto;min-width:0}html body .dg-top .dlv i{flex:1;min-width:0;width:auto!important}
+/* 페이지 제목 아래 설명글도 시트처럼 숨김(사용자 요청: 제목 아래 설명글 제거) */
+html body .fx-title>h1+p{display:none!important}html body .fx-title{padding-bottom:16px!important}
+html body .dc.dc-sh .dc-tabs+.dc-grid{margin-top:12px!important}
+#nWater svg.si{color:#3182F6}#nWrite svg.si{color:#A234C7}#nNext svg.si{color:var(--green)}
+html body .yd-ib:disabled{opacity:.6}
+.hud-row .dchip.wx{height:44px;padding-right:14px}
