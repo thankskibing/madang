@@ -632,3 +632,11 @@ html body .game .mfront{background:#F4FBF7!important;box-shadow:inset 0 0 0 1px 
 /* 벌레 쫓기: 화분 그림(Higgsfield 시트), 벌레는 화분 위로 올라온다 */
 html body .game .hole .hpot{top:30%!important;left:8%!important;right:8%!important;bottom:0!important}
 html body .game .holes .hbug{top:-8%!important;left:14%!important;width:72%!important;height:62%!important;z-index:2}
+/* 놀이 칸 크기: 식물 스도쿠와 같게(약 65px 둥근 칸, 꽃 둘레 4px) */
+html body .game .simon{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;padding:12px;max-width:320px;margin:0 auto}
+html body .game .sbtn{aspect-ratio:1/1;padding:4px!important;border-radius:16px!important}
+html body .game .cards{gap:8px!important;padding:12px;max-width:320px;margin:0 auto}
+html body .game .mcard{aspect-ratio:1/1!important}
+html body .game .mfront{padding:4px!important}
+html body .game .mfront .art3d,html body .game .sbtn .art3d{position:absolute;inset:4px;width:calc(100% - 8px)!important;height:calc(100% - 8px)!important;object-fit:contain}
+html body .game .sbtn{position:relative}

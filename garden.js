@@ -402,7 +402,7 @@ function villageSheet(){const {g}=GS();
   <div class="nbs">${NB.map(x=>`<button onclick="go('nbg-${x.id}')"><canvas data-nb="${x.id}" width="96" height="104"></canvas><span>${x.name}</span></button>`).join("")}</div>
   <div class="btns2"><button class="btn btn-p" onclick="GD.crit()">다른 마을 놀러 가기</button></div>
 `,"마을");
-  d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirl(cv.getContext("2d"),48,100,92,nbOf(cv.dataset.nb).look,0,0))}
+  d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirlC(cv,nbOf(cv.dataset.nb).look))}
 function mindSheet(){sheet(`<h2 class="h2">마음 놀이</h2><p class="cap">기다리는 시간에 가볍게 해 봐요.</p>
   <button class="s-item" onclick="go('tests')"><span class="s-ic"><svg viewBox="0 0 40 40">${CICON.star}</svg></span><span class="tx"><span class="h3">마음 테스트</span><span class="cap">스티커 ${tCount()} / 10장</span></span></button>
   <button class="s-item" onclick="go('games')"><span class="s-ic"><svg viewBox="0 0 40 40">${CICON.clover}</svg></span><span class="tx"><span class="h3">놀이하기</span><span class="cap">놀이 ${gCount()} / ${(window.GORDER||[]).length}개</span></span></button>`,"마음 놀이")}
@@ -710,19 +710,23 @@ function dexSheet(){const {g}=GS(),b=bagOf(g),kinds=FLOWERS.filter(([k])=>b[k]).
 const ALLNB=()=>NB.concat(NBX);
 const VILLS=[{id:"h1",kind:"병원",name:"봄빛 여성병원 마을",mine:1,m:["n1","n2","n4","n8","n10"]},{id:"h2",kind:"병원",name:"새싹 난임센터 마을",m:["n3","n5","n7","x1"]},{id:"h3",kind:"병원",name:"햇살 산부인과 마을",m:["n6","n9","x2","x3"]},
   {id:"r1",kind:"지역",name:"서울 마을",mine:1,m:["n1","n3","n6","n9","x2"]},{id:"r2",kind:"지역",name:"경기 마을",m:["n2","n4","n7","x1"]},{id:"r3",kind:"지역",name:"부산 마을",m:["n5","n8","n10","x3"]}];
+/* 캐릭터를 칸 가운데에: 크게 그린 뒤 실제 그림 테두리를 재서 칸 한가운데에 맞춘다 — 기준점만 쓰면 머리·옷 모양 따라 치우침(사용자 지적) */
+function drawGirlC(cv,look){const T=document.createElement("canvas");T.width=T.height=240;const t=T.getContext("2d");drawGirl(t,120,220,200,look,0,0);
+  let D;try{D=t.getImageData(0,0,240,240).data}catch(e){return}let x0=240,y0=240,x1=-1,y1=-1;for(let y=0;y<240;y++)for(let x=0;x<240;x++)if(D[(y*240+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return;const w=x1-x0+1,h=y1-y0+1,k=Math.min((cv.width-4)/w,(cv.height-4)/h),c=cv.getContext("2d");c.clearRect(0,0,cv.width,cv.height);c.drawImage(T,x0,y0,w,h,(cv.width-w*k)/2,(cv.height-h*k)/2,w*k,h*k)}
 function villageList(){const card=v=>`<button class="vl" data-v="${v.id}"><span class="vl-ic vl-four" aria-hidden="true">${v.m.slice(0,4).map(n=>`<canvas data-vnb="${n}" width="48" height="48"></canvas>`).join("")}</span><span class="tx"><b>${v.name}${v.mine?`<em>내 마을</em>`:""}</b><span class="cap">이웃 ${v.m.length}명</span></span>${sol("chev",20)}</button>`;
   const d=sheet(`<h2 class="h2">마을</h2><p class="cap">같은 병원, 같은 지역 이웃이 모여 사는 마을이에요. 마을을 골라 들어가 보세요.</p>
   <div class="seg vl-seg" role="tablist">${["병원","지역"].map(k=>`<button role="tab" data-k="${k}" class="${VLK===k?"on":""}" aria-selected="${VLK===k}">${k}별 마을</button>`).join("")}</div><div class="vl-list"></div>`,"마을");
   /* 병원별 · 지역별을 탭으로 나눔(사용자 요청) */
   const list=d.querySelector(".vl-list"),show=()=>{list.innerHTML=VILLS.filter(v=>v.kind===VLK).map(card).join("");d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===VLK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)});
-    /* 마을 표시: 이웃 4명을 Z 순서(위 왼쪽 → 위 오른쪽 → 아래 왼쪽 → 아래 오른쪽)로 */list.querySelectorAll("canvas[data-vnb]").forEach(cv=>{const n=nbOf(cv.dataset.vnb);n&&drawGirl(cv.getContext("2d"),24,47,44,n.look,0,0)});
+    /* 마을 표시: 이웃 4명을 Z 순서(위 왼쪽 → 위 오른쪽 → 아래 왼쪽 → 아래 오른쪽)로 */list.querySelectorAll("canvas[data-vnb]").forEach(cv=>{const n=nbOf(cv.dataset.vnb);n&&drawGirlC(cv,n.look)});
     list.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>d===app?go("vl-"+b.dataset.v):villageIn(b.dataset.v))};
   d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{VLK=t.dataset.k;show()});show()}
 let VLK="병원";
 function villageIn(id){const v=VILLS.find(x=>x.id===id);
   const d=sheet(`<h2 class="h2">${v.name}</h2><p class="cap">${v.kind==="병원"?"같은 병원에 다니는":"같은 지역에 사는"} 이웃 ${v.m.length}명이에요. 이웃을 골라 마당에 놀러 가요.</p>
   <div class="nbs">${v.m.map(nid=>{const x=nbOf(nid);return `<button onclick="go('nbg-${x.id}')"><canvas data-nb="${x.id}" width="96" height="104"></canvas><span>${x.name}</span></button>`}).join("")}</div>`,v.name);
-  d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirl(cv.getContext("2d"),48,100,92,nbOf(cv.dataset.nb).look,0,0))}
+  d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirlC(cv,nbOf(cv.dataset.nb).look))}
 function decoPick(){const d=sheet(`<h2 class="h2">꾸미기</h2><p class="cap">무엇을 꾸밀까요?</p><div class="btns2"><button class="btn btn-s" data-k="av">캐릭터</button><button class="btn btn-p" data-k="yd">마당</button></div>`,"꾸미기");d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{closeSheet();b.dataset.k==="av"?go('avatar'):yardSheet()})}
 /* 테스트·놀이 시트: 기존 화면 함수가 그린 스티커북을 그대로 빌려 와서(마당 노드는 잠깐 빼 두었다 되돌림) 시트에 담는다 */
 /* 테스트·놀이를 한 시트에 탭으로(마을 목록과 같은 줄 스타일, 사용자 요청 2026-12-06) */
