@@ -3193,9 +3193,14 @@ function plansPage(){const P=[["free","무료","누구나",["약 기록, 마음 
   <div class="plans" role="radiogroup" aria-label="이용 방식 고르기">${P.map(([k,n,who,f])=>{const buy=PLAN_BUY[k];return `<${buy?`button type="button" role="radio" aria-checked="false" data-k="${k}" onclick="planPick(this)"`:"div"} class="card plan ${buy?"":"info"}"><div class="yp-h"><h3 class="h3">${n}</h3>${pay(k)}</div><p class="cap" style="margin-top:4px">${who}${k==="free"?" · "+buy:""}</p><ul class="flist">${f.map(x=>`<li>${x}</li>`).join("")}</ul></${buy?"button":"div"}>`}).join("")}</div>
   <div class="bar"><div class="in"><button class="btn btn-p" id="payBtn" disabled onclick="planPay()">이용 방식을 골라 주세요</button></div></div>`}
 /* 환자가 직접 고르는 방식만 선택 가능. shortcut: 실제 결제 연동 없이 안내 토스트만, 결제 대행사 붙일 때 planPay 교체 */
-const PLAN_BUY={free:"지금 쓰는 중",sub:"월 구독",once:"한 번 결제"};
-function planPick(el){document.querySelectorAll(".plan[role=radio]").forEach(b=>b.setAttribute("aria-checked",b===el?"true":"false"));const k=el.dataset.k,btn=document.getElementById("payBtn");btn.disabled=false;btn.dataset.k=k;btn.textContent=k==="free"?"무료로 계속 쓰기":el.querySelector(".h3").textContent+" 결제하기"}
-function planPay(){const b=document.getElementById("payBtn");if(b.dataset.k==="free"){history.back();return}toast("결제는 곧 열려요. 열리면 바로 알려 드릴게요")}
+const PLAN_BUY={free:"지금 쓰는 중",clinic:"병원 제휴",sub:"월 구독",once:"한 번 결제",ticket:"교환권"};
+/* 결제하기를 누르면 방식별로 준비 중 안내(사용자 요청 2026-12-06) */
+const PLAN_SOON={clinic:["병원 제휴 신청하기","병원 제휴는 준비 중이에요","다니는 병원이 마당과 제휴하면 환자는 따로 내는 돈 없이 진료 일정, 서류 풀이, 판정 알림을 쓸 수 있어요. 제휴 병원은 차례로 열고 있어요."],
+ sub:["결제하기","마당 플러스 결제는 준비 중이에요","지금은 결제를 받지 않아요. 결제가 열리면 알림으로 먼저 알려 드릴게요. 그동안 돌봄 기능은 모두 무료로 쓸 수 있어요."],
+ once:["결제하기","1회 구매는 준비 중이에요","이번 회차 종합 리포트를 한 번만 사는 방식이에요. 결제가 열리면 알림으로 알려 드릴게요."],
+ ticket:["교환권 쓰기","교환권은 준비 중이에요","스티커 10장을 모을 때마다 교환권 1장을 받아요. 교환권으로 종합 리포트를 받는 기능은 곧 열려요."]};
+function planPick(el){document.querySelectorAll(".plan[role=radio]").forEach(b=>b.setAttribute("aria-checked",b===el?"true":"false"));const k=el.dataset.k,btn=document.getElementById("payBtn");btn.disabled=false;btn.dataset.k=k;btn.textContent=k==="free"?"무료로 계속 쓰기":k==="sub"||k==="once"?el.querySelector(".h3").textContent+" 결제하기":PLAN_SOON[k][0]}
+function planPay(){const b=document.getElementById("payBtn");if(b.dataset.k==="free"){history.back();return}const [,t,c]=PLAN_SOON[b.dataset.k];document.querySelectorAll(".dim").forEach(d=>d.remove());const d=document.createElement("div");d.className="dim";d.onclick=e=>{if(e.target===d)d.remove()};d.innerHTML=`<div class="sheet" role="dialog" aria-label="${t}"><h2 class="h2">${t}</h2><p class="body" style="margin-top:8px;color:#4E5968">${c}</p><div class="btns2"><button class="btn btn-p">확인</button></div></div>`;d.querySelector(".btn").onclick=()=>d.remove();document.body.appendChild(d)}
 
 /* ---- tab bar & router ---- */
 const TABS=[["today","마당",'<path d="M4 11l8-6 8 6v8a1 1 0 01-1 1h-4v-5H9v5H5a1 1 0 01-1-1z"/>'],["village","마을",'<circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c.8-3 3-4.5 5-4.5s4.2 1.5 5 4.5M11 19c.8-3 3-4.5 5-4.5s4.2 1.5 5 4.5"/>'],["result","리포트",'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'],["tests","마음",'<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'],["my","마이",'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/>']];
