@@ -616,4 +616,3 @@ html body #hDeco svg.si{color:#A234C7!important}html body #hGb svg.si{color:#318
 
 /* 집 고르기 칸: 배경 없는 집 그림을 칸 안에 통째로 */
 html body .dc-grid.hs i,html body .hgrid button i{background-size:contain!important;background-position:50% 50%!important;background-repeat:no-repeat!important}
-html body .dc-stage.yd{height:309px!important}
