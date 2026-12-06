@@ -3666,13 +3666,14 @@ function stack(){
   const kb=$("#kb"),kw=$("#kw");W=kb.clientWidth;const H=kb.clientHeight;
   const cols=["#D9A06B","#C98B52","#E0B07E","#B97A45"];
   const mk=(x,w,i)=>{const c=cols[i%cols.length];const d=document.createElement("div");d.className="kblk";d.style.cssText=`left:${x}px;width:${w}px;bottom:${i*BH}px`;
-    d.innerHTML=`<div class="gcrate" style="background-image:url(assets/gp/p5_${14+i%5}.webp)"></div>`;kw.appendChild(d);return d};
+    d.innerHTML=`<div class="gcrate" style="background-image:url(assets/gp/p5_${14+i%5}.webp)"></div>`;fit(d,w);kw.appendChild(d);return d};
+  const fit=(d,w)=>{const n=Math.max(1,Math.round(w/58));d.firstChild.style.backgroundSize=`${w/n}px 100%`};/* 상자가 반쪽으로 잘리지 않게 폭에 맞는 개수로 늘린다(상자 그림 폭 약 58px) */
   blocks.push({x:(W-W0)/2,w:W0,el:mk((W-W0)/2,W0,0)});
   const spawn=()=>{const pv=blocks[blocks.length-1],i=blocks.length;cur={x:dir>0?-pv.w:W,w:pv.w,el:mk(0,pv.w,i),sp:2.2+i*0.12};dir=-dir};
   const loop=()=>{if(cur){cur.x+=cur.sp*(dir>0?-1:1);if(cur.x<-cur.w||cur.x>W){dir=-dir}cur.el.style.left=cur.x+"px"}raf=requestAnimationFrame(loop)};
   const place=()=>{if(over||!cur)return;const pv=blocks[blocks.length-1],l=Math.max(cur.x,pv.x),r=Math.min(cur.x+cur.w,pv.x+pv.w);
     if(r-l<=4){over=true;cur.el.classList.add("fall");cancelAnimationFrame(raf);const nb=saveRec("stack",h);later(()=>result("stack",{score:h,big:`화단 ${h}층을 쌓았어요`,msg:"차곡차곡 쌓아 올린 만큼 꽃탑이 높아졌어요.",newBest:nb}),500);return}
-    cur.x=l;cur.w=r-l;cur.el.style.left=l+"px";cur.el.style.width=cur.w+"px";blocks.push(cur);h++;$("#kh").textContent=h;
+    cur.x=l;cur.w=r-l;cur.el.style.left=l+"px";cur.el.style.width=cur.w+"px";fit(cur.el,cur.w);blocks.push(cur);h++;$("#kh").textContent=h;
     const off=Math.max(0,(blocks.length+3)*BH-H);kw.style.transform=`translateY(${off}px)`;cur=null;spawn()};
   $("#kbtn").onclick=place;kb.onclick=place;spawn();raf=requestAnimationFrame(loop);STOP.push(()=>cancelAnimationFrame(raf));
 }
