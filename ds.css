@@ -182,3 +182,5 @@ body.pg-play #app .tkstrip>span{flex:1;text-align:left}
 body.pg-new #app .dc-grid button.on,.dc-grid button.on{box-shadow:none!important;border:0!important;background:#F0FAF6!important}
 /* 꾸미기·테스트·놀이도 위로: 날씨·방명록·놀러가기 묶음(높이 176) 바로 아래, 묶음 안 간격(22)보다 넓은 40px을 띄워 두 묶음이 구분되게 */
 .yd-br{top:calc(12px + env(safe-area-inset-top,0px) + 176px + 40px)!important;bottom:auto!important}
+/* 2026-12-06 아이콘 색: 놀러가기 남색, 꾸미기 브라운, 테스트 빨강, 놀이 블랙 */
+#hVil svg.si{color:#2B3F6C}#hDeco svg.si{color:#9C6B4E}#hTest svg.si{color:#F04452}#hPlay svg.si{color:#191F28}
