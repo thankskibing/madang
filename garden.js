@@ -714,8 +714,8 @@ function bookRows(kind){const keep=[...app.childNodes],cls=document.body.classNa
   try{history.replaceState(null,"","#"+kind);kind==="tests"?testRoute():Games.route();tmp.innerHTML=app.querySelector(":scope>.book")?.innerHTML||"";var cnt=app.querySelector(":scope>.book-h .badge")?.textContent||""}catch(e){}
   history.replaceState(null,"",h);app.replaceChildren(...keep);document.body.className=cls;
   const rows=[...tmp.querySelectorAll(".slot")].map(sl=>{const oc=sl.getAttribute("onclick")||"",id=(oc.match(/go\('([^']+)'\)/)||[])[1]||"",done=!sl.classList.contains("empty"),
-    fk=sl.querySelector("[data-fk]")?.dataset.fk||(id.startsWith("g-")?GFL[id.slice(2)]:""),t=(sl.getAttribute("aria-label")||sl.querySelector(".q")?.textContent||"").replace(/ ?(결과 보기|시작하기|하기)$/,"");
-    return `<button class="vl bk-row" onclick="${oc.replace(/"/g,"&quot;")}"><span class="vl-ic">${fk?fThumb(fk):""}</span><span class="tx"><b>${t}</b><span class="cap">${fk?`<em class="bk-f">${fName(fk)}${done?" 받음":""}</em> · `:""}${esc0(id.startsWith("g-")?BKD[id.slice(2)]:(typeof TESTS==="object"&&TESTS[id.replace(/^[tr]-/,"").split("-")[0]]||{}).sub||"")}</span></span>${sol("chev",20)}</button>`}).join("");
+    fk=sl.querySelector("[data-fk]")?.dataset.fk||(id.startsWith("g-")?GFL[id.slice(2)]:""),t=(sl.getAttribute("aria-label")||sl.querySelector(".q")?.textContent||"").replace(/ ?(결과 보기|테스트 하러 가기|시작하기|하기)$/,"");
+    return `<button class="vl bk-row${done?" got":""}" onclick="${oc.replace(/"/g,"&quot;")}"><span class="vl-ic">${fk?fThumb(fk):""}</span><span class="tx"><b>${t}</b><span class="cap">${fk?`<em class="bk-f">${fName(fk)}</em> · `:""}${esc0(id.startsWith("g-")?BKD[id.slice(2)]:(typeof TESTS==="object"&&TESTS[id.replace(/^[tr]-/,"").split("-")[0]]||{}).sub||"")}</span></span>${sol("chev",20)}</button>`}).join("");
   return {rows,cnt}}
 let BKK="tests";
 /* 활동 시트 한 줄 설명. 놀이 소개 문구(sub)에는 바뀌기 전 꽃 이름이 들어 있어 따로 둔다 */

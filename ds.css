@@ -573,3 +573,9 @@ html body .reccta,html body .snapcta,html body .qc{width:calc(100% - 40px)!impor
 /* 미션 보상 '받기': 보상 줄 아래로 내려 카드 폭을 꽉 채움 */
 html body .ms-big{flex-wrap:wrap!important}
 html body .ms-big .ms-b{flex:1 0 100%!important;width:100%!important;height:52px!important;min-height:52px!important;margin-top:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
+/* 활동: 받은 항목은 글자 대신 배경을 연초록으로 칠함(다른 받은 칸과 같은 green50) */
+html body .dim .sheet .vl.bk-row.got,html body .vl.bk-row.got{background:#F0FAF6!important;border-radius:16px!important;padding-left:12px!important;padding-right:12px!important;box-shadow:none!important;border-top-color:transparent!important}
+html body .dim .sheet .vl.bk-row.got+.vl.bk-row{border-top-color:transparent!important}
+/* 칠한 줄과 안 칠한 줄의 글자 시작점을 맞춤: 활동 줄은 모두 좌우 12 안쪽 여백 + 4 간격, 구분선 없음 */
+html body .dim .sheet .vl.bk-row{padding:12px!important;border-radius:16px!important;box-shadow:none!important}
+html body .dim .sheet .vl.bk-row+.vl.bk-row{margin-top:4px!important}
