@@ -622,6 +622,7 @@ html body .game .sbtn.lit{background:color-mix(in srgb,var(--c) 60%,#fff)!import
 html body .game .simon.watch .sbtn:not(.lit){opacity:.4}
 /* 놀이 판 배경: 하늘·잔디 줄무늬 대신 한 가지 부드러운 색 */
 html body .game .cbox,html body .game .kbox,html body .game .fbox,html body .game .holes,html body .game .dyard{background:linear-gradient(180deg,#F4FBF7,#E6F5EC)!important;box-shadow:none!important}
+html body .game .cbox,html body .game .kbox,html body .game .holes,html body .game .dyard{background:url(assets/gp/board_bg.webp) center bottom/cover no-repeat,#E6F5EC!important}
 /* 씨앗 떨어뜨리기: 코드로 그린 하늘·울타리 대신 바깥 판과 같은 부드러운 색 */
 html body .game .dbox{background:transparent!important}
 html body .game .dbin .art3d{width:100%;height:100%;object-fit:contain}
