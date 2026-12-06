@@ -475,3 +475,22 @@ html body #app .card.gbk,html body .dim .sheet .gbk{background:none!important;bo
 html body #app .card.gbk .tx,html body .dim .sheet .gbk .tx{min-width:0;flex:1}
 html body .game .sc.fx{min-height:0!important}
 html body .game .sbtn,html body .game .sc{height:auto!important;min-height:0!important;width:100%!important}
+
+/* 여정(오늘) 기준 통일(사용자 요청 2026-12-06): 회색 카드 대신 흰 섹션 + 16px 회색 띠, 세미타이틀 17/600, 목록 줄 12px·1px 구분선 */
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw){background:none!important;border-radius:0!important;box-shadow:none!important;margin:0 -20px!important;padding:24px 20px 12px!important;border-top:16px solid var(--grey100,#F2F4F6)!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>.h3:first-child,html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>.yp-h:first-child{margin:0 0 10px!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>.yp-h .h3{margin:0!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw) .btn-s{background:var(--green50)!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw) .flist,html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>ul{list-style:none!important;padding:0!important;margin:0!important;display:block!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw) .flist li,html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>ul>li{padding:12px 0!important;margin:0!important;box-shadow:inset 0 1px var(--grey100,#F2F4F6);font-size:15px!important;line-height:22px!important;color:#191F28!important}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw) .flist li:first-child,html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>ul>li:first-child{box-shadow:none}
+html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw) .flist li::before,html body #app>.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw)>ul>li::before{display:none!important}
+html body #app>.card.rv2+.card.rv2{border-top:1px solid var(--grey100,#F2F4F6)!important;padding-top:12px!important}
+html body #app>.card.rv2+.card.rv2{padding-top:12px!important}
+html body #app>.sec-h{margin:0 -20px!important;padding:24px 20px 10px!important;border-top:16px solid var(--grey100,#F2F4F6)}
+html body #app>.sec-h h2,html body #app>.sec-h .h2{font-size:17px!important;line-height:24px!important;letter-spacing:-0.005em!important;font-weight:600!important}
+html body #app>.sec-h+.card{border-top:0!important;padding-top:0!important}
+html body #app>.sec-h+.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw){border-top:0!important;padding-top:0!important}
+html body #app>.pair-card .btn,html body #app #pdMake,html body #app #pdJoin{background:var(--green50)!important}
+html body #app .my-prof{box-shadow:none!important}
+html body #app>.hero:not(:has(.cap,.chips,.bdg))+.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw){border-top:0!important;padding-top:8px!important}
