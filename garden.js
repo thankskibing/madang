@@ -210,7 +210,8 @@ function scene(cv,o){
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.05*ps,h=K*.024*ps;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
+    /* 심을 때·물 줄 때·그 뒤에도 내 캐릭터 가까이 있는 꽃은 캐릭터보다 앞에 그린다(사용자 요청) */
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y,me.y+.001):p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.05*ps,h=K*.024*ps;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
