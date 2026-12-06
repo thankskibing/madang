@@ -109,7 +109,7 @@ function memo(){const s=CS();const q=s.q||[];const done=s.qdone||[];
   <div class="card"><form class="jadd" id="qF"><label class="sr" for="qI">질문</label><input class="inp" id="qI" maxlength="60" placeholder="물어볼 것을 적어요"><button class="btn btn-p sm" id="qB" disabled>추가</button></form>
     ${q.length?`<ul class="jql">${q.map((x,i)=>`<li><button class="ck0" aria-label="물어봤어요" onclick="JR.asked(${i})"></button><span>${esc(x)}</span><button class="tlink del" onclick="JR.delQ(${i})">삭제</button></li>`).join("")}</ul>`:`<p class="cap" style="margin-top:12px">아직 적어 둔 질문이 없어요.</p>`}</div>
   <div class="card"><h2 class="h3">이식 단계에서 자주 묻는 질문</h2><p class="cap" style="margin-top:4px">누르면 위 목록에 들어가요.</p>
-    <div class="chips" style="margin-top:12px">${FAQ.map(f=>`<button class="fchip ${q.includes(f)?"on":""}" data-f="${esc(f)}">${f}</button>`).join("")}</div></div>
+    <div class="chips" style="margin-top:12px">${FAQ.map(f=>`<button class="fchip ck ${q.includes(f)?"on":""}" data-f="${esc(f)}">${f}</button>`).join("")}</div></div>
   ${done.length?`<div class="card"><h2 class="h3">물어본 질문</h2><ul class="jql done">${done.map((x,i)=>`<li><span class="ck1" aria-hidden="true">${IC.check}</span><span>${esc(x)}</span><button class="tlink del" onclick="JR.undo(${i})">되돌리기</button></li>`).join("")}</ul></div>`:""}`;
   const I=$("#qI"),B=$("#qB");I.oninput=()=>B.disabled=!I.value.trim();
   $("#qF").onsubmit=e=>{e.preventDefault();const v=I.value.trim();if(!v)return;const s=CS();if(!s.q.includes(v))s.q.push(v);CSsave(s);toast("질문을 적었어요");memo()};

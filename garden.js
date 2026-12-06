@@ -59,7 +59,7 @@ let OBST=[];
 /* 코드로 그린 나무·강아지·소품은 뺌(그림은 Higgsfield 것만). Higgsfield 소품이 생기면 여기에 장애물로 다시 넣기 */
 function setObst(Y){OBST=[]}
 function loadAll(){if(LOADING)return LOADING;
-  LOADING=Promise.all([loadImage("assets/yard4_00.jpg"),loadSheet("assets/isle_props_clean.webp",3,4,{key:false}),loadSheet("assets/pets.webp",3,4,{auto:true})]).then(([b,p,pt])=>{IMG.bg=b;IMG.props=p;IMG.pets=pt;
+  LOADING=Promise.all([loadImage("assets/yard4_00.jpg"),loadSheet("assets/isle_props_clean.webp?v=2",3,4,{key:false}),loadSheet("assets/pets.webp",3,4,{auto:true})]).then(([b,p,pt])=>{IMG.bg=b;IMG.props=p;IMG.pets=pt;
     return window.ART.ready.then(A=>{IMG.f=A.fl;IMG.soil=A.soil})});
   return LOADING}
 
@@ -156,7 +156,7 @@ function scene(cv,o){
     if(f.k.startsWith("i:")){const col=+f.k.slice(2);drawCell(c,IMG.props.cells[f.small?1:0][col],x+sway,y+K*.008,{height:h})}
     else{const im=IMG.f[f.k];if(!im)return;const hh=h*1.05,w=hh*im.width/im.height;c.drawImage(im,x-w/2+sway,y+K*.008-hh,w,hh)}}
   /* 이름표: 발밑에 배경 없이 흰 글씨 + 어두운 테두리(재혼황후 픽셀 방명록 방식). 말풍선이 먼저 보이게 작게 */
-  function tag(x,foot,t,mine){c.save();const fs=11*dpr;c.font=`600 ${fs}px Pretendard, 'Noto Sans KR', sans-serif`;c.textAlign="center";c.textBaseline="top";const y=foot+6*dpr;
+  function tag(x,foot,t,mine){c.save();const fs=13*dpr;c.font=`600 ${fs}px Pretendard, 'Noto Sans KR', sans-serif`;c.textAlign="center";c.textBaseline="top";const y=foot+6*dpr;
     c.lineJoin="round";c.lineWidth=3*dpr;c.strokeStyle=mine?"rgba(2,120,72,.85)":"rgba(25,31,40,.6)";c.strokeText(t,x,y);c.fillStyle="#fff";c.fillText(t,x,y);c.restore()}
   /* 지금 화면에 보이는 마당 범위(오른쪽 버튼 줄 · 이름표 자리 빼고) */
   function vrect(){const side=(document.querySelector("#gfull .hud-col.r")?84:0)*dpr;return {x0:CX/DW+.03,x1:(CX+W-side)/DW-.03,y0:Math.max(WY0,(CY+.095*K)/K),y1:(CY+H-26*dpr)/K}}
@@ -266,7 +266,7 @@ function scene(cv,o){
     const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
     for(const pp of ps){const b=BUB.get(key(pp));if(!b)continue;const age=now-b.t0,al=reduce?1:Math.max(0,Math.min(1,age/400,(BUB_T-age)/700));if(!al)continue;
       /* 흰색 둥근 말풍선 + 가운데 꼬리, 검은 테두리 대신 부드러운 그림자 */
-      const [x,y]=P(pp.x,pp.y);c.save();c.globalAlpha=al;const fs=13*dpr,lh=19*dpr,pad=16*dpr,maxW=196*dpr;c.font=`500 ${fs}px Pretendard, 'Noto Sans KR', sans-serif`;
+      const [x,y]=P(pp.x,pp.y);c.save();c.globalAlpha=al;const fs=13*dpr,lh=18*dpr,pad=16*dpr,maxW=196*dpr;c.font=`500 ${fs}px Pretendard, 'Noto Sans KR', sans-serif`;
       const ls=bubLines(bubText(pp),maxW-pad*2),w=Math.min(maxW,Math.max(...ls.map(l=>c.measureText(l).width))+pad*2),h=ls.length*lh+pad*1.1,
         rise=reduce?0:(1-Math.min(1,age/400))*4*dpr,bot=y-.082*K-9*dpr+rise,bx=Math.max(4*dpr,Math.min(W-w-4*dpr,x-w/2)),by=bot-h,
         tx=Math.max(bx+18*dpr,Math.min(bx+w-18*dpr,x));
@@ -316,7 +316,7 @@ function weatherSheet(){const r=dayRec(todayKey());WSEL=r.w;
   <div class="btns2"><button class="btn btn-p" id="wMore" ${WSEL?"":"disabled"}>마음도 남기기</button><button class="btn btn-s" id="wOnly" ${WSEL?"":"disabled"}>날씨만 남기고 끝내기</button></div>`,"오늘 마음 날씨");
   d.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{WSEL=b.dataset.w;d.querySelectorAll("[data-w]").forEach(x=>x.classList.toggle("on",x===b));d.querySelector("#wMore").disabled=false;d.querySelector("#wOnly").disabled=false});
   const save=()=>{const s=CS();const k=todayKey();const r=s.days[k]||{t:{},w:null,sym:[]};r.w=WSEL;s.days[k]=r;CSsave(s)};
-  d.querySelector("#wOnly").onclick=()=>{save();toast("마음 날씨를 남겼어요");goBack("")};
+  /* 날씨만 남기면 지금 화면에 그대로 머문다(이전엔 뒤로 가기라 다른 페이지로 튐) */d.querySelector("#wOnly").onclick=()=>{save();closeSheet();toast("마음 날씨를 남겼어요");typeof route==="function"&&route()};
   d.querySelector("#wMore").onclick=()=>{save();closeSheet();go("mood")}}
 
 
@@ -343,7 +343,7 @@ function pullPlot(i){const {s,g}=GS();delete g.plots[i];gSave(s);pairPush();toas
 function matchNb(crit,exclude){const r=dayRec(todayKey());let pool=NB.filter(n=>n.id!==exclude&&crit.every(k=>k==="w"?n.w===r.w:n.c[k]));let other=false;if(!pool.length){pool=NBX.filter(n=>n.id!==exclude);other=true}return {n:pool[Math.floor(Math.random()*pool.length)],other}}
 function critSheet(){const {g}=GS();let sel=new Set(g.crit||[]);
   const d=sheet(`<h2 class="h2">누구네 마당에 놀러 갈까요</h2><p class="cap">여러 기준을 함께 고를 수 있어요. 맞는 마당 중 한 곳으로 가요.</p>
-  <div class="chips">${CRIT.map(([k,n])=>`<button class="fchip ${sel.has(k)?"on":""}" data-c="${k}">${n}</button>`).join("")}</div>
+  <div class="chips">${CRIT.map(([k,n])=>`<button class="fchip ck ${sel.has(k)?"on":""}" data-c="${k}">${n}</button>`).join("")}</div>
   <div class="btns2"><button class="btn btn-p" id="cGo">놀러 가기</button></div>`,"이웃 마당 고르기");
   d.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{const k=b.dataset.c;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle("on",sel.has(k))});
   d.querySelector("#cGo").onclick=()=>{const {s,g}=GS();g.crit=[...sel];gSave(s);const m=matchNb(g.crit);closeSheet();if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}}
@@ -530,7 +530,7 @@ const MOODW=["가라앉아 있어요","괜히 눈물이 나요","작은 증상�
 function moodPage(){seedPast();const r=dayRec(todayKey());const done=TASKS.filter(x=>r.t[x[0]]).length;const sel=new Set(r.mw||[]);const SR=null;/* 아티팩트 화면에서는 마이크를 쓸 수 없어 말로 남기기를 두지 않는다 */
   app.innerHTML=`${backNav("오늘의 마음")}<div class="gstrip">${r.w?wIcon(r.w):""}<span>이식 ${ME.day}일째 · 오늘 처치 ${done} / ${TASKS.length}</span></div>
   <div class="sec-h px"><h2 class="h2">지금 마음에 가까운 말</h2></div><p class="cap" style="margin:-4px 4px 0">여러 개 골라도, 안 골라도 괜찮아요.</p>
-  <div class="chips" style="margin:12px 0 0">${MOODW.map(w=>`<button class="fchip ${sel.has(w)?"on":""}" data-m="${w}">${w}</button>`).join("")}</div>
+  <div class="chips" style="margin:12px 0 0">${MOODW.map(w=>`<button class="fchip ck ${sel.has(w)?"on":""}" data-m="${w}">${w}</button>`).join("")}</div>
   <div class="sec-h px"><h2 class="h2">더 남기고 싶은 말</h2></div>
   <textarea id="mt" class="ta" rows="4" placeholder="오늘 마음을 자유롭게 적어요">${r.mt||""}</textarea>
   ${SR?`<button class="btn btn-s" style="margin-top:8px" id="mVoice">말로 남기기</button>`:""}
@@ -621,9 +621,9 @@ function yardSheet(){const {g}=GS();const cur=myYard(g);const lab=t=>`<p class="
 function pairFill(b){pairInit().then(ok=>{if(!b.isConnected)return;const {g}=GS();
     /* shortcut: 로그인 없이 볼 때는 로그인한 것처럼 화면만 보여 준다(연결은 안 됨). 실제 계정 연동 때 지운다 */
     if(!ok){b.innerHTML=PAIR2;b.querySelector("#pdCode").hidden=true;
-      b.querySelector("#pdMake").onclick=()=>{const c=b.querySelector("#pdCode");c.hidden=false;c.innerHTML=`<p class="cap" style="margin-top:10px">초대 코드 <b style="font-size:17px;letter-spacing:.12em;color:var(--grey900)">MD7K2Q</b></p>`;toast("초대 코드를 만들었어요")};
+      b.querySelector("#pdMake").onclick=()=>{const c=b.querySelector("#pdCode");c.hidden=false;c.innerHTML=`<p class="cap" style="margin-top:10px">초대 코드 <b style="font-size:17px;line-height:24px;letter-spacing:-0.005em;color:var(--grey900)">MD7K2Q</b></p>`;toast("초대 코드를 만들었어요")};
       b.querySelector("#pdJoin").onclick=()=>codeSheet(()=>toast("배우자와 연결했어요"));return}
-    if(g.garden){const code=(SNAP&&SNAP.code)||g.pcode||"";const names=mateIds().map(id=>MNAME[id]).filter(Boolean);b.innerHTML=`<p class="cap">같은 꽃밭을 함께 키우고 있어요.${mateIds().length?` 함께하는 사람: <b class="pn"></b>`:` 아직 배우자가 들어오지 않았어요.`}</p>${code?`<p class="cap" style="margin-top:6px">초대 코드 <b style="font-size:17px;letter-spacing:.12em;color:var(--grey900)" class="pc"></b></p>`:""}<div class="btns2"><button class="btn btn-s" onclick="GD.pairStop()">함께 키우기 그만두기</button></div>`;
+    if(g.garden){const code=(SNAP&&SNAP.code)||g.pcode||"";const names=mateIds().map(id=>MNAME[id]).filter(Boolean);b.innerHTML=`<p class="cap">같은 꽃밭을 함께 키우고 있어요.${mateIds().length?` 함께하는 사람: <b class="pn"></b>`:` 아직 배우자가 들어오지 않았어요.`}</p>${code?`<p class="cap" style="margin-top:6px">초대 코드 <b style="font-size:17px;line-height:24px;letter-spacing:-0.005em;color:var(--grey900)" class="pc"></b></p>`:""}<div class="btns2"><button class="btn btn-s" onclick="GD.pairStop()">함께 키우기 그만두기</button></div>`;
       const pn=b.querySelector(".pn");if(pn)pn.textContent=names.join(", ")||"배우자";const pc=b.querySelector(".pc");if(pc)pc.textContent=code;return}
     b.innerHTML=PAIR2;b.querySelector("#pdCode").hidden=true;b.querySelector("#pdMake").onclick=()=>GD.pairStart();
     b.querySelector("#pdJoin").onclick=()=>codeSheet(v=>GD.pairJoin(v))})}
@@ -688,11 +688,12 @@ function dexSheet(){const {g}=GS(),b=bagOf(g),kinds=FLOWERS.filter(([k])=>b[k]).
 const ALLNB=()=>NB.concat(NBX);
 const VILLS=[{id:"h1",kind:"병원",name:"봄빛 여성병원 마을",mine:1,m:["n1","n2","n4","n8","n10"]},{id:"h2",kind:"병원",name:"새싹 난임센터 마을",m:["n3","n5","n7","x1"]},{id:"h3",kind:"병원",name:"햇살 산부인과 마을",m:["n6","n9","x2","x3"]},
   {id:"r1",kind:"지역",name:"서울 마을",mine:1,m:["n1","n3","n6","n9","x2"]},{id:"r2",kind:"지역",name:"경기 마을",m:["n2","n4","n7","x1"]},{id:"r3",kind:"지역",name:"부산 마을",m:["n5","n8","n10","x3"]}];
-function villageList(){const card=v=>`<button class="vl" data-v="${v.id}"><span class="vl-ic">${si(v.kind==="병원"?"home":"town")}</span><span class="tx"><b>${v.name}${v.mine?`<em>내 마을</em>`:""}</b><span class="cap">이웃 ${v.m.length}명</span></span>${sol("chev",20)}</button>`;
+function villageList(){const card=v=>`<button class="vl" data-v="${v.id}"><span class="vl-ic vl-four" aria-hidden="true">${v.m.slice(0,4).map(n=>`<canvas data-vnb="${n}" width="48" height="48"></canvas>`).join("")}</span><span class="tx"><b>${v.name}${v.mine?`<em>내 마을</em>`:""}</b><span class="cap">이웃 ${v.m.length}명</span></span>${sol("chev",20)}</button>`;
   const d=sheet(`<h2 class="h2">마을</h2><p class="cap">같은 병원, 같은 지역 이웃이 모여 사는 마을이에요. 마을을 골라 들어가 보세요.</p>
   <div class="seg vl-seg" role="tablist">${["병원","지역"].map(k=>`<button role="tab" data-k="${k}" class="${VLK===k?"on":""}" aria-selected="${VLK===k}">${k}별 마을</button>`).join("")}</div><div class="vl-list"></div>`,"마을");
   /* 병원별 · 지역별을 탭으로 나눔(사용자 요청) */
   const list=d.querySelector(".vl-list"),show=()=>{list.innerHTML=VILLS.filter(v=>v.kind===VLK).map(card).join("");d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===VLK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)});
+    /* 마을 표시: 이웃 4명을 Z 순서(위 왼쪽 → 위 오른쪽 → 아래 왼쪽 → 아래 오른쪽)로 */list.querySelectorAll("canvas[data-vnb]").forEach(cv=>{const n=nbOf(cv.dataset.vnb);n&&drawGirl(cv.getContext("2d"),24,47,44,n.look,0,0)});
     list.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>d===app?go("vl-"+b.dataset.v):villageIn(b.dataset.v))};
   d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{VLK=t.dataset.k;show()});show()}
 let VLK="병원";

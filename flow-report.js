@@ -148,7 +148,7 @@ function rEgg(){
 }
 function rP4(){
   FX.page(`${FX.nav("검사 결과")}
-  <div class="fx-title" style="padding-top:20px"><h1>프로게스테론 (P4) 검사</h1><p class="fx-cap" style="font-size:15px;margin-top:8px">11월 14일 검사, 28 ng/mL</p></div>
+  <div class="fx-title" style="padding-top:20px"><h1>프로게스테론 (P4) 검사</h1><p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin-top:8px">11월 14일 검사, 28 ng/mL</p></div>
   <div class="icard">수치가 높은지 낮은지는 판단하지 않아요.<br>어떤 검사인지만 알려 드려요</div>
   <div class="icard"><span class="k">어떤 검사인가요?</span>프로게스테론은 자궁 내막이 배아를 맞을 준비를 하도록 돕는 호르몬이에요.</div>
   <div class="icard"><span class="k">왜 이 시기에 하나요?</span>이식 전후에 질정이나 주사 같은 약이 충분한지 볼 때 참고해요</div>
@@ -163,7 +163,7 @@ function rLock(d){
   FX.page(`${FX.nav("결과지 풀이")}
   <div class="fx-title"><p class="k">${esc(d.d)}</p><h1>${esc(d.t)}</h1></div>
   <div class="lockart" aria-hidden="true">${FX.pxSprout(40)}<i style="width:100%"></i><i style="width:75%"></i><i style="width:90%"></i><i style="width:55%"></i></div>
-  <section class="fx-sec"><h2 style="font-size:20px;font-weight:700;margin:0;color:var(--grey800)">이 결과지 풀이는 아직 자라는 중이에요</h2><p class="fx-cap" style="font-size:15px;margin-top:6px">열리면 이런 내용을 쉬운 말로 정리해 드려요</p>
+  <section class="fx-sec"><h2 style="font-size:22px;line-height:30px;letter-spacing:-0.01em;font-weight:600;margin:0;color:var(--grey800)">이 결과지 풀이는 아직 자라는 중이에요</h2><p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin-top:6px">열리면 이런 내용을 쉬운 말로 정리해 드려요</p>
     <ul class="ckl"><li>수치가 뜻하는 것</li><li>다음 검사까지 지켜볼 것</li><li>진료 때 물어볼 질문</li></ul></section>
   <div class="fx-bottom" style="padding-top:32px"><p class="fx-cap" style="text-align:center;margin-bottom:12px">알림을 신청한 분이 많은 결과지부터 열어요</p>
     <button class="zb ${on?"s":"p"}" onclick="FX.notify('${d.id}')">${on ? "알림 신청했어요 · 취소하기" : "열리면 알림 받기"}</button>
@@ -193,7 +193,7 @@ function talk(){
   <div class="fx-sec" style="padding-bottom:4px"><div class="fx-hd"><h2 class="fx-h">지난 상담</h2><span class="fx-sub">${all.length}건</span></div></div>
   <div style="padding:0 24px">${all.map((x, k) => `<button class="ztalk" onclick="${x.i != null ? `FX.openRecap(${x.i})` : `FX.talkSheet(${k - mine.length})`}"><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
   <div class="fx-gap" style="margin-top:16px"></div>
-  <section class="fx-sec"><button class="linkrow" onclick="go('memo')"><span class="tx"><b style="font-size:17px">다음 진료 때 물어볼 것 ${open}개</b><span>여정 탭에서 적어 둔 질문이에요</span></span>${I.chev}</button></section>
+  <section class="fx-sec"><button class="linkrow" onclick="go('memo')"><span class="tx"><b style="font-size:17px;line-height:24px;letter-spacing:-0.005em">다음 진료 때 물어볼 것 ${open}개</b><span>여정 탭에서 적어 둔 질문이에요</span></span>${I.chev}</button></section>
   <div style="height:80px"></div>`);
 }
 FX.talkSheet = k => { const x = TALKS[k]; const d = FX.sheet(`<h2>${esc(x.t)}</h2><p class="s-sub">${esc(x.d)}</p><ul class="dot">${x.s.split(/(?<=[.요])\s+/).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
@@ -208,7 +208,7 @@ function rec(){
   const draw = () => {
     FX.page(`${FX.nav("진료 녹음", {close: true})}
     <div style="text-align:center;padding:8px 24px 0"><span class="recpill ${REC.paused?"pa":""}" id="rp">${REC.paused ? "일시정지" : "녹음 중"}</span>
-      <p class="timer" id="tm" aria-live="off">00:00</p><p class="fx-cap" style="font-size:15px">${FX.md(FX.TODAY)} 진료</p></div>
+      <p class="timer" id="tm" aria-live="off">00:00</p><p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em">${FX.md(FX.TODAY)} 진료</p></div>
     <div class="wave" id="wv" aria-hidden="true">${[...Array(44)].map((_,i) => `<i class="${i>34?"f":""}" style="height:6px"></i>`).join("")}</div>
     <div class="live" aria-live="polite"><p class="k">받아 적는 중</p><dl id="lv"><dt>&nbsp;</dt><dd class="fx-cap">말소리를 기다리고 있어요</dd></dl></div>
     <div class="togrow" style="padding:0 24px;margin-top:20px"><div><b>녹음 파일도 함께 보관</b><span>끄면 정리한 글만 남아요</span></div><button class="tog" role="switch" aria-checked="${REC.keep}" aria-label="녹음 파일도 함께 보관" id="kp"></button></div>
@@ -249,15 +249,15 @@ function recap(){
   if(pre){ RC = make(pre, true); }
   const r = RC;
   FX.page(`${FX.nav("진료 내용 정리")}
-  <div class="fx-title" style="padding-top:16px"><h1>진료에서 들은 말을 적어요</h1><p class="fx-cap" style="font-size:15px;margin-top:8px">기억나는 대로 적으면 쉬운 말로 정리해 드려요</p></div>
+  <div class="fx-title" style="padding-top:16px"><h1>진료에서 들은 말을 적어요</h1><p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin-top:8px">기억나는 대로 적으면 쉬운 말로 정리해 드려요</p></div>
   <div class="fx-gap"></div>
   <section class="fx-sec"><textarea class="fx-ta" id="rT" maxlength="800" placeholder="선생님이 한 말을 적어요" aria-label="들은 말">${esc(r ? r.src : "")}</textarea>
     <button class="lnk" style="margin-top:12px" id="rEx">예시로 채우기${I.chev}</button>
     <button class="zb p" style="margin-top:24px" id="rGo">정리하기</button></section>
   ${r ? `<div class="fx-gap"></div><section class="fx-sec" id="rRes">
-    <p class="fx-cap" style="font-size:15px">내가 적은 말</p><div class="quote">“${esc(r.src.replace(/\s+/g, " "))}”</div>
-    <p class="fx-cap" style="font-size:15px;margin:24px 0 12px">정리한 내용</p><ul class="dot">${r.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    ${r.terms.length ? `<p class="fx-cap" style="font-size:15px;margin:24px 0 12px">어려운 용어</p><div class="zchips">${r.terms.map(t => `<button class="chip ${t===TERM?"on":""}" onclick="FX.term('${esc(t)}')">${esc(t)}</button>`).join("")}</div>
+    <p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em">내가 적은 말</p><div class="quote">“${esc(r.src.replace(/\s+/g, " "))}”</div>
+    <p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin:24px 0 12px">정리한 내용</p><ul class="dot">${r.items.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    ${r.terms.length ? `<p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin:24px 0 12px">어려운 용어</p><div class="zchips">${r.terms.map(t => `<button class="chip ${t===TERM?"on":""}" onclick="FX.term('${esc(t)}')">${esc(t)}</button>`).join("")}</div>
       <div class="term"><b>${esc(TERM)}</b><p>${esc(TERMS[TERM])}</p><button class="lnk" onclick="FX.termQ()">질문으로 저장${I.chev}</button></div>` : ""}
     <p class="fx-cap" style="margin-top:20px">들은 내용과 다르면 병원에 다시 확인해 주세요</p></section>` : ""}
   <div style="height:96px"></div>`);
@@ -311,7 +311,7 @@ function pdf(){
   <div class="pdfwrap"><div class="pdfscroll" id="pdfs" aria-label="미리보기">${[p1,p2].map(p => `<div class="pdfslot"><div class="zsc">${p}</div></div>`).join("")}</div>
     <p class="fx-cap" id="pgn">1 / 2 쪽 · 옆으로 넘겨 봐요</p></div>
   <div class="fx-bottom" style="padding-top:20px;display:flex;flex-direction:column;gap:10px"><button class="zb p" onclick="FX.print()">PDF 저장</button><button class="zb s" onclick="FX.show()">진료실에서 보여주기</button>
-    <p class="fx-cap" style="display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:15px"><span style="margin-top:2px">${FX.Ilock}</span>병원에 자동으로 보내지 않아요. 내가 저장하거나 보여줄 때만 나가요</p></div>`);
+    <p class="fx-cap" style="display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:15px;line-height:22px;letter-spacing:-0.005em"><span style="margin-top:2px">${FX.Ilock}</span>병원에 자동으로 보내지 않아요. 내가 저장하거나 보여줄 때만 나가요</p></div>`);
   tabbar(null);
   const sc = document.getElementById("pdfs"); sc.onscroll = () => { const n = Math.round(sc.scrollLeft / sc.clientWidth) + 1; document.getElementById("pgn").textContent = `${n} / 2 쪽 · 옆으로 넘겨 봐요`; };
 }
