@@ -557,7 +557,7 @@ function journeyPatch(){const h=document.querySelector("#app .hero .h1");if(h)h.
 const TABS2=[["garden","마당","home"],["today","여정","flag"],["result","리포트","chart"],["my","마이","me"]];
 /* 하단 탭은 어느 화면에서나 늘 떠 있다(사용자 요청 2026-12-06). 탭이 없는 화면은 마지막 탭을 켜 둔다 */
 let TBLAST="garden";
-tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
+tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));document.body.classList.toggle("pg-t",/^#[trgc]-/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
   t.style.display="";requestAnimationFrame(()=>document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"));
   t.innerHTML=`<div class="tb-in">${TABS2.map(([k,n,ic])=>`<button class="${cur===k?"on":""}" onclick="go('${k==="garden"?"":k}')" aria-label="${n}">${si(ic)}<span>${n}</span></button>`).join("")}</div>`};
 head=function(){return `<header class="nav"><div class="brand"><span class="wm">${BR.cap?"Madang":"madang"}</span></div></header>`};
@@ -784,7 +784,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementB
       up();new MutationObserver(up).observe(val,{childList:true,characterData:true,subtree:true})}
     const bot=document.createElement("div");bot.className="gh-bot";
     bot.innerHTML=`<button class="gh-rb" aria-label="놀이 그만하기">${sol("x",26)}</button><button class="gh-again">다시 하기</button>`;
-    bot.children[0].onclick=()=>{window.stopAll&&stopAll();go("games")};
+    bot.children[0].onclick=()=>{window.stopAll&&stopAll();go("")};
     bot.children[1].onclick=()=>{window.stopAll&&stopAll();window.RUN&&RUN[id]&&RUN[id]()};
     sec.appendChild(bot)};
   new MutationObserver(()=>{if(!app.querySelector(".game"))app.classList.remove("ghud");dress()}).observe(app,{childList:true,subtree:true});

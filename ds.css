@@ -240,3 +240,16 @@ html body .seg>button,html body .seg2>button,html body .mtabs>button,html body .
 html body .seg>button.on,html body .seg2>button.on,html body .mtabs>button.on,html body .btabs>button.on,html body .dc-tabs>button[aria-selected=true],html body .dc-seg>button[aria-selected=true]{background:#fff!important;color:var(--grey900,#191F28)!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
 html body .dc-tabs>button::after{display:none!important}
 html body .dc-tabs>button{font-size:14px!important;padding:0 6px!important}
+.bk-sheet .book-h{display:none!important}
+/* 검수: 상단 작은 버튼(편집·진료용 리포트)과 미션 이동/받기도 작은 버튼 규격, 시트 맨 아래 버튼은 큰 버튼 */
+html body .fx-pill,html body .ms-b{height:40px!important;min-height:40px!important;border-radius:10px!important;font-size:15px!important;font-weight:600!important;padding:0 14px!important;border:0!important;background:var(--green50,#F0FAF6)!important;color:var(--green-text,#028A54)!important;box-shadow:none!important}
+html body .ms-b.p:not(:disabled){background:var(--green)!important;color:#fff!important}
+html body .ms-b:disabled{background:var(--grey100)!important;color:var(--grey400,#B0B8C1)!important}
+html body .dim .sheet .sh-foot .btn{height:52px!important;min-height:52px!important;border-radius:14px!important;font-size:17px!important}
+/* 테스트·놀이 소개·결과 화면도 다른 화면과 같은 틀: 흰 바탕, 회색(grey50) 카드, 그림자 없음, 좌우 20px, 카드 사이 12px */
+body.pg-t,body.pg-t #app,body.pg-t header.nav{background:#fff!important}
+body.pg-t #app .card{background:var(--grey50,#F9FAFB)!important;box-shadow:none!important;border:0!important;border-radius:16px!important;margin:0 0 12px!important}
+body.pg-t #app .notice{border-radius:16px;margin:0 0 12px}
+body.pg-t #app .r-top{padding:24px 20px!important}
+body.pg-t #app .stage .deco,body.pg-t #app .r-top .deco{display:none!important}
+body.pg-t #app .badges{margin-bottom:16px}body.pg-t #app .r-top .badges{margin-bottom:0}

@@ -1424,7 +1424,7 @@ function intro(id){
   app.innerHTML=`
   <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('tests')">${IC.back}</button></header>
   ${S.partner&&S.partnerTest===id?`<div class="notice">짝꿍이 먼저 해 봤어요. 테스트를 마치면 두 결과를 합친 우리 마당 리포트가 열려요.</div>`:""}
-  <div class="stage">${thumb(id)}${deco("star","#FFC93C","6%","14px",90,-22)}${deco("spark","#7FD3FF","84%","30px",39,10)}${deco("heart","#FF7FA6","80%","196px",69,26)}${deco("daisy","#FFC93C","14%","214px",48,0)}${deco("cloud","#CFE6FF","70%","96px",81,-8)}${deco("sun","#FFB547","2%","70px",45,14)}${label("끝까지 하면 스티커 1장","4%","128px",-14)}</div>
+  <div class="stage">${thumb(id)}${deco("star","#FFC93C","6%","14px",90,-22)}${deco("spark","#7FD3FF","84%","30px",39,10)}${deco("heart","#FF7FA6","80%","196px",69,26)}${deco("daisy","#FFC93C","14%","214px",48,0)}${deco("cloud","#CFE6FF","70%","96px",81,-8)}${deco("sun","#FFB547","2%","70px",45,14)}</div>
   <section class="i-head">
     <h1 class="h1">${t.title}</h1>
     <p class="body">${t.sub}</p>
@@ -1505,7 +1505,7 @@ function score(t,ans){
 function finish(){
   const t=TESTS[S.id],s=score(t,S.ans);
   S.last={id:S.id,key:s.key,meta:s.meta,stage:S.stage,words:S.words};stick(S.id,s.key);TF.give(TF.of(S.id,keys(t).indexOf(s.key)));mdReward({src:"t:"+S.id,k:"pot",spec:ART.r[S.id][s.key],h:TESTS[S.id].h,name:R(TESTS[S.id],s.key).name,from:TESTS[S.id].title});
-  app.innerHTML=`<div class="load">${box(ART.t[S.id],t.h)}<p class="h2">내 마음을 닮은 스티커를 고르고 있어요</p><p class="cap">곧 스티커북에 한 장이 붙고, ${TF.name(TF.of(S.id,keys(t).indexOf(s.key)))} 한 송이를 받아요</p></div>`;
+  app.innerHTML=`<div class="load">${box(ART.t[S.id],t.h)}<p class="h2">결과를 정리하고 있어요</p><p class="cap">${TF.name(TF.of(S.id,keys(t).indexOf(s.key)))} 한 송이도 함께 받아요</p></div>`;
   scrollTo(0,0);
   setTimeout(()=>go(`r-${S.id}-${s.key.toLowerCase()}`),1600);
 }
@@ -1543,20 +1543,20 @@ function result(id,raw){
     if(S.partner&&S.partnerTest===id)body+=`<div class="card st"><h3 class="h3">짝꿍 결과와 합쳐졌어요</h3><p class="body">짝꿍은 ‘${R(t,S.partner).name}’ 유형이에요. 두 결과를 합친 우리 마당 리포트를 확인해 보세요.</p><button class="btn btn-p" style="margin-top:16px" onclick="go('c-${id}-${S.partner}-${key}')">우리 마당 리포트 보기</button></div>`;
     else body+=`<div class="card"><h3 class="h3">짝꿍도 해 보게 할까요?</h3><p class="body">링크를 받은 짝꿍이 테스트를 마치면, 두 결과를 합친 ‘우리 마당 리포트’가 열려요.</p><button class="btn btn-s" style="margin-top:16px" onclick="shareSheet('invite')">짝꿍에게 테스트 보내기</button></div>`;
   }
-  body+=mine?`<div class="cta"><h3 class="h3">스티커북에 스티커를 붙였어요</h3><p>열 장을 다 모으면 리포트 교환권을 받아요. 지금 ${bookCount()} / 10장이에요.</p><button class="btn" onclick="go('tests')">스티커북 보기</button></div>`:`<div class="cta"><h3 class="h3">나도 해 보고 스티커 받기</h3><p>테스트를 마치면 스티커북에 스티커가 붙어요.</p><button class="btn" onclick="go('t-${id}')">테스트하기</button></div>`;
+  /* 스티커북이 없어져서(2026-12-06) 스티커 안내 카드는 뺌. 다시 하기·공유·나도 해 보기는 아래 고정 버튼에 */
   body+=`<div class="card"><h3 class="h3">다른 결과도 구경해 보세요</h3><div class="others">${keys(t).map(k=>`<button class="${k===key?"me":""}" onclick="go('r-${id}-${k.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.of(id,keys(t).indexOf(k)))}</span><span>${R(t,k).name}</span></button>`).join("")}</div></div>`;
   body+=`<div class="sec-h"><h2 class="h2">다른 테스트</h2></div><div class="hscroll">${ORDER.filter(x=>x!==id).map(x=>tcard(x,1)).join("")}</div>`;
   app.innerHTML=`
-  <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('tests')">${IC.back}</button><span class="t">${t.title}</span></header>
+  <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('')">${IC.back}</button><span class="t">${t.title}</span></header>
   ${mine?"":`<div class="notice">친구가 보낸 결과예요. 나는 어떤 유형인지 확인해 보세요.</div>`}
   <section class="card r-top">
     <p class="cap">${mine?t.lead:"친구의 결과는"}</p>
-    <div class="r-fl">${TF.thumb(TF.of(id,keys(t).indexOf(key)))}</div>${mine?label("새 꽃!","calc(50% + 40px)","56px",16,"#FFC93C","#3A2A00"):""}${deco("star","#FFC93C","16px","54px",84,-24)}${deco("spark","#7FD3FF","calc(100% - 56px)","96px",36,8)}${deco("heart","#FF7FA6","calc(100% - 74px)","214px",72,26)}${deco("blob","#3FB36F","26px","236px",45,-12)}${deco("leaf","#5CC48A","calc(100% - 100px)","40px",45,-34)}${deco("daisy","#FF9EC0","18%","168px",36,0)}
+    <div class="r-fl">${TF.thumb(TF.of(id,keys(t).indexOf(key)))}</div>
     ${t.kind==="mbti"?"":`<p class="nick">${r.nick}</p>`}
     <h1 class="h1">${r.name}</h1>
     <p class="body">${r.one}</p>
     ${t.kind==="mbti"?`<div class="badges">${key.split("").map(l=>`<span class="badge g">${t.word[l]}</span>`).join("")}</div>`:""}
-    ${mine?`<div class="got"><span>스티커북에 붙였어요 (${bookCount()} / ${ORDER.length}장)</span><button onclick="go('tests')">스티커북 보기</button></div>`:""}
+    ${mine?`<p class="got">${TF.name(TF.of(id,keys(t).indexOf(key)))} 한 송이를 받았어요. 꽃 도감에서 심을 수 있어요</p>`:""}
   </section>
   ${body}
   ${note(t)}
@@ -3418,13 +3418,12 @@ function result(id,{big,msg,newBest,score,gv,free}){
   const d=document.createElement("div");d.className="dim center";
   d.innerHTML=`<div class="rbox" role="dialog" aria-label="결과">
     <div class="art r-art ${ok?"":"nopass"}" style="--r:-10deg">${art(g.art,g.h)}</div>
-    ${ok?label("새 스티커!","calc(50% + 34px)","22px",14,"#20C997","#fff"):""}
     <p class="cap">${g.title}</p>
     <h2 class="h1">${big}</h2>
     <div class="badges" style="justify-content:center;margin-top:12px">${score!=null?`<span class="badge">${score.toLocaleString()}${g.unit}</span>`:""}<span class="badge ${ok?"g":""}">${ok?"통과":`${g.pass}${g.unit} 이상이면 통과`}</span>${newBest?`<span class="badge g">최고 기록</span>`:""}</div>
     <p class="body" style="margin-top:12px">${msg}</p>
-    ${ok?`<p class="cap" style="margin-top:8px">스티커북에 붙였어요. 열 장을 모으면 리포트 교환권을 받아요.</p><button class="btn btn-t" style="margin:2px auto 0;width:auto;color:var(--green-text)" onclick="this.closest(\'.dim\').remove();go(\'games\')">스티커북 보기</button>`:`<p class="cap" style="margin-top:8px">조금만 더 하면 스티커를 받을 수 있어요.</p>`}
-    <div class="rbtns"><button class="btn btn-s" onclick="this.closest('.dim').remove();go('games')">다른 놀이 보기</button><button class="btn btn-p" onclick="this.closest('.dim').remove();stopAll();RUN['${id}']()">다시 하기</button></div>
+    
+    <div class="rbtns"><button class="btn btn-s" onclick="this.closest('.dim').remove();stopAll();go('');setTimeout(()=>GD.book('games'),500)">다른 놀이</button><button class="btn btn-p" onclick="this.closest('.dim').remove();stopAll();RUN['${id}']()">다시 하기</button></div>
   </div>`;
   document.body.appendChild(d);
   
@@ -4253,10 +4252,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510260"></script>
-<script src="garden.js?v=1796510680"></script>
+<script src="garden.js?v=1796510700"></script>
 <script src="journey.js?v=1796510010"></script>
 <link rel="stylesheet" href="flow.css?v=6">
-<link rel="stylesheet" href="ds.css?v=49">
+<link rel="stylesheet" href="ds.css?v=52">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=2"></script>
 <script src="flow-report.js?v=2"></script>
