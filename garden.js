@@ -262,20 +262,11 @@ function scene(cv,o){
       tag(x,y,pp.me?"나":short(pp.name||(pp.host?"마당 주인":"이웃")),!!pp.me)}}));
     if(IMG.pets)PETS.forEach(p=>items.push({y:p.y,d:()=>{const [x,y]=P(p.x,p.y),ph=p.moving?Math.abs(Math.sin(now/110)):0,[r,col]=PET_KINDS[p.k];
       shadow(x,y,.6);const cell=IMG.pets.cells[r][col];
-      /* 코드 리깅(임시): 3/4 옆모습(머리 왼쪽, 엉덩이 오른쪽). 앞다리 묶음 · 뒷다리 묶음을 각각 통째로 번갈아 흔들고,
-         꼬리는 움직이지 않음(사용자 요청), 귀(왼쪽 맨 위)는 가끔 쫑긋. 몸은 걸음마다 통통 튄다.
-         shortcut: 꼬리 · 귀 위치는 그림 칸 비율로 어림잡음 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
-      const s=K*.045/cell.h,mv=p.moving,sw=mv?Math.sin(now/110):0,lg=cell.h*.74,cut=mv?cell.h*.78:cell.h,hop=Math.abs(sw)*cell.h*.05*s,
-        seed=(p.k*7.3)%6.28,ear=Math.pow(Math.max(0,Math.sin(now/520+seed)),12)*.22,
-        EX1=cell.w*.5,EY1=cell.h*.2,img=(sx,sy,sw2,sh2)=>c.drawImage(cell.canvas,sx,sy,sw2,sh2,sx*s,sy*s,sw2*s,sh2*s);
+      /* 리깅 없음(사용자 요청, 2026-12-06): 그림 한 장을 통째로 붙여서 미끄러지듯 움직인다.
+         shortcut: 걷는 모습이 없음 — Higgsfield 걷기 프레임이 생기면 프레임 교체로 바꿀 것 */
+      const s=K*.045/cell.h;
       c.save();c.translate(Math.round(x),Math.round(y));if(p.face===1)c.scale(-1,1);c.translate(-cell.ox*s,-cell.oy*s);
-      /* 다리: 발끝 줄에서 가장 넓은 빈틈으로 앞다리 묶음 · 뒷다리 묶음을 나누고, 묶음마다 통째로 서로 반대로 흔든다 */
-      if(cell._sp==null){let sp=cell.w*.5;try{const y=Math.floor(cell.h*.94),D=cell.canvas.getContext("2d").getImageData(0,y,cell.w,1).data,on=[];for(let i=0;i<cell.w;i++)if(D[i*4+3]>100)on.push(i);let best=0;for(let j=1;j<on.length;j++){const gap=on[j]-on[j-1];if(gap>best){best=gap;sp=(on[j]+on[j-1])/2}}}catch(e){}cell._sp=sp}
-      /* 다리만 앞뒤로 흔든다(사용자 요청). 귀 · 몸 기울기는 움직이지 않고 몸은 통통 튄다 */
-      if(mv)for(const [x0,x1,sg] of [[0,cell._sp,1],[cell._sp,cell.w,-1]]){const px=(x0+x1)/2*s,py=lg*s;c.save();c.translate(px,py-hop*.4);c.rotate(sg*sw*.5);c.translate(-px,-py);
-        img(x0,lg,x1-x0,cell.h-lg);c.restore()}
-      if(mv)c.translate(0,-hop);
-      img(0,0,cell.w,cut);
+      c.drawImage(cell.canvas,0,0,cell.w,cell.h,0,0,cell.w*s,cell.h*s);
       c.restore()}}));
     items.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
     if(o.unread&&o.unread()){const n=o.unread();const [x,y]=P(MAIL.x,MAIL.y);const up=Math.abs(Math.sin(now/320))*K*.004;c.fillStyle="#F04452";c.beginPath();c.arc(x,y-K*.042-up,11*dpr,0,Math.PI*2);c.fill();c.fillStyle="#fff";c.font=`700 ${12*dpr}px Pretendard, sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(n,x,y-K*.042-up)}
