@@ -1,7 +1,7 @@
 /* ===== Higgsfield 생성 그림 (gen/) — 꽃 · 아이콘 · 흙밭 · 썸네일 · 캐릭터 조합 ===== */
 (function(){
 const SRC={hairA:"gen/gd_hairA.webp",hairB:"gen/gd_hairB.webp",outA:"gen/gd_outA.webp",outB:"gen/gd_outB.webp",acc:"gen/gd_acc.webp",
-  fl1:"gen/gd_fl1.webp",fl2:"gen/gd_fl2.webp",fl3:"gen/gd_fl3.webp",icons:"gen/gd_icons.webp",soil:"gen/gd_soil.webp",thumbs:"gen/gd_thumbs.webp"};
+  fl1:"gen/gd_fl1_hd.webp",fl2:"gen/gd_fl2_hd.webp",fl3:"gen/gd_fl3_hd.webp",icons:"gen/gd_icons.webp",soil:"gen/gd_soil.webp",thumbs:"gen/gd_thumbs.webp"};
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(src));i.src=src});
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 
@@ -202,7 +202,7 @@ function armOf(c,NK,hip){try{const y=Math.round(NK+(hip-NK)*.38),W=c.width,D=c.g
   const left=runs.some(([p,q])=>q<core[0]&&q-p>W*.03),right=runs.some(([p,q])=>p>core[1]&&q-p>W*.03);
   if(left&&right)return {l:core[0]-1,r:core[1]+1};const x0=runs.reduce((m,[p])=>Math.min(m,p),W),x1=runs.reduce((m,[,q])=>Math.max(m,q),0),aw=(x1-x0)*.24;return x1-x0>W*.2?{l:x0+aw,r:x1-aw}:null}catch(e){return null}}
 A.ready=Promise.all(Object.entries(SRC).map(([k,s])=>loadImg(s).then(i=>[k,i]))).then(list=>{const I=Object.fromEntries(list);
-  FL_ORDER.forEach((names,si)=>{const cells=blobs(keyed(I["fl"+(si+1)],false),4,3);names.forEach((n,i)=>{if(cells[i])A.fl[n]=cells[i]})});
+  FL_ORDER.forEach((names,si)=>{const im=I["fl"+(si+1)],cv=mk(im.naturalWidth,im.naturalHeight);cv.getContext("2d").drawImage(im,0,0);const cells=blobs(cv,4,3);/* 고화질 꽃(배경 투명, 초록 지우기 없음) */names.forEach((n,i)=>{if(cells[i])A.fl[n]=cells[i]})});
   const ic=blobs(unwhite(keyed(I.icons,false)),4,4);
   ICON_ORDER.forEach((n,i)=>{if(ic[i])A.icon[n]=toURL(n==="gate"?holes(ic[i]):ic[i])});
   A.soil=blobs(keyed(I.soil,false),2,3);

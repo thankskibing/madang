@@ -51,10 +51,20 @@ function greenify(img){let o=GREEN.get(img);if(o)return o;o=document.createEleme
     const L=.3*d[i]+.59*d[i+1]+.11*d[i+2],q=.5*w,m=1-.1*w;for(let j=0;j<3;j++)d[i+j]=(d[i+j]+(L-d[i+j])*q)*m}
   x.putImageData(D,0,0);GREEN.set(img,o);return o}
 function yardImg(y){const k=`assets/yard4_${String(HOUSE_IDS[(y&&y.house)|0]|0).padStart(2,"0")}.jpg`;if(!(k in YIMG)){YIMG[k]=null;loadImage(k).then(i=>{YIMG[k]=i},()=>{})}return YIMG[k]}
-const myYard=g=>{const y=g.yard||{};return {roof:y.roof|0,water:0,house:Math.min(HOUSES.length-1,y.house|0),floor:y.floor|0,tree:y.tree|0,dog:y.dog|0,props:Array.isArray(y.props)?y.props.slice():[]}};
+const myYard=g=>{const y=g.yard||{};return {roof:y.roof|0,water:0,house:Math.min(HOUSES.length-1,y.house|0),cp:Number.isInteger(y.cp)?y.cp:-1,yt:Math.min(5,y.yt|0),wall:Number.isInteger(y.wall)?y.wall:-1,floor:y.floor|0,tree:y.tree|0,dog:y.dog|0,props:Array.isArray(y.props)?y.props.slice():[]}};
 /* 마당 꾸미기(임시 코드 그림): 집 모양 · 앞마당 바닥 · 나무 · 반려견 · 소품 */
 /* v4 마당: 집과 가운데 장식이 구워진 배경(samples/kit3/compose5.py 가 만듦). 집 번호 = 배경 파일 번호 */
 const HOUSE_IDS=[0,1,3,4,6,7,8,10,11,12,17,14,16,18],HOUSES=["마당 기본집","조선 기와집","경성 문화주택","경성 개량한옥","한국 가정집","한국 모던 주택","한국 부잣집","프랑스 샤토","프로방스 돌집","벨에포크 빌라","일본 교외 주택","천국 집","난쟁이 오두막","동화 돌탑 오두막"],FLOORS=["잔디","돌바닥","나무 데크","벽돌"],TREES=["없음","벚나무","소나무","단풍나무"];
+/* 마당 소품 고르기(사용자 요청): 가운데 장식 · 나무 · 담장(+어울리는 대문). 그림은 assets/yp/(Higgsfield 시트에서 잘라냄, samples/kit3/yardparts.py).
+   -1 = 집에 맞는 기본값. 나무 0(사과나무)과 담장 0(돌담)은 배경에 그려져 있어 따로 그리지 않는다 */
+const YCP=["한옥 우물","돌 물확","프랑스 분수","잉어 연못","대리석 분수","소원 우물","3단 분수","꽃 분수","조개 분수"],
+  YTREE=["사과나무","벚나무","둥근 나무","단풍나무","천국 나무","요정 나무집"],YTID=[0,2,3,5,6,7],/* 성긴 나무(뾰족 · 소나무)는 뒤 사과나무가 비쳐서 뺌 */
+  YWALL=["돌담","한옥 기와담","하얀 울타리","산울타리","프랑스 철책","대나무 울타리","구름 담","넝쿨 울타리"],WGATE=[-1,0,1,5,2,3,4,5],
+  CP_OF={1:0,4:0,0:1,3:1,6:1,7:1,8:1,10:2,11:2,12:2,17:3,14:4,16:5,18:5},
+  ydef=(k,h)=>k==="cp"?CP_OF[HOUSE_IDS[h]]|0:k==="wall"?([1,4].includes(HOUSE_IDS[h])?1:0):0,
+  yval=(y,k)=>y&&y[k]>=0?y[k]:ydef(k,(y&&y.house)|0),YLIST={cp:YCP,yt:YTREE,wall:YWALL},
+  YPI={},ypImg=n=>{if(!(n in YPI)){YPI[n]=null;loadImage(`assets/yp/${n}.webp`).then(i=>{YPI[n]=i},()=>{})}return YPI[n]},
+  TREEPOS=[[.12,.195,.27],[.06,.305,.23],[.03,.44,.19]];/* 배경 양옆 사과나무 3그루씩을 덮는 자리(밑동 x, 밑동 y, 폭) */
 let OBST=[];
 /* 코드로 그린 나무·강아지·소품은 뺌(그림은 Higgsfield 것만). Higgsfield 소품이 생기면 여기에 장애물로 다시 넣기 */
 function setObst(Y){OBST=[]}
@@ -124,7 +134,7 @@ function scene(cv,o){
   let DW=0,CX=0,CY=0,camInit=false;
   function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;DW=Math.max(W*1.7,H*ASP*1.15);K=DW/ASP;camInit=false}
   function cam(snap){const side=(document.querySelector("#gfull .hud-col.r")&&!document.querySelector("#gfull .hud-col.l")?84:0)*dpr,tx=Math.max(0,Math.min(DW-W,me.x*DW-(W-side)/2)),ty=Math.max(0,Math.min(K-H,me.y*K-H*.56));if(snap||!camInit){CX=tx;CY=ty;camInit=true}else{CX+=(tx-CX)*.12;CY+=(ty-CY)*.12}}
-  const P=(x,y)=>[x*DW-CX,y*K-CY];const FY=.582,FPOLY=[[325,195],[410,198],[410,280],[445,290],[480,305],[495,345],[480,385],[470,420],[420,445],[350,442],[290,445],[225,450],[165,440],[135,400],[135,350],[150,300],[195,265],[240,265],[270,285],[320,262]].map(([px,py])=>[.3+px/615*.4,.42+py/653*.24]);/* 분수 윤곽(배경에서 잘라 잰 픽셀 → 마당 좌표) */
+  const P=(x,y)=>[x*DW-CX,y*K-CY];const FY=.582;
   function near(){let best=null,bd=1;for(const t of o.targets()){const d=dist(me,t);if(d<(t.r||.05)&&d<bd){bd=d;best=t}}return best}
   /* 물 주기·심기 동작: 그 자리로 걸어가 2.4초 동안 몸짓을 보여 준 뒤 fn 실행 */
   let ACT=null,nbHide=0;
@@ -216,11 +226,20 @@ function scene(cv,o){
     list.push({x:me.x,y:me.y,look:o.look(),dir:me.dir,me:1});return list}
   function frame(now){if(!alive)return;raf=requestAnimationFrame(frame);if(!IMG.bg)return;const Y=o.yard?o.yard():null;NOWATER=!!(Y&&Y.water===0);const BG=greenify((Y&&yardImg(Y))||IMG.bg);const dt=Math.min(.05,(now-(last||now))/1000);last=now;setObst(Y);step(dt);if(Y&&Y.dog)petStep(dt);
     if(ACT){if(!ACT.t0&&!me.target){ACT.t0=now;if(ACT.dir!=null)me.dir=ACT.dir}else if(ACT.t0&&now-ACT.t0>2400){const f=ACT.fn;ACT=null;nbHide=performance.now()+800;f&&f()}}
-    cam();const iw=BG.naturalWidth,ih=BG.naturalHeight;c.drawImage(BG,CX/DW*iw,CY/K*ih,W/DW*iw,H/K*ih,0,0,W,H);c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
+    cam();const iw=BG.naturalWidth,ih=BG.naturalHeight;c.drawImage(BG,CX/DW*iw,CY/K*ih,W/DW*iw,H/K*ih,0,0,W,H);
+    const wv=yval(Y,"wall"),spr=(im,x,yb,w)=>{if(!im)return;const [px,py]=P(x,yb),ww=w*DW,hh=ww*im.height/im.width;c.drawImage(im,px-ww/2,py-hh,ww,hh)};
+    /* 다른 담장을 고르면 배경의 돌담 자리를 바로 위 풀밭 · 길 띠(같은 배경 그림)로 덮는다 */
+    if(wv)for(let yy=.795;yy<.951;yy+=.061){const [x0,y0]=P(0,yy);c.drawImage(BG,0,.734*ih,iw,.061*ih,x0,y0,DW,.061*K+1)}
+    c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
     
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
+    items.push({y:.575,d:()=>spr(ypImg("cp"+yval(Y,"cp")),.5,.605,.26)});
+    {const t=yval(Y,"yt");if(t)TREEPOS.forEach(([x,y,w])=>{items.push({y,d:()=>spr(ypImg("yt"+YTID[t]),x,y,w)},{y,d:()=>spr(ypImg("yt"+YTID[t]),1-x,y,w)})})}
+    if(wv)items.push({y:.94,d:()=>{const wi=ypImg("wall"+wv),gi=ypImg("gate"+WGATE[wv]);
+      if(wi){const h=.111*K,sx=DW/2*wi.height/h,[xl,yb]=P(0,.943);c.drawImage(wi,0,0,sx,wi.height,xl,yb-h,DW/2,h);c.drawImage(wi,wi.width-sx,0,sx,wi.height,xl+DW/2,yb-h,DW/2,h)}
+      spr(gi,.5,.947,.46)}});
     /* 심을 때·물 줄 때·그 뒤에도 내 캐릭터 가까이 있는 꽃은 캐릭터보다 앞에 그린다(사용자 요청) */
     PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y+.012,me.y+.001):p.y+.012/* 꽃 그림 밑동(p.y+.008)보다 아래를 기준으로: 앞에 있는 꽃은 무조건 캐릭터보다 앞에 */,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.022*ps/* 칸 간격(.04, .028)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
@@ -244,13 +263,12 @@ function scene(cv,o){
       c.save();c.translate(Math.round(x),Math.round(y));if(p.face===1)c.scale(-1,1);c.translate(-cell.ox*s,-cell.oy*s);
       /* 다리: 발끝 줄에서 가장 넓은 빈틈으로 앞다리 묶음 · 뒷다리 묶음을 나누고, 묶음마다 통째로 서로 반대로 흔든다 */
       if(cell._sp==null){let sp=cell.w*.5;try{const y=Math.floor(cell.h*.94),D=cell.canvas.getContext("2d").getImageData(0,y,cell.w,1).data,on=[];for(let i=0;i<cell.w;i++)if(D[i*4+3]>100)on.push(i);let best=0;for(let j=1;j<on.length;j++){const gap=on[j]-on[j-1];if(gap>best){best=gap;sp=(on[j]+on[j-1])/2}}}catch(e){}cell._sp=sp}
-      /* 다리 · 귀를 잘라 움직이면 찢어져 보여서(사용자 요청) 한 장 그대로 통통 튀며 걷는다 */
-      if(mv){c.translate(0,-hop);c.translate(cell.w*s/2,cell.h*s);c.rotate(sw*.03);c.translate(-cell.w*s/2,-cell.h*s)}
-      img(0,0,cell.w,cell.h);
+      /* 다리만 앞뒤로 흔든다(사용자 요청). 귀 · 몸 기울기는 움직이지 않고 몸은 통통 튄다 */
+      if(mv)for(const [x0,x1,sg] of [[0,cell._sp,1],[cell._sp,cell.w,-1]]){const px=(x0+x1)/2*s,py=lg*s;c.save();c.translate(px,py-hop*.4);c.rotate(sg*sw*.5);c.translate(-px,-py);
+        img(x0,lg,x1-x0,cell.h-lg);c.restore()}
+      if(mv)c.translate(0,-hop);
+      img(0,0,cell.w,cut);
       c.restore()}}));
-    /* 분수 가림(사용자 요청 2026-12-06): 분수는 배경 그림 안에 있어서, 분수 앞선(y .582)보다 뒤에 선 캐릭터·동물 위에 분수 모양만 배경을 다시 덧그린다 */
-    items.push({y:FY,d:()=>{const pts=FPOLY.map(([x,y])=>P(x,y)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
-      c.save();c.beginPath();pts.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();c.drawImage(BG,(CX+x0)/DW*iw,(CY+y0)/K*ih,w/DW*iw,h/K*ih,x0,y0,w,h);c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(x0,y0,w,h);c.restore()}});
     items.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
     if(o.unread&&o.unread()){const n=o.unread();const [x,y]=P(MAIL.x,MAIL.y);const up=Math.abs(Math.sin(now/320))*K*.004;c.fillStyle="#F04452";c.beginPath();c.arc(x,y-K*.042-up,11*dpr,0,Math.PI*2);c.fill();c.fillStyle="#fff";c.font=`700 ${12*dpr}px Pretendard, sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(n,x,y-K*.042-up)}
     // 날씨
@@ -334,8 +352,8 @@ function weatherSheet(){const r=dayRec(todayKey());WSEL=r.w;
 
 
 /* 꽃 심기 */
-function fThumb(k){return `<canvas class="fth skel" data-fk="${k}" width="96" height="96"></canvas>`}
-function paintThumbs(root){loadAll().then(()=>{root.querySelectorAll("canvas[data-fk]").forEach(cv=>{cv.classList.remove("skel");const k=cv.dataset.fk;let src,w,h;if(k.startsWith("i:")){const cell=IMG.props.cells[0][+k.slice(2)];src=cell.canvas;w=cell.w;h=cell.h}else{src=IMG.f[k];if(!src)return;w=src.width;h=src.height}const x=cv.getContext("2d");x.clearRect(0,0,96,96);const [bx,by,bw,bh]=fBox(src,w,h),s=Math.min(84/bw,84/bh);x.drawImage(src,bx,by,bw,bh,(96-bw*s)/2,(96-bh*s)/2,bw*s,bh*s)})})}
+function fThumb(k){return `<canvas class="fth skel" data-fk="${k}" width="320" height="320"></canvas>`}
+function paintThumbs(root){loadAll().then(()=>{root.querySelectorAll("canvas[data-fk]").forEach(cv=>{cv.classList.remove("skel");const k=cv.dataset.fk;let src,w,h;if(k.startsWith("i:")){const cell=IMG.props.cells[0][+k.slice(2)];src=cell.canvas;w=cell.w;h=cell.h}else{src=IMG.f[k];if(!src)return;w=src.width;h=src.height}const x=cv.getContext("2d"),S=cv.width;x.clearRect(0,0,S,S);const [bx,by,bw,bh]=fBox(src,w,h),s=Math.min(S*.875/bw,S*.875/bh);x.drawImage(src,bx,by,bw,bh,(S-bw*s)/2,(S-bh*s)/2,bw*s,bh*s)})})}
 /* 꽃 그림의 진한 부분만 잘라 칸 가운데 같은 크기로 그린다. 옅은 그림자(반투명)는 경계에서 빠진다 */
 const FBOX=new WeakMap();
 function fBox(src,w,h){if(FBOX.has(src))return FBOX.get(src);let r=[0,0,w,h];try{const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(src,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
@@ -484,8 +502,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
         q:()=>{if(!f)return `<em class="g">빈 자리</em>예요. 어떤 꽃을 심을까요?`;const w=wOf(GS().g.plots[i]||f),st=w>=GROW?`<em>${nm}</em>${josa(nm,"가","이")} 활짝 피었어요.`:`<em>${nm}</em>${josa(nm,"가","이")} 자라고 있어요. 물을 ${GROW-w}번 더 주면 활짝 펴요.`;return st+(myWd()?` 오늘은 <em class="b">물</em>을 줬어요.`:w<GROW?` <em class="b">물</em>을 줄까요?`:"")},
         ch:()=>{if(f)return (myWd()?[]:[{t:"물 주기",fn:myWater,p:1}]).concat([{t:"다른 꽃으로 바꾸기",fn:()=>plantSheet(i,f.k)},{t:"꽃 비우기",fn:()=>pullPlot(i)}]);const {g}=GS();const tried=new Set(g.tried||[]);const pick=FLOWERS.filter(x=>!tried.has(x[0])).concat(FLOWERS.filter(x=>tried.has(x[0])));const o=(i*5+new Date().getDate())%Math.max(1,pick.length-3);
           return pick.slice(o,o+3).map(([k,n])=>({t:n,fn:()=>plantSheet(i,null,k)})).concat([{t:"다른 꽃 고르기",fn:()=>plantSheet(i)}])}}});
-      t.push({key:"mail",place:"우편함",x:MAIL.x,y:MAIL.y+.02,r:.06,hit:.04,ax:MAIL.x+.02,ay:MAIL.y+.02,
-        q:()=>{const n=GS().g.gb.filter(v=>!v.read).length;return n?`<em>새 방명록 ${n}개</em>가 와 있어요. 읽어 볼까요?`:`이웃이 남긴 <em class="b">방명록</em>이 들어 있어요.`},ch:()=>[{t:"하나씩 읽기",fn:readGb},{t:"방명록 전체 보기",fn:()=>go("gbook")}]});
+      /* 방명록은 집 근처(우편함)에서 열지 않고 오른쪽 방명록 버튼에서만 본다(사용자 요청) */
       return t}});
   pairSub();const nl=lUnread();if(nl)setTimeout(()=>{if(document.getElementById("hGb")&&!document.querySelector(".dim"))showLetter(nl.id,1)},400)}
 
@@ -747,7 +764,7 @@ Promise.allSettled([window.ART.ready,loadAll()]).then(()=>document.querySelector
 
 /* 꾸미기 한 화면(사용자 요청 2026-12-06): 위 캐릭터 미리보기 + 왼쪽 갈래(캐릭터·마당),
    아래 작은 탭과 아이템 칸. 모양 아이템은 모은 꽃으로 사고, 색은 무료. 처음 두 개는 무료. */
-const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"],["pet","동물"]]]];
+const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"],["cp","가운데 장식"],["yt","나무"],["wall","담장"],["pet","동물"]]]];
 const PETN=["진돗개","말티즈","포메라니안","갈색 푸들","비숑","코기","시바","치즈냥이","러시안블루","흰 고양이","토끼","햄스터"],PETMAX=2;
 /* 테스트 기간(사용자 요청 2026-12-06): 꾸미기 항목은 모두 무료. 꽃 값으로 되돌리려면 TESTALL을 0으로 */
 const TESTALL=1;
@@ -759,20 +776,20 @@ function lookThumb(cc,L,band,pd){const T=document.createElement("canvas");T.widt
   const w=x1-x0+1,h=yb-ya+1,pad=cc.width*(pd||.06),sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
   c2.drawImage(T,x0,ya,w,h,(cc.width-w*sc)/2,(cc.height-h*sc)/2,w*sc,h*sc)}
 function decoPage(){const {g}=GS();
-  if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house,pets:[...(g.pets||[5,3])]}}
-  const own=g.own||{},cat=DCAT[DS.cat],[k]=cat[3][DS.tab]||cat[3][0],isH=k==="house",isP=k==="pet";
-  const cur=isH?DS.house:isP?-1:DS.look[k],list=isH?HOUSES.map(n=>[null,n]):isP?PETN.map(n=>[null,n]):OPT[k],on=i=>isP?DS.pets.includes(i):i===cur;
+  if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house,cp:y.cp,yt:y.yt,wall:y.wall,pets:[...(g.pets||[5,3])]}}
+  const own=g.own||{},cat=DCAT[DS.cat],[k]=cat[3][DS.tab]||cat[3][0],isH=k==="house",isP=k==="pet",isY=k in YLIST;
+  const cur=isH?DS.house:isY?yval(DS,k):isP?-1:DS.look[k],list=isH?HOUSES.map(n=>[null,n]):isY?YLIST[k].map(n=>[null,n]):isP?PETN.map(n=>[null,n]):OPT[k],on=i=>isP?DS.pets.includes(i):i===cur;
   const L0=window.ART.normLook(g.look),owned=(kk,i)=>!dCost(kk,i)||own[kk+":"+i]||(kk==="house"?myYard(g).house:L0[kk])===i;
   const need=()=>{const g0=GS().g,L0=window.ART.normLook(g0.look);let n=0;for(const [kk] of ACAT){const i=DS.look[kk];if(i!==L0[kk]&&!owned(kk,i))n+=dCost(kk,i)}if(DS.house!==myYard(g0).house&&!owned("house",DS.house))n+=dCost("house",DS.house);return n};
   const n=need();
   const html=`<h2 class="h2">꾸미기</h2><div class="dc dc-sh">
   <div class="dc-seg" role="tablist">${DCAT.map((c,i)=>`<button role="tab" aria-selected="${i===DS.cat}" data-c="${i}">${c[1]}</button>`).join("")}</div>
   <div class="dc-stage">
-    ${isH||isP?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
+    ${isH||isP||isY?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
   </div>
   <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:""}
-  <div class="dc-grid ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hThumb(i)})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+  <div class="dc-grid ${isH||isY?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
+    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH||isY?`<i style="background-image:url(${isH?hThumb(i):`assets/yp/${k==="wall"?"wallt"+i:k==="yt"?"yt"+YTID[i]:k+i}.webp`})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   /* 꾸미기는 하단 시트(사용자 요청 2026-12-06). 고를 때마다 다시 그릴 땐 열린 시트 안만 바꿔서 시트가 다시 올라오지 않게 */
@@ -780,18 +797,18 @@ function decoPage(){const {g}=GS();
   if(root){const st=root.scrollTop;root.innerHTML=html;root.scrollTop=st}else{const d=sheet(html,"꾸미기");root=d===app?app:d.querySelector(".sheet");root.classList.add("dc-sheet")}
   paintThumbs(root);
   if(isP)loadAll().then(()=>root.querySelectorAll("canvas[data-pet]").forEach(cc=>{const [r,c]=[Math.floor(cc.dataset.pet/4),cc.dataset.pet%4],cell=IMG.pets&&IMG.pets.cells[r][c];if(!cell)return;const x=cc.getContext("2d"),sc=Math.min(150/cell.w,150/cell.h);x.clearRect(0,0,176,176);x.drawImage(cell.canvas,(176-cell.w*sc)/2,(176-cell.h*sc)/2,cell.w*sc,cell.h*sc)}));
-  if(!isH&&!isP){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
+  if(!isH&&!isP&&!isY){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
     /* 미리보기: 지금 모습에 그 항목만 바꿔 그린 뒤, 머리·소품은 머리 부분을, 옷은 몸 부분만 잘라 칸에 꽉 차게 */
     const band=/^out/.test(k)?[.54,1]:/^acc/.test(k)?[0,.5]:[0,.78];
     document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>lookThumb(cc,{...DS.look,[k]:i},band))}
   root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{DS.cat=+b.dataset.c;DS.tab=0;decoPage()});
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.t;decoPage()});
-  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur)return;if(isH)DS.house=i;else DS.look={...DS.look,[k]:i};decoPage()});
+  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur)return;if(isH)DS.house=i;else if(isY)DS[k]=i;else DS.look={...DS.look,[k]:i};decoPage()});
   $("#dcBuy").onclick=()=>{const {s,g}=GS(),cost=need();
     if(cost>bagN(g))return toast(`꽃이 ${cost-bagN(g)}송이 모자라요. 오늘 할 일을 하면 꽃을 받아요.`);
     let left=cost;const b=bagOf(g);for(const kk of Object.keys(b).sort((a,c)=>b[c]-b[a])){const t=Math.min(b[kk],left);b[kk]-=t;left-=t;if(!b[kk])delete b[kk];if(!left)break}
     g.own=g.own||{};for(const [kk] of ACAT)g.own[kk+":"+DS.look[kk]]=1;g.own["house:"+DS.house]=1;
-    g.look={...DS.look};g.yard={...myYard(g),house:DS.house};g.pets=[...DS.pets];gSave(s);DS=null;closeSheet();toast(cost?`꽃 ${cost}송이로 꾸몄어요`:"다 꾸몄어요");go("")};
+    g.look={...DS.look};g.yard={...myYard(g),house:DS.house,cp:DS.cp,yt:DS.yt,wall:DS.wall};g.pets=[...DS.pets];gSave(s);DS=null;closeSheet();toast(cost?`꽃 ${cost}송이로 꾸몄어요`:"다 꾸몄어요");go("")};
 }
 
 /* 배우자 초대는 마이에서(사용자 요청 2026-12-06) */
