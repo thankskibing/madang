@@ -9,6 +9,7 @@ book:'<path d="M11 5.6C9.4 4.5 7.4 4 5 4c-.9 0-1.7.1-2.3.2-.4.1-.7.5-.7.9v12.5c0
 face:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM8.6 8.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm6.8 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-7.2 5.4a.9.9 0 0 0-.4 1.2A4.8 4.8 0 0 0 12 18a4.8 4.8 0 0 0 4.2-2.6.9.9 0 1 0-1.6-.8A3 3 0 0 1 12 16.2a3 3 0 0 1-2.6-1.6.9.9 0 0 0-1.2-.4z"/>',
 star:'<path d="M10.9 2.9a1.2 1.2 0 0 1 2.2 0l2.2 4.6 5 .7a1.2 1.2 0 0 1 .7 2.1l-3.7 3.5.9 5a1.2 1.2 0 0 1-1.8 1.3L12 17.7l-4.5 2.4a1.2 1.2 0 0 1-1.8-1.3l.9-5-3.7-3.5a1.2 1.2 0 0 1 .7-2.1l5-.7z"/>',
 pad:'<path fill-rule="evenodd" d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.4a2.5 2.5 0 0 1-4.3 1.2L14.6 16H9.4l-2.1 2.2A2.5 2.5 0 0 1 3 17l-.9-4.4A5.5 5.5 0 0 1 7.5 6zM8 9a.9.9 0 0 0-.9.9v1.2H5.9a.9.9 0 0 0 0 1.8h1.2v1.2a.9.9 0 0 0 1.8 0v-1.2h1.2a.9.9 0 0 0 0-1.8H8.9V9.9A.9.9 0 0 0 8 9zm8.6.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm-1.8 2.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>',
+vil:'<path d="M3 11.6 7.8 7.5a1 1 0 0 1 1.4 0l4.3 3.8V21H4a1 1 0 0 1-1-1z"/><path fill-rule="evenodd" d="M15 3h5a1.5 1.5 0 0 1 1.5 1.5V20a1 1 0 0 1-1 1H15zm1.8 3.5v2h2v-2zm0 4.5v2h2v-2zm0 4.5v2h2v-2z"/>',
 town:'<path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.3 6.3 11.7 6.6 12a1.3 1.3 0 0 0 1.8 0c.3-.3 6.6-6.7 6.6-12A7.5 7.5 0 0 0 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/>',
 paint:'<path fill-rule="evenodd" d="M12 2C6.5 2 2 6.2 2 11.5 2 16.2 5.8 20 10.5 20c1.2 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-.9.7-1.5 1.5-1.5H15c3.9 0 7-2.9 7-6.5C22 4.8 17.5 2 12 2zM7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
 home:'<path d="M10.6 3.5a2.2 2.2 0 0 1 2.8 0l7 5.9c.4.4.6.9.6 1.4V19a2 2 0 0 1-2 2h-3.5a.5.5 0 0 1-.5-.5V16a2 2 0 0 0-4 0v4.5a.5.5 0 0 1-.5.5H5a2 2 0 0 1-2-2v-8.2c0-.5.2-1 .6-1.4z"/>',
@@ -85,8 +86,11 @@ const CRIT=[["co","같은 동기"],["rd","같은 시술 회차"],["st","비슷�
 
 /* ---------- 섬 장면 ---------- */
 const ASP=1536/2720,WY0=.33,WY1=.785;  // 걸을 수 있는 세로 범위: 집 앞 테라스 ~ 담 위
-/* 꽃 자리 = samples/kit3/v4/slots.json (잔디 위, 모든 길에서 같은 여백) */
-const PLOTS=[[0.2778, 0.4997], [0.7222, 0.4997], [0.2175, 0.4997], [0.7825, 0.4997], [0.1572, 0.4997], [0.8428, 0.4997], [0.0968, 0.4997], [0.9032, 0.4997], [0.0367, 0.4997], [0.9633, 0.4997], [0.3388, 0.4704], [0.6612, 0.4704], [0.2792, 0.4704], [0.7208, 0.4704], [0.2197, 0.4704], [0.7803, 0.4704], [0.1602, 0.4704], [0.8398, 0.4704], [0.1007, 0.4704], [0.8993, 0.4704], [0.041, 0.4704], [0.959, 0.4704], [0.3395, 0.441], [0.6605, 0.441], [0.2807, 0.441], [0.7193, 0.441], [0.2218, 0.441], [0.7782, 0.441], [0.1632, 0.441], [0.8368, 0.441], [0.3403, 0.4118], [0.6597, 0.4118], [0.2822, 0.4118], [0.7178, 0.4118], [0.2242, 0.4118], [0.7758, 0.4118], [0.166, 0.4118], [0.834, 0.4118], [0.341, 0.3825], [0.659, 0.3825], [0.2837, 0.3825], [0.7163, 0.3825], [0.2263, 0.3825], [0.7737, 0.3825], [0.169, 0.3825], [0.831, 0.3825], [0.3983, 0.3532], [0.6017, 0.3532], [0.3417, 0.3532], [0.6583, 0.3532], [0.2852, 0.3532], [0.7148, 0.3532], [0.2285, 0.3532], [0.7715, 0.3532], [0.172, 0.3532], [0.828, 0.3532], [0.2542, 0.6376], [0.7458, 0.6376], [0.1903, 0.6376], [0.8097, 0.6376], [0.1267, 0.6376], [0.8733, 0.6376], [0.0628, 0.6376], [0.9372, 0.6376], [0.3172, 0.6691], [0.6828, 0.6691], [0.2525, 0.6691], [0.7475, 0.6691], [0.188, 0.6691], [0.812, 0.6691], [0.1235, 0.6691], [0.8765, 0.6691], [0.0588, 0.6691], [0.9412, 0.6691], [0.3163, 0.7013], [0.6837, 0.7013], [0.251, 0.7013], [0.749, 0.7013], [0.1855, 0.7013], [0.8145, 0.7013], [0.1202, 0.7013], [0.8798, 0.7013], [0.0548, 0.7013], [0.9452, 0.7013], [0.3155, 0.7342], [0.6845, 0.7342], [0.2493, 0.7342], [0.7507, 0.7342], [0.183, 0.7342], [0.817, 0.7342], [0.1168, 0.7342], [0.8832, 0.7342], [0.0507, 0.7342], [0.9493, 0.7342], [0.315, 0.7671], [0.685, 0.7671], [0.2483, 0.7671], [0.7517, 0.7671], [0.1817, 0.7671], [0.8183, 0.7671], [0.115, 0.7671], [0.885, 0.7671], [0.0483, 0.7671], [0.9517, 0.7671]].map(([x,y])=>({x,y}));
+/* 꽃 자리(사용자 요청 2026-12-06): 길로 나뉜 잔디 네 칸에 똑같이 4줄 × 3칸.
+   길이 만나는 가운데 쪽에서 시작해 바깥으로 놓고, 멀수록(위로 갈수록) 작고 촘촘하게(PSC). 좌우·위아래는 거울 대칭 */
+const PSC=y=>1+(y-.6)*.8;
+const PLOTS=(()=>{const out=[];for(const [y0,dir] of [[.478,-1],[.652,1]]){let y=y0;for(let r=0;r<4;r++){const sc=PSC(y);
+  for(let c=0;c<3;c++){const x=.43-(.075+c*.062)*sc;out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.036*sc}}return out})();
 const DOOR={x:.5,y:.33},MAIL={x:.62,y:.335},HOST={x:.38,y:.345},START={x:.5,y:.7};
 const DECO={bird:{x:.80,y:.66,col:1,h:.085,name:"새집"},tea:{x:.30,y:.80,col:2,h:.06,name:"찻상 그루터기"}};
 const VSLOT=[[.3,.57],[.7,.57],[.12,.57],[.88,.57],[.47,.7],[.53,.76]];
@@ -143,7 +147,7 @@ function scene(cv,o){
   /* ---- 꾸미기 그림 ---- */
   const pet={x:.5,y:.66,tx:.5,ty:.66,f:1,wait:1};
   function blob(x,y,rx,ry,a){c.save();c.translate(x,y);c.scale(1,ry/rx);const g=c.createRadialGradient(0,0,0,0,0,rx);g.addColorStop(0,`rgba(30,42,24,${a})`);g.addColorStop(1,"rgba(30,42,24,0)");c.fillStyle=g;c.beginPath();c.arc(0,0,rx,0,Math.PI*2);c.fill();c.restore()}
-  function drawFlower(p,f,i,now){const [x,y]=P(p.x,p.y);const h=FL_H*K*(f.sc||(f.small?.62:1));const sway=0;
+  function drawFlower(p,f,i,now){const [x,y]=P(p.x,p.y);const h=FL_H*K*PSC(p.y)*(f.sc||(f.small?.62:1));const sway=0;
     if(f.k.startsWith("i:")){const col=+f.k.slice(2);drawCell(c,IMG.props.cells[f.small?1:0][col],x+sway,y+K*.008,{height:h})}
     else{const im=IMG.f[f.k];if(!im)return;const hh=h*1.05,w=hh*im.width/im.height;c.drawImage(im,x-w/2+sway,y+K*.008-hh,w,hh)}}
   /* 이름표: 발밑에 배경 없이 흰 글씨 + 어두운 테두리(재혼황후 픽셀 방명록 방식). 말풍선이 먼저 보이게 작게 */
@@ -199,7 +203,7 @@ function scene(cv,o){
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),w=DW*.05,h=K*.024;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.05*ps,h=K*.024*ps;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
@@ -436,7 +440,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
     <button class="yd-ib" id="hPlay" onclick="GD.book('games')" data-t="놀이" aria-label="놀이">${si("pad")}</button>
     <button class="yd-ib" id="hDeco" onclick="GD.deco()" data-t="꾸미기" aria-label="꾸미기">${si("paint")}</button>
     <button class="yd-ib" id="hGb" onclick="GD.gbook()" data-t="방명록" aria-label="방명록">${si("book")}${unread?`<b class="hbadge">${unread}</b>`:""}</button>
-    <button class="yd-ib" id="hVil" onclick="GD.village()" data-t="놀러가기" aria-label="놀러가기">${si("town")}</button>
+    <button class="yd-ib" id="hVil" onclick="GD.village()" data-t="마을" aria-label="마을">${si("vil")}</button>
   </div>
   ${TALK}`);
   paintThumbs(app);

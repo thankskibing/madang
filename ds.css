@@ -218,3 +218,7 @@ body.pg-new #app .pair-card .btns2 .btn{flex:1 1 0;height:48px!important;min-hei
 .dc-sh .dc-foot{position:sticky!important;bottom:0;left:auto;right:auto;margin:12px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;width:auto;max-width:none;transform:none}
 .dc.dc-sh{margin:0!important}
 .dc-sh .dc-house{background-size:62% auto!important;background-position:center 4%!important;background-color:var(--grey50,#F9FAFB)!important;border-radius:16px}
+/* 심을 자리 안내: 화면 폭을 꽉 채움(좌우 12px) */
+.plant-bn{left:12px!important;right:12px!important;width:auto}
+/* 아이콘 색: 마을 파랑, 방명록 보라, 꾸미기 핑크 */
+#hVil svg.si{color:#3182F6}#hGb svg.si{color:#A234C7}#hDeco svg.si{color:#F5679B}
