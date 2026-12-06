@@ -570,3 +570,6 @@ html body .avtools{padding:0 16px!important}
 html body .faq>button{width:100%!important;text-align:left!important;justify-content:flex-start!important}
 /* 버튼은 width:auto면 글자 폭으로 줄어든다. 좌우 20 여백 안을 꽉 채우도록 폭을 직접 준다 */
 html body .reccta,html body .snapcta,html body .qc{width:calc(100% - 40px)!important;box-sizing:border-box!important;margin-left:20px!important;margin-right:20px!important}
+/* 미션 보상 '받기': 보상 줄 아래로 내려 카드 폭을 꽉 채움 */
+html body .ms-big{flex-wrap:wrap!important}
+html body .ms-big .ms-b{flex:1 0 100%!important;width:100%!important;height:52px!important;min-height:52px!important;margin-top:4px!important;display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important}
