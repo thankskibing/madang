@@ -561,3 +561,5 @@ html body #app .hero+.card.my-prof{padding-top:0!important}
 html body .snapcta{width:calc(100% - 40px)!important;box-sizing:border-box!important}
 /* 마당 우측 버튼 간격 */
 html body .yd-tr{gap:28px!important}
+/* 활동 시트: 받는 꽃 이름을 설명 앞에 초록으로 */
+html body .bk-row .bk-f{font-style:normal;color:#028450;font-weight:600}
