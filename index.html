@@ -3625,7 +3625,7 @@ function simon(){
     <div class="simon">${SIMC.map(([c,n],i)=>`<button class="sbtn" id="sb${i}" style="--c:${c}" aria-label="${n}" onclick="simTap(${i})">${art([["pansy","hy_b","golddaisy","poppy"][i]],[262,200,48,5][i])}</button>`).join("")}</div>
     <p class="cap center-t" style="margin-top:16px">꽃이 반짝인 순서를 기억했다가 똑같이 눌러요. 한 번 맞출 때마다 하나씩 늘어나요.</p></section>`;
   const flash=(i,ms=380)=>{const b=$("#sb"+i);if(!b)return;b.classList.add("lit");later(()=>b&&b.classList.remove("lit"),ms)};
-  const play=()=>{busy=true;$("#sm").textContent="잘 보세요";seq.forEach((v,k)=>later(()=>flash(v),600+k*620));later(()=>{busy=false;inp=0;$("#sm").textContent="이제 따라 눌러요"},600+seq.length*620)};
+  const play=()=>{busy=true;$("#sm").textContent="잘 보세요";const sm=document.querySelector(".simon");sm&&sm.classList.add("watch");seq.forEach((v,k)=>later(()=>flash(v,560),1000+k*860));later(()=>{busy=false;inp=0;sm&&sm.classList.remove("watch");$("#sm").textContent="이제 따라 눌러요"},1000+seq.length*860)};
   const nextRound=()=>{seq.push(Math.floor(Math.random()*4));play()};
   window.simTap=i=>{if(busy||over)return;flash(i,220);if(seq[inp]!==i){over=true;const nb=saveRec("simon",round);
       result("simon",{score:round,big:round?`${round}개까지 기억했어요`:`처음부터 다시 해 봐요`,msg:"순서를 하나씩 쌓아 가는 집중력, 꽤 멋져요.",newBest:nb});return}
@@ -4260,7 +4260,7 @@ svg.si{display:block!important;fill:currentColor}
 <script src="garden.js?v=1796566950"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=167">
+<link rel="stylesheet" href="ds.css?v=168">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=12"></script>
 <script src="flow-report.js?v=15"></script>

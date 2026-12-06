@@ -616,3 +616,9 @@ html body #hDeco svg.si{color:#A234C7!important}html body #hGb svg.si{color:#318
 
 /* 집 고르기 칸: 배경 없는 집 그림을 칸 안에 통째로 */
 html body .dc-grid.hs i,html body .hgrid button i{background-size:contain!important;background-position:50% 50%!important;background-repeat:no-repeat!important}
+/* 꽃 순서 기억하기: 칸마다 제 색, 꽃 둘레 여백, 반짝일 때 확실히 보이게(보는 동안 나머지는 흐리게) */
+html body .game .sbtn{padding:16%!important;background:color-mix(in srgb,var(--c) 16%,#fff)!important;transition:transform .15s,box-shadow .15s,background .15s,opacity .15s!important}
+html body .game .sbtn.lit{background:color-mix(in srgb,var(--c) 60%,#fff)!important;transform:scale(1.06);box-shadow:0 0 0 5px var(--c),0 10px 28px color-mix(in srgb,var(--c) 50%,transparent)!important;opacity:1!important}
+html body .game .simon.watch .sbtn:not(.lit){opacity:.4}
+/* 놀이 판 배경: 하늘·잔디 줄무늬 대신 한 가지 부드러운 색 */
+html body .game .cbox,html body .game .kbox,html body .game .fbox,html body .game .holes,html body .game .dyard{background:linear-gradient(180deg,#F4FBF7,#E6F5EC)!important;box-shadow:none!important}
