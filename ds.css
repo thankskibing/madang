@@ -469,8 +469,6 @@ html body #app .mymenu{padding:0!important;background:none!important}
 html body #app .mymenu button{padding-left:0!important;padding-right:0!important}
 html body .talk-ch button.p{background:var(--green,#03B26C)!important;color:#fff!important;text-align:center}
 html body #app .card .btn-p,html body #app .card .zb.p{background:var(--green)!important;color:#fff!important}
-/* shortcut: game pieces are still code-drawn SVG (user allowed in games only, 2026-12-06); remove when Higgsfield game art lands */
-html body .game svg{display:block!important}
 html body #app .card.gbk,html body .dim .sheet .gbk{background:none!important;border-radius:0!important;box-shadow:inset 0 -1px var(--grey100,#F2F4F6)!important;margin:0!important;padding:12px 0!important;width:100%;text-align:left}
 html body #app .card.gbk .tx,html body .dim .sheet .gbk .tx{min-width:0;flex:1}
 html body .game .sc.fx{min-height:0!important}

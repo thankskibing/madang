@@ -51,14 +51,14 @@ function greenify(img){let o=GREEN.get(img);if(o)return o;o=document.createEleme
     const L=.3*d[i]+.59*d[i+1]+.11*d[i+2],q=.5*w,m=1-.1*w;for(let j=0;j<3;j++)d[i+j]=(d[i+j]+(L-d[i+j])*q)*m}
   x.putImageData(D,0,0);GREEN.set(img,o);return o}
 function yardImg(y){const k=`assets/yard4_${String(HOUSE_IDS[(y&&y.house)|0]|0).padStart(2,"0")}.jpg`;if(!(k in YIMG)){YIMG[k]=null;loadImage(k).then(i=>{YIMG[k]=i},()=>{})}return YIMG[k]}
-const myYard=g=>{const y=g.yard||{};return {roof:y.roof|0,water:0,house:Math.min(HOUSES.length-1,y.house|0),cp:Number.isInteger(y.cp)?y.cp:-1,yt:Math.min(5,y.yt|0),wall:Number.isInteger(y.wall)?y.wall:-1,floor:y.floor|0,tree:y.tree|0,dog:y.dog|0,props:Array.isArray(y.props)?y.props.slice():[]}};
+const myYard=g=>{const y=g.yard||{};return {roof:y.roof|0,water:0,house:Math.min(HOUSES.length-1,y.house|0),cp:Number.isInteger(y.cp)?y.cp:-1,yt:Math.min(6,y.yt|0),wall:Number.isInteger(y.wall)?y.wall:-1,floor:y.floor|0,tree:y.tree|0,dog:y.dog|0,props:Array.isArray(y.props)?y.props.slice():[]}};
 /* 마당 꾸미기(임시 코드 그림): 집 모양 · 앞마당 바닥 · 나무 · 반려견 · 소품 */
 /* v4 마당: 집과 가운데 장식이 구워진 배경(samples/kit3/compose5.py 가 만듦). 집 번호 = 배경 파일 번호 */
 const HOUSE_IDS=[0,1,3,4,6,7,8,10,11,12,17,14,16,18],HOUSES=["마당 기본집","조선 기와집","경성 문화주택","경성 개량한옥","한국 가정집","한국 모던 주택","한국 부잣집","프랑스 샤토","프로방스 돌집","벨에포크 빌라","일본 교외 주택","천국 집","난쟁이 오두막","동화 돌탑 오두막"],FLOORS=["잔디","돌바닥","나무 데크","벽돌"],TREES=["없음","벚나무","소나무","단풍나무"];
 /* 마당 소품 고르기(사용자 요청): 가운데 장식 · 나무 · 담장(+어울리는 대문). 그림은 assets/yp/(Higgsfield 시트에서 잘라냄, samples/kit3/yardparts.py).
    -1 = 집에 맞는 기본값. 나무 0(사과나무)과 담장 0(돌담)은 배경에 그려져 있어 따로 그리지 않는다 */
 const YCP=["한옥 우물","돌 물확","프랑스 분수","잉어 연못","대리석 분수","소원 우물","3단 분수","꽃 분수","조개 분수"],
-  YTREE=["사과나무","벚나무","둥근 나무","단풍나무","천국 나무","요정 나무집"],YTID=[0,2,3,5,6,7],/* 성긴 나무(뾰족 · 소나무)는 뒤 사과나무가 비쳐서 뺌 */
+  YTREE=["사과나무","벚나무","둥근 나무","단풍나무","천국 나무","요정 나무집","소나무"],YTID=[0,2,3,5,6,7,4],/* 뾰족 나무는 뒤 사과나무가 비쳐서 뺌. 소나무는 사용자 요청으로 다시 넣고 1.3배로 그려 덮음 */
   YWALL=["돌담","한옥 기와담","하얀 울타리","산울타리","프랑스 철책","대나무 울타리","구름 담","넝쿨 울타리"],WGATE=[-1,0,1,5,2,3,4,5],
   CP_OF={1:0,4:0,0:1,3:1,6:1,7:1,8:1,10:2,11:2,12:2,17:3,14:4,16:5,18:5},
   ydef=(k,h)=>k==="cp"?CP_OF[HOUSE_IDS[h]]|0:k==="wall"?([1,4].includes(HOUSE_IDS[h])?1:0):0,
@@ -71,7 +71,7 @@ function yardPrev(cv,Y){const L=n=>n?loadImage(n).catch(()=>null):null,cp=yval(Y
     if(!bg||!cv.isConnected||cv._k!==JSON.stringify(Y))return;const W=cv.width,H=cv.height,x=cv.getContext("2d"),iw=bg.naturalWidth,ih=bg.naturalHeight;
     const spr=(im,px,yb,w)=>{if(!im)return;const ww=w*W,hh=ww*im.height/im.width;x.drawImage(im,px*W-ww/2,yb*H-hh,ww,hh)};
     x.drawImage(bg,0,0,W,H);if(wv)for(let yy=.795;yy<.951;yy+=.061)x.drawImage(bg,0,.734*ih,iw,.061*ih,0,yy*H,W,.061*H+1);
-    if(t)TREEPOS.forEach(([px,yb,w])=>{spr(ti,px,yb,w);spr(ti,1-px,yb,w)});spr(ci,.5,.605,.26);
+    if(t)TREEPOS.forEach(([px,yb,w])=>{w*=YTID[t]===4?1.3:1;spr(ti,px,yb,w);spr(ti,1-px,yb,w)});spr(ci,.5,.605,.26);
     if(wi){const h=.111*H,sx=W/2*wi.height/h;x.drawImage(wi,0,0,sx,wi.height,0,.943*H-h,W/2,h);x.drawImage(wi,wi.width-sx,0,sx,wi.height,W/2,.943*H-h,W/2,h)}spr(gi,.5,.947,.46)})}
 let OBST=[];
 /* 코드로 그린 나무·강아지·소품은 뺌(그림은 Higgsfield 것만). Higgsfield 소품이 생기면 여기에 장애물로 다시 넣기 */
@@ -244,7 +244,7 @@ function scene(cv,o){
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
     items.push({y:.575,d:()=>spr(ypImg("cp"+yval(Y,"cp")),.5,.605,.26)});
-    {const t=yval(Y,"yt");if(t)TREEPOS.forEach(([x,y,w])=>{items.push({y,d:()=>spr(ypImg("yt"+YTID[t]),x,y,w)},{y,d:()=>spr(ypImg("yt"+YTID[t]),1-x,y,w)})})}
+    {const t=yval(Y,"yt");if(t)TREEPOS.forEach(([x,y,w])=>{w*=YTID[t]===4?1.3:1;items.push({y,d:()=>spr(ypImg("yt"+YTID[t]),x,y,w)},{y,d:()=>spr(ypImg("yt"+YTID[t]),1-x,y,w)})})}
     if(wv)items.push({y:.94,d:()=>{const wi=ypImg("wall"+wv),gi=ypImg("gate"+WGATE[wv]);
       if(wi){const h=.111*K,sx=DW/2*wi.height/h,[xl,yb]=P(0,.943);c.drawImage(wi,0,0,sx,wi.height,xl,yb-h,DW/2,h);c.drawImage(wi,wi.width-sx,0,sx,wi.height,xl+DW/2,yb-h,DW/2,h)}
       spr(gi,.5,.947,.46)}});
