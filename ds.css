@@ -563,3 +563,10 @@ html body .snapcta{width:calc(100% - 40px)!important;box-sizing:border-box!impor
 html body .yd-tr{gap:28px!important}
 /* 활동 시트: 받는 꽃 이름을 설명 앞에 초록으로 */
 html body .bk-row .bk-f{font-style:normal;color:#028450;font-weight:600}
+/* fill container = 좌우 꽉 채우기(사용자 요청 2026-12-06): 한 줄에 놓인 버튼 묶음은 같은 폭으로 나눠 꽉 채움 */
+html body .ctype,html body .avtools,html body .pact2{display:flex!important;gap:8px!important;width:100%!important;box-sizing:border-box!important}
+html body .ctype>button,html body .avtools>button,html body .pact2>button{flex:1 1 0!important;min-width:0!important;justify-content:center!important;text-align:center!important}
+html body .avtools{padding:0 16px!important}
+html body .faq>button{width:100%!important;text-align:left!important;justify-content:flex-start!important}
+/* 버튼은 width:auto면 글자 폭으로 줄어든다. 좌우 20 여백 안을 꽉 채우도록 폭을 직접 준다 */
+html body .reccta,html body .snapcta,html body .qc{width:calc(100% - 40px)!important;box-sizing:border-box!important;margin-left:20px!important;margin-right:20px!important}

@@ -191,7 +191,7 @@ function talk(){
   FX.page(`${head("result-talk")}
   <button class="reccta" onclick="go('rec')"><span class="mic">${I.mic}</span><span class="tx"><b>진료 녹음해서 정리하기</b><span>화면을 잠가도 계속 녹음돼요. 끝나면 쉬운 말로 정리해요</span></span>${I.chev}</button>
   <div class="fx-sec" style="padding-bottom:4px"><div class="fx-hd"><h2 class="fx-h">지난 상담</h2><span class="fx-sub">${all.length}건</span></div></div>
-  <div style="padding:0 20px">${all.map((x, k) => `<button class="ztalk" onclick="${x.i != null ? `FX.openRecap(${x.i})` : `FX.talkSheet(${k - mine.length})`}"><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
+  <div style="padding:0 20px">${all.map(x => { const tag = x.i != null ? `button class="ztalk" onclick="FX.openRecap(${x.i})"` : `div class="ztalk"`; /* 예시 상담은 더 볼 내용이 없어 누르지 않게(사용자 요청 2026-12-06), 내 녹음만 정리 화면으로 */ return `<${tag}><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></${tag.split(" ")[0]}>`; }).join("")}</div>
   <div class="fx-gap" style="margin-top:16px"></div>
   <section class="fx-sec"><button class="linkrow" onclick="go('memo')"><span class="tx"><b style="font-size:17px;line-height:24px;letter-spacing:-0.005em">다음 진료 때 물어볼 것 ${open}개</b><span>여정 탭에서 적어 둔 질문이에요</span></span>${I.chev}</button></section>
   <div style="height:80px"></div>`);
