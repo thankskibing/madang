@@ -551,7 +551,7 @@ function voiceSheet(SR){let rec=null,txt="";
 
 /* ---------- 화면: 방명록 ---------- */
 function gbookPage(sent,asSheet){const {s,g}=GS();
-  const seg=`<div class="seg"><button class="${sent?"":"on"}" onclick="${asSheet?"GD.gbook()":"go('gbook')"}">내 마당 방명록</button><button class="${sent?"on":""}" onclick="${asSheet?"GD.gbook(1)":"go('gbook-sent')"}">이웃에 남긴 것</button></div>`;
+  const seg=`<div class="seg"><button class="${sent?"":"on"}" onclick="${asSheet?"GD.gbook()":"go('gbook')"}">내 마당 방명록</button><button class="${sent?"on":""}" onclick="${asSheet?"GD.gbook(1)":"go('gbook-sent')"}">이웃에게 남긴 방명록</button></div>`;
   const row=(look,name,msg,t,id,nb)=>`<button class="card gbk" ${id!=null?`onclick="GD.gb(${id})"`:nb?`onclick="go('nbg-${nb}')"`:""}><canvas data-look='${JSON.stringify(look)}' width="96" height="96"></canvas><span class="tx"><span class="cap">${name} · ${ago(Math.max(1,Math.round((Date.now()-t)/60000)))}</span><span class="body">${msg}</span></span></button>`;
   let body;
   if(sent){const e=Object.entries(g.sent||{}).sort((a,b)=>b[1].t-a[1].t);body=e.length?e.map(([id,v])=>row(myLook(g),v.name,v.msg,v.t,null,id)).join(""):`<div class="pempty"><p class="cap">아직 남긴 방명록이 없어요.</p></div><div class="btns2"><button class="btn btn-s" onclick="GD.crit()">이웃 마당에 놀러 가기</button></div>`}
@@ -567,7 +567,7 @@ function journeyPatch(){const h=document.querySelector("#app .hero .h1");if(h)h.
 const TABS2=[["garden","마당","home"],["today","여정","flag"],["result","리포트","chart"],["my","마이","me"]];
 /* 하단 탭은 어느 화면에서나 늘 떠 있다(사용자 요청 2026-12-06). 탭이 없는 화면은 마지막 탭을 켜 둔다 */
 let TBLAST="garden";
-tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-jr",location.hash==="#journey");document.body.classList.toggle("pg-plans",location.hash==="#plans");/* 닫기(X)로 나가는 전체 화면 흐름(녹음·사진 찍기)에선 하단 탭을 숨김 */document.body.classList.toggle("pg-full",/^#(rec|snap)\b/.test(location.hash));document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));document.body.classList.toggle("pg-t",/^#[trgc]-/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
+tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-jr",location.hash==="#journey");document.body.classList.toggle("pg-plans",location.hash==="#plans");/* 닫기(X)로 나가는 전체 화면 흐름(녹음·사진 찍기)에선 하단 탭을 숨김 */document.body.classList.toggle("pg-full",/^#(rec|snap|g-)/.test(location.hash));document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));document.body.classList.toggle("pg-t",/^#[trgc]-/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
   t.style.display="";requestAnimationFrame(()=>document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"));
   t.innerHTML=`<div class="tb-in">${TABS2.map(([k,n,ic])=>`<button class="${cur===k?"on":""}" onclick="go('${k==="garden"?"":k}')" aria-label="${n}">${si(ic)}<span>${n}</span></button>`).join("")}</div>`};
 head=function(){return `<header class="nav"><div class="brand"><span class="wm">${BR.cap?"Madang":"madang"}</span></div></header>`};

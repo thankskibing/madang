@@ -2110,7 +2110,7 @@ function gart(form,c1,c2){
   if(form==="gtree"){p+=`<rect x="54" y="58" width="12" height="42" rx="5" fill="#9B7653"/><circle cx="38" cy="54" r="20" fill="${dk}"/><circle cx="82" cy="54" r="20" fill="${dk}"/><circle cx="60" cy="36" r="28" fill="${c1}"/><circle cx="40" cy="50" r="17" fill="${c1}"/><circle cx="80" cy="50" r="17" fill="${c1}"/><ellipse cx="50" cy="24" rx="9" ry="4" fill="#fff" opacity=".35"/>`+[[46,40],[70,30],[78,54],[52,58],[62,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${c2}"/>`).join("")}
   return `<svg viewBox="-8 -8 136 136" aria-hidden="true"><g class="ol">${p}</g>${p}</svg>`;
 }
-const GPL={water:["lotus","연꽃"],merge:["echeveria","에케베리아"],drop:["pine2","소나무"],three:["daisy","데이지"],match:["tree","나무"],climb:["morningglory","나팔꽃"],bugs:["plumtree","매화나무"],simon:["hy_b","히아신스"],catch:["poppy","양귀비"],stack:["lily","백합"]};
+const GPL={water:["lotus","연꽃"],merge:["echeveria","에케베리아"],drop:["cornflower","수레국화"],three:["daisy","데이지"],match:["tulip","튤립"],climb:["morningglory","나팔꽃"],bugs:["anemone","아네모네"],simon:["hy_b","히아신스"],catch:["poppy","양귀비"],stack:["lily","백합"]};
 function groundItem(gid,t){const p=GPL[gid]||GPL.water;return {k:"gpot",g:gid,form:p[0],t,name:t===3?`황금 화분 ${p[1]}`:`${p[1]} 화분`}}
 function gpotSvg(it){const pot=hsl2hex(it.t===3?48:(POTC[it.g]||30),72,74);let s=gplant(it.form,pot);if(it.t>0){const sp=[[96,18],[18,30],[100,52]].slice(0,it.t).map(([x,y])=>`<path d="M${x} ${y-8}Q${x} ${y} ${x+8} ${y}Q${x} ${y} ${x} ${y+8}Q${x} ${y} ${x-8} ${y}Q${x} ${y} ${x} ${y-8}Z" fill="#FFD43B" stroke="#fff" stroke-width="2"/>`).join("");s=s.replace("</svg>",sp+"</svg>")}return s}
 function gbox(gid,t,cls="",style=""){const it=groundItem(gid,t);return `<div class="art ${cls}" style="${style}">${gpotSvg(it)}</div>`}
@@ -3430,7 +3430,7 @@ function result(id,{big,msg,newBest,score,gv,free}){
 }
 
 /* ---------- 1. water ---------- */
-const STAGES=[["seedg","씨앗을 심었어요"],["sproutg","새싹이 났어요"],["tuft","풀이 자랐어요"],["p_leaf","잎이 무성해졌어요"],["lotus","연꽃이 활짝 폈어요"]];
+const STAGES=[["lotus","씨앗을 심었어요"],["lotus","새싹이 났어요"],["lotus","풀이 자랐어요"],["lotus","잎이 무성해졌어요"],["lotus","연꽃이 활짝 폈어요"]];
 const sSpec=i=>STAGES[i].slice(0,-1),sName=i=>STAGES[i][STAGES[i].length-1];
 function water(){
   const g=G("water");let tries=5,stage=0,hits=0,p=0,dir=1,speed=0.9,zone=0,zw=22,busy=false,raf;
@@ -3438,7 +3438,7 @@ function water(){
   app.innerHTML=`${nav(g.title)}
   <section class="game">
     <p class="cap center-t">초록 칸에 표시가 들어왔을 때 물을 주세요</p>
-    <div class="plant" id="plant">${box(sSpec(0),g.h,"","--r:0deg")}</div>
+    <div class="plant" id="plant" style="transform:scale(.4);transition:transform .3s">${box(sSpec(0),g.h,"","--r:0deg")}</div>
     <p class="h3 center-t" id="stage">${sName(0)}</p>
     <p class="body center-t fb" id="fb">&nbsp;</p>
     <div class="wbar"><div class="zone" id="zone"></div><div class="marker" id="mk"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 11 2 17a8 8 0 0016 0C18 11 10 1 10 1Z" fill="#339AF0" stroke="#fff" stroke-width="2"/><ellipse cx="7" cy="16" rx="2" ry="3" fill="#fff" opacity=".6"/></svg></div></div>
@@ -3454,7 +3454,7 @@ function water(){
   $("#wbtn").onclick=()=>{
     if(busy||tries<=0)return;busy=true;tries--;
     const hit=p>=zone&&p<=zone+zw;
-    if(hit){hits++;if(stage<4)stage++;speed+=0.18;$("#plant").innerHTML=box(sSpec(stage),g.h,"pop","--r:0deg");$("#stage").textContent=sName(stage);$("#fb").textContent=pick(["촉촉해요!","딱 좋아요!","쑥 자랐어요!"])}
+    if(hit){hits++;if(stage<4)stage++;speed+=0.18;$("#plant").innerHTML=box(sSpec(stage),g.h,"pop","--r:0deg");$("#plant").style.transform=`scale(${.4+stage*.15})`;$("#stage").textContent=sName(stage);$("#fb").textContent=pick(["촉촉해요!","딱 좋아요!","쑥 자랐어요!"])}
     else $("#fb").textContent=pick(["괜찮아요, 다시 한 번","조금 아쉬워요","천천히 해도 돼요"]);
     drawDots();
     later(()=>{busy=false;newZone();drawZone();if(tries<=0||stage>=4){cancelAnimationFrame(raf);const nb=saveRec("water",hits);
@@ -3524,7 +3524,7 @@ function match(mode){
 /* ---------- 7. drop (수박게임 방식) ---------- */
 const DR=[0,24,30,37,45,54,64,75,87,100,112];
 const DHUE=[0,30,150,175,345,48,355,330,100,140,160];
-const LVD=[null,["seedg","씨앗"],["sproutg","새싹"],["tuft","풀포기"],["bush","작은 덤불"],["p_leaf","무성한 잎"],["S:1:saguaro","사막 선인장"],["S:1:palm","야자수"],["topiary","토피어리"],["tree","나무"],["pine2","소나무"]];
+const LVD=[null,["daisy","데이지"],["pansy","팬지"],["cornflower","수레국화"],["poppy","양귀비"],["tulip","튤립"],["anemone","아네모네"],["iris","붓꽃"],["lily","백합"],["hydrangea","수국"],["lotus","연꽃"]];
 function drop(){
   const g=G("drop");let W=360,H=540;const TOP=96;let bodies=[],next=1+Math.floor(Math.random()*3),x=0,score=0,maxL=1,raf,ready=true,overT=0,over=false,id=0,warn=false;
   app.innerHTML=`${nav(g.title)}<section class="game">
@@ -3729,7 +3729,7 @@ function fly(){
 }
 
 /* ---------- 16. sudoku (식물 스도쿠 4x4) ---------- */
-const SUP=[["topiary",150],["S:1:saguaro",30],["S:1:palm",48],["geranium",0]];
+const SUP=[["poppy",5],["daisy",48],["lotus",330],["geranium",0]];
 function sudoku(){
   const g=G("sudoku");let left=90,ti,over=false,sel=0;
   const base=[[0,1,2,3],[2,3,0,1],[1,0,3,2],[3,2,1,0]];
@@ -4252,10 +4252,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510270"></script>
-<script src="garden.js?v=1796510980"></script>
+<script src="garden.js?v=1796511000"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=102">
+<link rel="stylesheet" href="ds.css?v=105">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=7"></script>
 <script src="flow-report.js?v=7"></script>
