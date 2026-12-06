@@ -272,7 +272,7 @@ function snapRead(){
     <div class="rf"><label>1회<input value="${esc(r.per)}" data-i="${i}" data-k="per"></label><label class="${r.warn?"w":""}">하루<input value="${esc(r.cnt)}" data-i="${i}" data-k="cnt"></label><label>기간<input value="${esc(r.days)}" data-i="${i}" data-k="days"></label></div>
     <div class="tms">${r.times.map(t => `<span class="bdg g">${lbl(t)}</span>`).join("")}</div>
     ${r.warn ? `<p class="wmsg">${esc(r.warn)}</p>` : ""}</div>`).join("")}
-  <p class="fx-cap" style="display:flex;gap:6px;align-items:center;padding:4px 24px 0">${FX.Ilock}사진은 읽은 뒤 지워요. 약 정보만 남아요</p>
+  <p class="fx-cap" style="display:flex;gap:6px;align-items:center;padding:4px 20px 0">${FX.Ilock}사진은 읽은 뒤 지워요. 약 정보만 남아요</p>
   <div class="fx-bottom"><button class="zb p" onclick="FX.readSave()">이대로 일정에 넣기</button></div>`);
   document.querySelectorAll(".rf input").forEach(inp => inp.oninput = () => { const r = READ[inp.dataset.i]; r[inp.dataset.k] = inp.value; if(inp.dataset.k === "cnt") r.warn = null; });
 }
@@ -296,7 +296,7 @@ function visit(){
   FX.page(`${FX.nav("병원 다녀온 날", {close: true})}
   <div class="fx-title"><p class="k">${FX.md(FX.TODAY)}${today ? ` · ${esc(today.t)}` : " · 초음파, 피검사"}</p><h1>오늘 병원에서 들은 것</h1><p>들은 숫자만 적어 둬요. 모르는 칸은 비워 둬도 돼요</p></div>
   <div class="pxs">${FX.pxVisit()}</div>
-  <div style="padding:0 24px">
+  <div style="padding:0 20px">
     <div class="fgrid2">${VF.map(([id, l, u]) => `<div><label class="fl" for="v-${id}">${l}</label><div class="fi"><input id="v-${id}" inputmode="decimal" value="${esc(prev[id]||"")}" placeholder="–"><em>${u}</em></div></div>`).join("")}</div>
     <label class="fl" for="v-next" style="margin-top:16px">다음 일정</label><div class="fi"><input id="v-next" value="${esc(prev.next || (nx && nx.d !== k ? `${FX.md(FX.parse(nx.d))} ${nx.time} ${nx.t}` : ""))}" placeholder="예: 11월 20일 (금) 08:30 피검사"></div>
     <label class="fl" for="v-say" style="margin-top:16px">들은 말 한 줄 (선택)</label><div class="fi"><input id="v-say" value="${esc(prev.say||"")}" placeholder="예: 오늘 밤 9시에 오비드렐 맞기" maxlength="60"></div>
@@ -343,7 +343,7 @@ function qcards(){
   const askedN = shown.filter(q => q.asked).length;
   FX.page(`${FX.nav("물어볼 것", {close: true})}
   <div class="fx-title"><p class="k">${nx ? `${FX.md(FX.parse(nx.d))} ${FX.t12(nx.time)} 진료` : "다음 진료"}</p><h1>물어볼 것 ${shown.length}개</h1><p>물어본 건 눌러서 표시해요${askedN ? ` · ${askedN}개 물어봤어요` : ""}</p></div>
-  ${shown.map((q,i) => `<button class="qc ${q.asked?"on":""}" aria-pressed="${q.asked}" onclick="FX.qcard('${q.id}')"><span class="qh"><b>${i+1}</b>${esc(q.src)}</span><span class="qt">${esc(q.t)}</span><span class="qs"><span class="ck ${q.asked?"on":""}">${I.check}</span>${q.asked?"물어봤어요":"물어봤으면 누르기"}</span></button>`).join("") || '<p class="fx-cap" style="padding:0 24px">물어볼 것이 없어요. 진료 메모에서 적어 보세요</p>'}
+  ${shown.map((q,i) => `<button class="qc ${q.asked?"on":""}" aria-pressed="${q.asked}" onclick="FX.qcard('${q.id}')"><span class="qh"><b>${i+1}</b>${esc(q.src)}</span><span class="qt">${esc(q.t)}</span><span class="qs"><span class="ck ${q.asked?"on":""}">${I.check}</span>${q.asked?"물어봤어요":"물어봤으면 누르기"}</span></button>`).join("") || '<p class="fx-cap" style="padding:0 20px">물어볼 것이 없어요. 진료 메모에서 적어 보세요</p>'}
   <div class="fx-bottom"><button class="zb s" onclick="go('rec')">진료 녹음도 같이 하기</button><p class="fx-cap" style="text-align:center;margin-top:10px">보는 동안 화면이 꺼지지 않아요</p></div>`);
   tabbar(null); FX.wake();
 }

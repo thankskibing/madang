@@ -74,7 +74,7 @@ function docs(){
   ${big ? `<div class="nexam"><span class="k">다음 검사 · ${FX.md(FX.parse(big.d))} ${big.time}</span><b>${esc(big.t)}</b><span>결과지가 나오면 이 탭에 모여요</span></div>` : ""}
   <div class="fx-sec" style="padding-bottom:8px"><div class="fx-hd"><h2 class="fx-h">받은 결과지</h2><span class="fx-sub">${list.length}건</span></div></div>
   <div class="dlist">${list.map(d => `<button class="zdrow ${d.open?"":"lock"}" onclick="go('rd-${d.id}')"><span class="ic">${d.open ? I.doc : I.lock}</span><span class="tx"><b>${esc(d.t)}</b><span>${esc(d.d)}${d.src ? " · " + d.src : ""}</span></span><span class="bdg ${d.open?"g":""}">${d.open ? "풀이 보기" : "준비 중"}</span>${I.chev}</button>`).join("")}</div>
-  <p class="fx-cap" style="padding:12px 24px 0">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p>
+  <p class="fx-cap" style="padding:12px 20px 0">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p>
   <div class="fx-bottom fbs" style="padding-top:16px"><button class="zb s sm" onclick="FX.importSheet(0)">스캔해서 올리기</button><button class="zb n sm" onclick="FX.importSheet(1)">병원에서 받아오기</button></div>
   <div style="height:80px"></div>`);
 }
@@ -191,7 +191,7 @@ function talk(){
   FX.page(`${head("result-talk")}
   <button class="reccta" onclick="go('rec')"><span class="mic">${I.mic}</span><span class="tx"><b>진료 녹음해서 정리하기</b><span>화면을 잠가도 계속 녹음돼요. 끝나면 쉬운 말로 정리해요</span></span>${I.chev}</button>
   <div class="fx-sec" style="padding-bottom:4px"><div class="fx-hd"><h2 class="fx-h">지난 상담</h2><span class="fx-sub">${all.length}건</span></div></div>
-  <div style="padding:0 24px">${all.map((x, k) => `<button class="ztalk" onclick="${x.i != null ? `FX.openRecap(${x.i})` : `FX.talkSheet(${k - mine.length})`}"><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
+  <div style="padding:0 20px">${all.map((x, k) => `<button class="ztalk" onclick="${x.i != null ? `FX.openRecap(${x.i})` : `FX.talkSheet(${k - mine.length})`}"><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></button>`).join("")}</div>
   <div class="fx-gap" style="margin-top:16px"></div>
   <section class="fx-sec"><button class="linkrow" onclick="go('memo')"><span class="tx"><b style="font-size:17px;line-height:24px;letter-spacing:-0.005em">다음 진료 때 물어볼 것 ${open}개</b><span>여정 탭에서 적어 둔 질문이에요</span></span>${I.chev}</button></section>
   <div style="height:80px"></div>`);
@@ -207,11 +207,11 @@ function rec(){
   REC = {sec: 0, lines: [], paused: false, keep: true, t: null};
   const draw = () => {
     FX.page(`${FX.nav("진료 녹음", {close: true})}
-    <div style="text-align:center;padding:8px 24px 0"><span class="recpill ${REC.paused?"pa":""}" id="rp">${REC.paused ? "일시정지" : "녹음 중"}</span>
+    <div style="text-align:center;padding:8px 20px 0"><span class="recpill ${REC.paused?"pa":""}" id="rp">${REC.paused ? "일시정지" : "녹음 중"}</span>
       <p class="timer" id="tm" aria-live="off">00:00</p><p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em">${FX.md(FX.TODAY)} 진료</p></div>
     <div class="wave" id="wv" aria-hidden="true">${[...Array(44)].map((_,i) => `<i class="${i>34?"f":""}" style="height:6px"></i>`).join("")}</div>
     <div class="live" aria-live="polite"><p class="k">받아 적는 중</p><dl id="lv"><dt>&nbsp;</dt><dd class="fx-cap">말소리를 기다리고 있어요</dd></dl></div>
-    <div class="togrow" style="padding:0 24px;margin-top:20px"><div><b>녹음 파일도 함께 보관</b><span>끄면 정리한 글만 남아요</span></div><button class="tog" role="switch" aria-checked="${REC.keep}" aria-label="녹음 파일도 함께 보관" id="kp"></button></div>
+    <div class="togrow" style="padding:0 20px;margin-top:20px"><div><b>녹음 파일도 함께 보관</b><span>끄면 정리한 글만 남아요</span></div><button class="tog" role="switch" aria-checked="${REC.keep}" aria-label="녹음 파일도 함께 보관" id="kp"></button></div>
     <div style="height:180px"></div>
     <div class="fx-fix"><p class="fx-cap" style="display:flex;gap:6px;align-items:center;justify-content:center">${FX.Ilock}화면을 잠가도 계속 녹음돼요</p>
       <div class="fbs"><button class="zb n" id="pz">${REC.paused ? "다시 녹음" : "일시정지"}</button><button class="zb p" id="end">끝내고 정리하기</button></div></div>`);
@@ -307,7 +307,7 @@ function pdf(){
   const s = FX.S(), [p1, p2] = pages();
   FX.page(`${FX.nav("진료용 PDF")}
   <div class="fx-title"><h1>PDF에 넣을 기록</h1><p>누르면 빼거나 넣을 수 있어요</p></div>
-  <div class="zchips lg" style="padding:0 24px 20px">${SECS.map(([k,t]) => `<button class="chip ${s.pdf[k]?"on":""}" aria-pressed="${!!s.pdf[k]}" onclick="FX.sec('${k}')">${t}</button>`).join("")}</div>
+  <div class="zchips lg" style="padding:0 20px 20px">${SECS.map(([k,t]) => `<button class="chip ${s.pdf[k]?"on":""}" aria-pressed="${!!s.pdf[k]}" onclick="FX.sec('${k}')">${t}</button>`).join("")}</div>
   <div class="pdfwrap"><div class="pdfscroll" id="pdfs" aria-label="미리보기">${[p1,p2].map(p => `<div class="pdfslot"><div class="zsc">${p}</div></div>`).join("")}</div>
     <p class="fx-cap" id="pgn">1 / 2 쪽 · 옆으로 넘겨 봐요</p></div>
   <div class="fx-bottom" style="padding-top:20px;display:flex;flex-direction:column;gap:10px"><button class="zb p" onclick="FX.print()">PDF 저장</button><button class="zb s" onclick="FX.show()">진료실에서 보여주기</button>

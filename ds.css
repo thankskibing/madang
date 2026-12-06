@@ -443,3 +443,17 @@ html body #app .my-prof .mp-nm{font-size:22px!important;line-height:30px!importa
 html body #app .mymenu{background:none!important;padding:0!important;border-radius:0!important}
 html body #app .mymenu>button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:12px 0!important;background:none!important;font-size:17px!important;line-height:24px!important;font-weight:600!important;color:var(--grey900,#191F28)!important;box-shadow:inset 0 -1px var(--grey100,#F2F4F6)}
 html body #app .mymenu>button:last-child{box-shadow:none}
+
+/* ===== 시니어 QA (2026-12-06) ===== */
+/* 좌우 여백 20 하나로: 흐름 화면 섹션이 24라 제목(20)과 4px 어긋났음 */
+html body .fx-sec,html body .fx-sec.tight{padding-left:20px!important;padding-right:20px!important}
+/* 연두 카드: 오른쪽만 28이던 것(폭 계산 오류) → 좌우 20 대칭 */
+html body .reccta,html body .snapcta{width:auto!important;margin-left:20px!important;margin-right:20px!important;display:flex!important}
+/* 교환권 띠: 글자 길이만큼만 차던 것 → 가로 꽉 */
+html body .tkstrip{width:100%!important;box-sizing:border-box;display:flex!important;justify-content:space-between;align-items:center;margin-left:0!important;margin-right:0!important}
+html body.pg-full .tabbar{display:none!important}
+/* 체크박스 칩: #app 안 칩 규칙(padding 14)이 더 세서 네모가 글자를 덮었음 */
+html body #app .fchip.ck,html body .dim .fchip.ck{padding:0 0 0 30px!important;height:auto!important;min-height:24px!important;line-height:24px!important;border-radius:0!important;background:none!important}
+/* 회색 칸 안 연초록 버튼 → 흰색 (판정 결과 등) */
+html body .box .zb.s,html body .tbox .zb.s,html body .vbox .zb.s,html body [class*="card"] .zb.s,html body .fx-card .zb.s{background:#fff!important}
+html body #app .card .btn-s,html body #app .card .zb.s{background:#fff!important}
