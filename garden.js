@@ -722,8 +722,10 @@ function bookSheet(kind){BKK=kind||BKK;
 /* 시트에서 고른 테스트·놀이 소개에서 뒤로 오면 그 시트를 다시 연다 */
 let BKFROM=null;addEventListener("hashchange",e=>{const o=(e.oldURL.split("#")[1]||"");if(!BKFROM||location.hash.replace("#",""))return;const k=BKFROM;BKFROM=null;if(/^[tg]-/.test(o))setTimeout(()=>bookSheet(k),450)});
 window.GD={deco:()=>{DS=null;decoPage()},book:k=>bookSheet(k),gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when,who:L.who},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
-app.innerHTML=`<div class="gload" role="status"><span class="sr">마당을 불러오는 중이에요</span><div class="gl-top"><i class="skel"></i><i class="skel"></i><i class="skel"></i></div><div class="gl-side">${'<i class="skel"></i>'.repeat(5)}</div><div class="gl-tabs">${'<i class="skel"></i>'.repeat(4)}</div></div>`;
+document.body.insertAdjacentHTML("beforeend",`<div class="gload" role="status"><span class="sr">마당을 불러오는 중이에요</span><span class="fx-logo">madang</span></div>`);
 window.ART.ready.then(()=>route(),()=>route());
+/* 첫 진입: 마당 그림까지 다 받을 때까지 흰 화면 + 로고를 덮어 둔다 */
+Promise.allSettled([window.ART.ready,loadAll()]).then(()=>document.querySelector(".gload")?.remove());
 
 
 /* 꾸미기 한 화면(사용자 요청 2026-12-06): 위 캐릭터 미리보기 + 왼쪽 갈래(캐릭터·마당),
@@ -791,7 +793,7 @@ const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`
 /* 테스트 결과마다 받는 꽃(사용자 요청 2026-12-06): 테스트 소개에 그림으로 보여 주고, 마치면 그 꽃을 한 송이 준다 */
 const tfHash=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 /* 테스트마다 꽃 하나, 놀이 꽃(GFL)과도 겹치지 않게(사용자 요청 2026-12-06) */
-const tfMap=()=>{const used=new Set(Object.values(GFL).concat(typeof GPL==="object"?Object.values(GPL).map(v=>v[0]):[])),pool=FLOWERS.map(f=>f[0]).filter(k=>!used.has(k)&&!k.startsWith("i:")).sort((x,y)=>(/_|gold/.test(x))-(/_|gold/.test(y))),m={};(typeof TESTS==="object"?Object.keys(TESTS):[]).forEach((id,n)=>m[id]=pool[n%pool.length]);return m};let TFM=null;
+const tfMap=()=>{const used=new Set(Object.values(GFL).concat(typeof GPL==="object"?Object.values(GPL).map(v=>v[0]):[])),pool=FLOWERS.map(f=>f[0]).filter(k=>!used.has(k)&&!k.startsWith("i:")).sort((x,y)=>(/_|gold/.test(x))-(/_|gold/.test(y))),m={};const pick=["bellflower","carnation","daffodil","geranium","freesia","allium","mimosa","calla","gerbera"].filter(k=>pool.includes(k)),rest=pool.filter(k=>!pick.includes(k)),ord=(typeof ORDER==="object"?ORDER:[]).concat(typeof TESTS==="object"?Object.keys(TESTS):[]).filter((x,i,a)=>a.indexOf(x)===i),seq=pick.concat(rest);ord.forEach((id,n)=>m[id]=seq[n%seq.length]);return m};let TFM=null;
 window.TF={of:(id,i)=>{TFM=TFM||tfMap();return TFM[id]||FLOWERS[(tfHash(id)+i*7)%FLOWERS.length][0]},name:fName,thumb:fThumb,paint:paintThumbs,
   give:k=>{const {s,g}=GS();bagOf(g)[k]=(bagOf(g)[k]|0)+1;gSave(s)}};
 })();

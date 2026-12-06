@@ -549,3 +549,15 @@ html body .gbk .tx>*,html body .vl .tx>*{margin:0!important}
 html body .gbk .tx .body,html body .vl .tx>b{order:1;font-size:17px!important;line-height:24px!important;font-weight:600!important;color:#191F28!important}
 html body .gbk .tx .cap,html body .vl .tx .cap{order:2;font-size:13px!important;line-height:18px!important;font-weight:400!important;color:#6B7684!important}
 html body .vl .vl-ic canvas.fth{width:48px!important;height:48px!important}html body .vl .vl-ic:not(.vl-four){width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:999px;background:var(--grey50,#F9FAFB)}
+
+/* 첫 진입: 흰 화면 가운데 로고만 (2026-12-06) */
+html body .gload{position:fixed;inset:0;z-index:3000;background:#fff!important;display:flex;align-items:center;justify-content:center}
+html body .gload .fx-logo{font-size:30px;line-height:38px;color:#028450}
+/* 큰 타이틀 → 첫 내용 글자까지 24로 통일: 여정·리포트·마이 (2026-12-06) */
+html body #app .fx-title+.fx-sec{padding-top:2px!important}
+html body #app .fx-title+.mtabs{margin-top:-9px!important}
+html body #app .hero+.card.my-prof{padding-top:0!important}
+/* 사진 찍어서 복약 내용 넣기: 좌우 20 꽉 채움 */
+html body .snapcta{width:calc(100% - 40px)!important;box-sizing:border-box!important}
+/* 마당 우측 버튼 간격 */
+html body .yd-tr{gap:28px!important}
