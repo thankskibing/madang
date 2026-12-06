@@ -72,9 +72,8 @@ function docs(){
   const list = extra.concat(DOCS);
   FX.page(`${head("result-docs")}
   ${big ? `<div class="nexam"><span class="k">다음 검사 · ${FX.md(FX.parse(big.d))} ${big.time}</span><b>${esc(big.t)}</b><span>결과지가 나오면 이 탭에 모여요</span></div>` : ""}
-  <div class="fx-sec" style="padding-bottom:8px"><div class="fx-hd"><h2 class="fx-h">받은 결과지</h2><span class="fx-sub">${list.length}건</span></div></div>
+  <div class="fx-sec" style="padding-bottom:8px"><div class="fx-hd"><div><h2 class="fx-h">받은 결과지</h2><p class="fx-cap">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p></div><span class="fx-sub">${list.length}건</span></div></div>
   <div class="dlist">${list.map(d => `<button class="zdrow ${d.open?"":"lock"}" onclick="go('rd-${d.id}')"><span class="ic">${d.open ? I.doc : I.lock}</span><span class="tx"><b>${esc(d.t)}</b><span>${esc(d.d)}${d.src ? " · " + d.src : ""}</span></span><span class="bdg ${d.open?"g":""}">${d.open ? "풀이 보기" : "준비 중"}</span>${I.chev}</button>`).join("")}</div>
-  <p class="fx-cap" style="padding:12px 20px 0">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p>
   <div class="fx-bottom fbs" style="padding-top:16px"><button class="zb p" onclick="FX.importSheet(0)">스캔해서 올리기</button><button class="zb s" onclick="FX.importSheet(1)">병원에서 받아오기</button></div>
   `);
 }
