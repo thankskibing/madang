@@ -123,7 +123,7 @@ function scene(cv,o){
   let DW=0,CX=0,CY=0,camInit=false;
   function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=Math.round(r.width*dpr);H=Math.round(r.height*dpr);cv.width=W;cv.height=H;DW=Math.max(W*1.7,H*ASP*1.15);K=DW/ASP;camInit=false}
   function cam(snap){const side=(document.querySelector("#gfull .hud-col.r")&&!document.querySelector("#gfull .hud-col.l")?84:0)*dpr,tx=Math.max(0,Math.min(DW-W,me.x*DW-(W-side)/2)),ty=Math.max(0,Math.min(K-H,me.y*K-H*.56));if(snap||!camInit){CX=tx;CY=ty;camInit=true}else{CX+=(tx-CX)*.12;CY+=(ty-CY)*.12}}
-  const P=(x,y)=>[x*DW-CX,y*K-CY];
+  const P=(x,y)=>[x*DW-CX,y*K-CY];const FY=.582,FPOLY=[[325,195],[410,198],[410,280],[445,290],[480,305],[495,345],[480,385],[470,420],[420,445],[350,442],[290,445],[225,450],[165,440],[135,400],[135,350],[150,300],[195,265],[240,265],[270,285],[320,262]].map(([px,py])=>[.3+px/615*.4,.42+py/653*.24]);/* 분수 윤곽(배경에서 잘라 잰 픽셀 → 마당 좌표) */
   function near(){let best=null,bd=1;for(const t of o.targets()){const d=dist(me,t);if(d<(t.r||.05)&&d<bd){bd=d;best=t}}return best}
   /* 물 주기·심기 동작: 그 자리로 걸어가 2.4초 동안 몸짓을 보여 준 뒤 fn 실행 */
   let ACT=null,nbHide=0;
@@ -249,6 +249,9 @@ function scene(cv,o){
       c.save();c.beginPath();c.rect(0,0,cell.w*s,cut*s);c.rect(0,0,EX1*s,EY1*s);c.clip("evenodd");img(0,0,cell.w,cut);c.restore();
       c.save();c.translate(EX1*s*.5,EY1*s);c.rotate(-ear);c.translate(-EX1*s*.5,-EY1*s);c.beginPath();c.rect(0,0,EX1*s,EY1*s);c.clip();img(0,0,cell.w,cut);c.restore();
       c.restore()}}));
+    /* 분수 가림(사용자 요청 2026-12-06): 분수는 배경 그림 안에 있어서, 분수 앞선(y .582)보다 뒤에 선 캐릭터·동물 위에 분수 모양만 배경을 다시 덧그린다 */
+    items.push({y:FY,d:()=>{const pts=FPOLY.map(([x,y])=>P(x,y)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
+      c.save();c.beginPath();pts.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.clip();c.drawImage(BG,(CX+x0)/DW*iw,(CY+y0)/K*ih,w/DW*iw,h/K*ih,x0,y0,w,h);c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(x0,y0,w,h);c.restore()}});
     items.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
     if(o.unread&&o.unread()){const n=o.unread();const [x,y]=P(MAIL.x,MAIL.y);const up=Math.abs(Math.sin(now/320))*K*.004;c.fillStyle="#F04452";c.beginPath();c.arc(x,y-K*.042-up,11*dpr,0,Math.PI*2);c.fill();c.fillStyle="#fff";c.font=`700 ${12*dpr}px Pretendard, sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(n,x,y-K*.042-up)}
     // 날씨
@@ -809,7 +812,9 @@ const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`
 const tfHash=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
 /* 테스트마다 꽃 하나, 놀이 꽃(GFL)과도 겹치지 않게(사용자 요청 2026-12-06) */
 const tfMap=()=>{const used=new Set(Object.values(GFL).concat(typeof GPL==="object"?Object.values(GPL).map(v=>v[0]):[])),pool=FLOWERS.map(f=>f[0]).filter(k=>!used.has(k)&&!k.startsWith("i:")).sort((x,y)=>(/_|gold/.test(x))-(/_|gold/.test(y))),m={};const pick=["bellflower","carnation","daffodil","geranium","freesia","allium","mimosa","calla","gerbera"].filter(k=>pool.includes(k)),rest=pool.filter(k=>!pick.includes(k)),ord=(typeof ORDER==="object"?ORDER:[]).concat(typeof TESTS==="object"?Object.keys(TESTS):[]).filter((x,i,a)=>a.indexOf(x)===i),seq=pick.concat(rest);ord.forEach((id,n)=>m[id]=seq[n%seq.length]);return m};let TFM=null;
-window.TF={of:(id,i)=>{TFM=TFM||tfMap();return TFM[id]||FLOWERS[(tfHash(id)+i*7)%FLOWERS.length][0]},name:fName,thumb:fThumb,paint:paintThumbs,
+/* 결과 화면에 보여 주는 꽃: 결과마다 어울리는 꽃(사용자 요청 2026-12-06). 실제로 받는 꽃은 테스트 썸네일 꽃(TF.of) */
+const RESF={habit:{search:"spathi",cal:"morningglory",okay:"kalanchoe",jinx:"golddaisy",shop:"anemone"},garden:{c:"kalanchoe",s:"gerbera",f:"spathi",d:"mimosa"},love:{w:"forgetmenot",t:"zinnia",s:"cornflower",g:"ranunculus",h:"peony"},teto:{tt:"dahlia",t:"tulip",g:"morningglory",gg:"hy_b"},color:{sp:"zinnia",su:"hy_p",au:"dahlia",wi:"iris_b"},words:{rest:"lotus",link:"hydrangea",grow:"tulip",joy:"daisy"},fairy:{jack:"morningglory",mary:"lily",heung:"pansy",alice:"poppy"},chat:{e:"daisy",s:"iris",h:"gerbera",q:"forgetmenot"},village:{seed:"cornflower",herb:"allium",well:"lotus",drum:"poppy",scholar:"iris"}};
+window.TF={of:(id,i)=>{TFM=TFM||tfMap();return TFM[id]||FLOWERS[(tfHash(id)+i*7)%FLOWERS.length][0]},res:(id,k)=>(RESF[id]||{})[k]||window.TF.of(id,0),name:fName,thumb:fThumb,paint:paintThumbs,
   give:k=>{const {s,g}=GS();bagOf(g)[k]=(bagOf(g)[k]|0)+1;gSave(s)}};
 })();
 addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementById("phone");if(o&&!o.hidden)GD.phone(false)}});

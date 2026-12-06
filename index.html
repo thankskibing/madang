@@ -1433,7 +1433,7 @@ function intro(id){
     ${meta(t)}
   </section>
   <div class="card"><p class="body">${t.desc}</p>${t.pair?`<p class="cap" style="margin-top:12px">혼자 해도 괜찮아요. 끝난 뒤 짝꿍에게 보내면 두 결과를 합친 리포트를 볼 수 있어요.</p>`:""}</div>
-  <div class="card"><h3 class="h3">끝까지 하면 받을 수 있는 꽃</h3><p class="cap" style="margin-top:4px">결과에 따라 한 송이를 받아 마당에 심을 수 있어요.</p><div class="tf-row">${keys(t).map((k,i)=>`<span class="tf">${TF.thumb(TF.of(id,i))}<em>${TF.name(TF.of(id,i))}</em></span>`).join("")}</div></div>
+  <div class="card"><h3 class="h3">끝까지 하면 받는 꽃</h3><p class="cap" style="margin-top:4px">어떤 결과가 나와도 이 테스트의 대표 꽃 ${TF.name(TF.of(id,0))} 한 송이를 받아 마당에 심을 수 있어요.</p><div class="tf-row"><span class="tf">${TF.thumb(TF.of(id,0))}<em>${TF.name(TF.of(id,0))}</em></span></div></div>
   <button class="btn btn-t" style="margin:12px auto 0;width:auto" onclick="shareSheet('test')">친구에게 이 테스트 보내기</button>
   ${note(t)}
   <div class="bar"><div class="in"><button class="btn btn-p" onclick="start()">테스트 시작하기</button></div></div>`;TF.paint(app);
@@ -1540,25 +1540,25 @@ function result(id,raw){
   let mk=null,ml="잘 맞는 이웃 마당";
   if(t.kind==="mbti"){const f={E:"I",I:"E",J:"P",P:"J"};mk=f[key[0]]+key[1]+key[2]+f[key[3]]}
   else if(typeof r.x==="string"){mk=r.x;if(t.matchLabel)ml=t.matchLabel;if(id==="teto")ml="서로를 채워 주는 유형"}
-  if(mk&&t.r[mk]){const m=R(t,mk);body+=`<div class="card"><h3 class="h3">${ml}</h3><button class="row tap" onclick="go('r-${id}-${mk.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.of(id,keys(t).indexOf(mk)))}</span><div><div class="h3" style="margin:0">${m.name}</div><p class="cap">${m.one}</p></div></button></div>`}
+  if(mk&&t.r[mk]){const m=R(t,mk);body+=`<div class="card"><h3 class="h3">${ml}</h3><button class="row tap" onclick="go('r-${id}-${mk.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.res(id,mk))}</span><div><div class="h3" style="margin:0">${m.name}</div><p class="cap">${m.one}</p></div></button></div>`}
   if(t.pair&&mine){
     if(S.partner&&S.partnerTest===id)body+=`<div class="card st"><h3 class="h3">짝꿍 결과와 합쳐졌어요</h3><p class="body">짝꿍은 ‘${R(t,S.partner).name}’ 유형이에요. 두 결과를 합친 우리 마당 리포트를 확인해 보세요.</p><button class="btn btn-p" style="margin-top:16px" onclick="go('c-${id}-${S.partner}-${key}')">우리 마당 리포트 보기</button></div>`;
     else body+=`<div class="card"><h3 class="h3">짝꿍도 해 보게 할까요?</h3><p class="body">링크를 받은 짝꿍이 테스트를 마치면, 두 결과를 합친 ‘우리 마당 리포트’가 열려요.</p><button class="btn btn-s" style="margin-top:16px" onclick="shareSheet('invite')">짝꿍에게 테스트 보내기</button></div>`;
   }
   /* 스티커북이 없어져서(2026-12-06) 스티커 안내 카드는 뺌. 다시 하기·공유·나도 해 보기는 아래 고정 버튼에 */
-  body+=`<div class="card"><h3 class="h3">다른 결과도 구경해 보세요</h3><div class="others">${keys(t).map(k=>`<button class="${k===key?"me":""}" onclick="go('r-${id}-${k.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.of(id,keys(t).indexOf(k)))}</span><span>${R(t,k).name}</span></button>`).join("")}</div></div>`;
+  body+=`<div class="card"><h3 class="h3">다른 결과도 구경해 보세요</h3><div class="others">${keys(t).map(k=>`<button class="${k===key?"me":""}" onclick="go('r-${id}-${k.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.res(id,k))}</span><span>${R(t,k).name}</span></button>`).join("")}</div></div>`;
   body+=`<div class="sec-h"><h2 class="h2">다른 테스트</h2></div><div class="hscroll">${ORDER.filter(x=>x!==id).map(x=>tcard(x,1)).join("")}</div>`;
   app.innerHTML=`
   <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('')">${IC.back}</button><span class="t">${t.title}</span>${mine?`<button class="icon-btn nav-share" aria-label="결과 공유하기" onclick="shareSheet('result')">${sol("share",24)}</button>`:""}</header>
   ${mine?"":`<div class="notice">친구가 보낸 결과예요. 나는 어떤 유형인지 확인해 보세요.</div>`}
   <section class="card r-top">
     <p class="cap">${mine?t.lead:"친구의 결과는"}</p>
-    <div class="r-fl">${TF.thumb(TF.of(id,keys(t).indexOf(key)))}</div>
+    <div class="r-fl">${TF.thumb(TF.res(id,key))}</div>
     ${t.kind==="mbti"?"":`<p class="nick">${r.nick}</p>`}
     <h1 class="h1">${r.name}</h1>
     <p class="body">${r.one}</p>
     ${t.kind==="mbti"?`<div class="badges">${key.split("").map(l=>`<span class="badge g">${t.word[l]}</span>`).join("")}</div>`:""}
-    ${mine?`<p class="got">${TF.name(TF.of(id,keys(t).indexOf(key)))} 한 송이를 받았어요. 꽃 도감에서 심을 수 있어요</p>`:""}
+    ${mine?`<p class="got">이 테스트의 대표 꽃 ${TF.name(TF.of(id,0))} 한 송이를 받았어요. 꽃 도감에서 심을 수 있어요</p>`:""}
   </section>
   ${body}
   ${note(t)}
@@ -3343,7 +3343,7 @@ function go(h){if(location.hash==="#"+h||(h===""&&!location.hash))route();else l
 // 뒤로가기는 쌓인 기록을 따라간다(go로 새 기록을 쌓으면 두 화면 사이를 맴돈다)
 window.goBack=f=>{history.length>1?history.back():go(f||"")};
 // garden.js가 아직 안 불렸을 때 첫 화면이 깨지지 않게. garden.js가 진짜 TF로 바꾸고 다시 그린다
-window.TF=window.TF||{of:()=>"daisy",name:()=>"",thumb:()=>"",paint:()=>{},give:()=>{}};
+window.TF=window.TF||{of:()=>"daisy",res:()=>"daisy",name:()=>"",thumb:()=>"",paint:()=>{},give:()=>{}};
 
 /* ---------- home ---------- */
 const TIER=[["seed","#B88A5A","#6CC77F","씨앗 등급"],["sprout","#6CC77F","새싹 등급"],["flower","#4CB874","#F7C948","#9A6A3C","꽃 등급"],["tree","#47B072","나무 등급"]];
@@ -4259,7 +4259,7 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510270"></script>
-<script src="garden.js?v=1796511293"></script>
+<script src="garden.js?v=1796511295"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
 <link rel="stylesheet" href="ds.css?v=159">
