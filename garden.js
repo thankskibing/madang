@@ -10,7 +10,7 @@ book:'<path d="M11 5.6C9.4 4.5 7.4 4 5 4c-.9 0-1.7.1-2.3.2-.4.1-.7.5-.7.9v12.5c0
 face:'<path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM8.6 8.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm6.8 0a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8zm-7.2 5.4a.9.9 0 0 0-.4 1.2A4.8 4.8 0 0 0 12 18a4.8 4.8 0 0 0 4.2-2.6.9.9 0 1 0-1.6-.8A3 3 0 0 1 12 16.2a3 3 0 0 1-2.6-1.6.9.9 0 0 0-1.2-.4z"/>',
 star:'<path d="M10.9 2.9a1.2 1.2 0 0 1 2.2 0l2.2 4.6 5 .7a1.2 1.2 0 0 1 .7 2.1l-3.7 3.5.9 5a1.2 1.2 0 0 1-1.8 1.3L12 17.7l-4.5 2.4a1.2 1.2 0 0 1-1.8-1.3l.9-5-3.7-3.5a1.2 1.2 0 0 1 .7-2.1l5-.7z"/>',
 pad:'<path fill-rule="evenodd" d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.4a2.5 2.5 0 0 1-4.3 1.2L14.6 16H9.4l-2.1 2.2A2.5 2.5 0 0 1 3 17l-.9-4.4A5.5 5.5 0 0 1 7.5 6zM8 9a.9.9 0 0 0-.9.9v1.2H5.9a.9.9 0 0 0 0 1.8h1.2v1.2a.9.9 0 0 0 1.8 0v-1.2h1.2a.9.9 0 0 0 0-1.8H8.9V9.9A.9.9 0 0 0 8 9zm8.6.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm-1.8 2.9a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/>',
-vil:'<path d="M3 11.6 7.8 7.5a1 1 0 0 1 1.4 0l4.3 3.8V21H4a1 1 0 0 1-1-1z"/><path fill-rule="evenodd" d="M15 3h5a1.5 1.5 0 0 1 1.5 1.5V20a1 1 0 0 1-1 1H15zm1.8 3.5v2h2v-2zm0 4.5v2h2v-2zm0 4.5v2h2v-2z"/>',
+vil:'<path fill-rule="evenodd" d="M7 3h10a2 2 0 0 1 2 2v15a1 1 0 0 1-1 1h-5v-4h-2v4H6a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2zM8.5 6.5h2v2h-2zM13.5 6.5h2v2h-2zM8.5 10.5h2v2h-2zM13.5 10.5h2v2h-2zM8.5 14.5h2v2h-2zM13.5 14.5h2v2h-2z"/>',
 town:'<path fill-rule="evenodd" d="M12 2a7.5 7.5 0 0 0-7.5 7.5c0 5.3 6.3 11.7 6.6 12a1.3 1.3 0 0 0 1.8 0c.3-.3 6.6-6.7 6.6-12A7.5 7.5 0 0 0 12 2zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/>',
 paint:'<path fill-rule="evenodd" d="M12 2C6.5 2 2 6.2 2 11.5 2 16.2 5.8 20 10.5 20c1.2 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-.9.7-1.5 1.5-1.5H15c3.9 0 7-2.9 7-6.5C22 4.8 17.5 2 12 2zM7 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm3-4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>',
 home:'<path d="M10.6 3.5a2.2 2.2 0 0 1 2.8 0l7 5.9c.4.4.6.9.6 1.4V19a2 2 0 0 1-2 2h-3.5a.5.5 0 0 1-.5-.5V16a2 2 0 0 0-4 0v4.5a.5.5 0 0 1-.5.5H5a2 2 0 0 1-2-2v-8.2c0-.5.2-1 .6-1.4z"/>',
@@ -22,7 +22,7 @@ heart:'<path d="M12 20.6c-.3 0-.6-.1-.8-.3C6.4 16.3 3 13.2 3 9.3 3 6.4 5.2 4.2 8
 me:'<circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 19.5c.8-3.7 4.3-6 8.5-6s7.7 2.3 8.5 6a1.3 1.3 0 0 1-1.3 1.5H4.8a1.3 1.3 0 0 1-1.3-1.5z"/>'};
 const si=k=>`<svg class="si" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${SI[k]}</svg>`;
 const AI=k=>`<img class="ai" src="${(window.ART.icon||{})[k]||""}" alt="" aria-hidden="true">`;
-const wIcon=k=>window.ART.icon[k]?AI(k):`<svg viewBox="0 0 40 40" aria-hidden="true">${WSVG[k]("#FFC342")}</svg>`;
+const wIcon=k=>window.WICON(k);
 
 /* ---------- 날씨 · 꽃 ---------- */
 if(!WEA.find(w=>w[0]==="snow"))WEA.push(["snow","눈","#90C2FF"]);
@@ -59,7 +59,7 @@ let OBST=[];
 /* 코드로 그린 나무·강아지·소품은 뺌(그림은 Higgsfield 것만). Higgsfield 소품이 생기면 여기에 장애물로 다시 넣기 */
 function setObst(Y){OBST=[]}
 function loadAll(){if(LOADING)return LOADING;
-  LOADING=Promise.all([loadImage("assets/yard4_00.jpg"),loadSheet("assets/isle_props_clean.png",3,4,{key:false}),loadSheet("assets/pets.png",3,4,{auto:true})]).then(([b,p,pt])=>{IMG.bg=b;IMG.props=p;IMG.pets=pt;
+  LOADING=Promise.all([loadImage("assets/yard4_00.jpg"),loadSheet("assets/isle_props_clean.webp",3,4,{key:false}),loadSheet("assets/pets.webp",3,4,{auto:true})]).then(([b,p,pt])=>{IMG.bg=b;IMG.props=p;IMG.pets=pt;
     return window.ART.ready.then(A=>{IMG.f=A.fl;IMG.soil=A.soil})});
   return LOADING}
 
@@ -168,7 +168,7 @@ function scene(cv,o){
   /* 서로 통과하지 않기: 다른 사람 발밑에 GAP보다 가까워지는 걸음은 막음. 이미 붙어 있으면 멀어지는 걸음은 허용(끼어서 굳지 않게) */
   const GAP=.04;
   /* 마당 동물: 사람과 같은 곳(walkable)을 돌아다니고, 사람·동물 누구와도 통과하지 않음. 걷는 동물만(새 제외) */
-  // 진돗개, 말티즈, 포메라니안, 갈색 푸들 / 비숑, 코기, 시바, 치즈냥이 / 러시안블루, 흰 고양이, 토끼, 햄스터 (assets/pets.png 4x3)
+  // 진돗개, 말티즈, 포메라니안, 갈색 푸들 / 비숑, 코기, 시바, 치즈냥이 / 러시안블루, 흰 고양이, 토끼, 햄스터 (assets/pets.webp 4x3)
   const PET_KINDS=[0,1,2].flatMap(r=>[0,1,2,3].map(c=>[r,c]));
   const PETS=[];
   function bodies(skip){const a=[];if(skip!=="me")a.push([me.x,me.y]);(o.visitors?o.visitors():[]).forEach(v=>{if("v"+v.id===skip)return;const w=o.wander&&WAN.get(v.id);a.push(w?[w.x,w.y]:[v.x,v.y])});
@@ -269,6 +269,8 @@ function scene(cv,o){
         rise=reduce?0:(1-Math.min(1,age/400))*4*dpr,bot=y-.082*K-9*dpr+rise,bx=Math.max(4*dpr,Math.min(W-w-4*dpr,x-w/2)),by=bot-h,
         tx=Math.max(bx+18*dpr,Math.min(bx+w-18*dpr,x));
       /* 말풍선끼리 겹치면 나중 것은 그리지 않는다 */
+      /* 상단 칩 줄(위 68px)에 걸리면 그리지 않는다 */
+      if(by<68*dpr){c.restore();continue}
       if(drawn.some(d=>bx<d[0]+d[2]&&d[0]<bx+w&&by<d[1]+d[3]&&d[1]<by+h+8*dpr)){c.restore();continue}drawn.push([bx,by,w,h+8*dpr]);
       c.shadowColor="rgba(25,31,40,.18)";c.shadowBlur=10*dpr;c.shadowOffsetY=3*dpr;c.fillStyle="#FFFFFF";
       /* 몸통과 꼬리를 한 선으로 이어 그려 이음매가 없다 */
@@ -561,7 +563,7 @@ function journeyPatch(){const h=document.querySelector("#app .hero .h1");if(h)h.
 const TABS2=[["garden","마당","home"],["today","여정","flag"],["result","리포트","chart"],["my","마이","me"]];
 /* 하단 탭은 어느 화면에서나 늘 떠 있다(사용자 요청 2026-12-06). 탭이 없는 화면은 마지막 탭을 켜 둔다 */
 let TBLAST="garden";
-tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));document.body.classList.toggle("pg-t",/^#[trgc]-/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
+tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-jr",location.hash==="#journey");document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));document.body.classList.toggle("pg-t",/^#[trgc]-/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
   t.style.display="";requestAnimationFrame(()=>document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"));
   t.innerHTML=`<div class="tb-in">${TABS2.map(([k,n,ic])=>`<button class="${cur===k?"on":""}" onclick="go('${k==="garden"?"":k}')" aria-label="${n}">${si(ic)}<span>${n}</span></button>`).join("")}</div>`};
 head=function(){return `<header class="nav"><div class="brand"><span class="wm">${BR.cap?"Madang":"madang"}</span></div></header>`};
@@ -593,7 +595,7 @@ const FLURL={};const flURL=k=>{if(FLURL[k])return FLURL[k];const c=window.ART.fl
 const img3=u=>`<img class="art3d" src="${u}" alt="" aria-hidden="true">`;
 let TID=null;
 window.tart=(spec)=>{try{if(!TID){TID=new Map();for(const id in ART.t)TID.set(ART.t[id],id)}const id=TID.get(spec);const u=id&&(window.ART.thumbURL||{})[id];return u?img3(u):null}catch(e){return null}};
-window.gart3d=(spec)=>{const g=(window.__GAMES||[]).find(x=>x.art===spec);const u=g&&GFL[g.id]&&flURL(GFL[g.id]);return u?img3(u):null};
+window.gart3d=(spec)=>{const g=(window.__GAMES||[]).find(x=>x.art===spec);const u=g&&GFL[g.id]&&flURL(GFL[g.id]);if(u)return img3(u);/* 꽃 이름이면 그 꽃 그림(짝 카드 앞면 등이 비던 문제) */const f=spec&&spec[0],v=typeof f==="string"&&flURL(f);return v?img3(v):null};
 const D3={star:()=>window.ART.icon.star,heart:()=>window.ART.icon.heart,cloud:()=>window.ART.icon.cloud,sun:()=>window.ART.icon.sun,daisy:()=>flURL("daisy")};
 window.dart=(kind,x,y,size,r)=>{const f=D3[kind];const u=f&&f();return u?`<span class="deco d3" aria-hidden="true" style="left:${x};top:${y};width:${size}px;height:${size}px;--r:${r}deg">${img3(u)}</span>`:""};
 window.mindBack=t=>{const n=document.querySelector("#app .nav");if(n)n.outerHTML=backNav(t)};
@@ -666,7 +668,7 @@ const dayPct=()=>{const m=missions();return Math.round(m.filter(x=>x.done).lengt
 const claims=g=>{const k=todayKey();g.claim=g.claim&&g.claim.k===k?g.claim:{k,ids:{}};return g.claim.ids};
 const BIG="golddaisy";
 function missionSheet(){const {g}=GS(),m=missions(),c=claims(g),done=m.filter(x=>x.done).length,pct=Math.round(done/m.length*100),allDone=done===m.length;
-  const row=x=>`<div class="ms-row ${x.done?"on":""}"><span class="ms-ck">${x.done?sol("check",16):""}</span><span class="ms-t">${x.t}</span>${x.done?"":`<button class="ms-b d" onclick="GD.close();${x.go}">이동</button>`}</div>`;
+  const row=x=>`<div class="ms-row ${x.done?"on":""}"><span class="ms-ck">${x.done?sol("check",16):""}</span><span class="ms-t">${x.t}</span>${x.done?"":`<button class="ms-b d" onclick="GD.close();${x.go}">하러 가기</button>`}</div>`;
   const d=sheet(`<h2 class="h2">오늘 미션</h2><p class="cap">오늘 미션을 모두 하면 꽃 한 송이를 받아요.</p>
   <div class="ms-pct"><b>${pct}%</b><i><s style="width:${pct}%"></s></i><span>${done} / ${m.length}</span></div>
   <div class="ms-list">${m.map(row).join("")}</div>

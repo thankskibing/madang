@@ -30,5 +30,15 @@ puzzle:'<path d="M10 3a2.5 2.5 0 0 1 2.5 2.5V6H16a2 2 0 0 1 2 2v3.5h.5a2.5 2.5 0
 group:'<circle cx="9" cy="8" r="3.8"/><path d="M2 19c.6-3.3 3.5-5.5 7-5.5s6.4 2.2 7 5.5a1.2 1.2 0 0 1-1.2 1.5H3.2A1.2 1.2 0 0 1 2 19z"/><circle cx="17" cy="9" r="3"/><path d="M17.5 13.5c2.4.2 4.2 1.9 4.5 4.3a1.1 1.1 0 0 1-1.1 1.2h-3.1c-.2-2-1-3.9-2.4-5.3.7-.1 1.4-.2 2.1-.2z"/>',
 drop:'<path d="M12 2.8c3.6 4.4 6.5 8 6.5 11.7a6.5 6.5 0 0 1-13 0c0-3.7 2.9-7.3 6.5-11.7z"/>'};
 window.SOL=S;
+/* 날씨 아이콘(사용자 요청 2026-12-06: 날씨는 일러스트 말고 아이콘). 같은 면 스타일, 구름은 회색 · 해·비·번개만 색 */
+const CL='M7 19.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.6a5 5 0 0 1-.5 9.9z',CU='<g transform="translate(1.2 -3) scale(.9)"><path fill="#B0B8C1" d="'+CL+'"/></g>';
+const W={sun:'<g fill="#FF9F0A"><circle cx="12" cy="12" r="5"/><path stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 2v1.5M12 20.5V22M2 12h1.5M20.5 12H22M4.9 4.9 6 6M18 18l1.1 1.1M4.9 19.1 6 18M18 6l1.1-1.1"/></g>',
+cloud:'<circle cx="8.5" cy="8" r="4.5" fill="#FF9F0A"/><g transform="translate(2 2) scale(.9)"><path fill="#B0B8C1" d="'+CL+'"/></g>',
+gray:'<path fill="#8B95A1" d="'+CL+'"/>',
+rain:CU+'<path fill="none" stroke="#3182F6" stroke-width="2.2" stroke-linecap="round" d="M8.5 18.5v2.5M12.5 18.5v3.5M16.5 18.5v2.5"/>',
+storm:CU+'<path fill="#FFC342" d="M13 15.5 9.6 20.2h2.7l-1 3.3 4.2-5.1h-2.7l1-2.9z"/>',
+snow:CU+'<g fill="#74C0FC"><circle cx="8.5" cy="20" r="1.4"/><circle cx="12.5" cy="22" r="1.4"/><circle cx="16.5" cy="20" r="1.4"/></g>'};
+window.WICON=k=>W[k]?`<svg class="si wico" viewBox="0 0 24 24" aria-hidden="true">${W[k]}</svg>`:"";
+
 window.sol=(k,w)=>S[k]?`<svg class="si" width="${w||24}" height="${w||24}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${S[k]}</svg>`:"";
 })();

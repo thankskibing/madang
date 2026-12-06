@@ -1,7 +1,7 @@
 /* ===== Higgsfield 생성 그림 (gen/) — 꽃 · 아이콘 · 흙밭 · 썸네일 · 캐릭터 조합 ===== */
 (function(){
-const SRC={hairA:"gen/gd_hairA.png",hairB:"gen/gd_hairB.png",outA:"gen/gd_outA.png",outB:"gen/gd_outB.png",acc:"gen/gd_acc.png",
-  fl1:"gen/gd_fl1.png",fl2:"gen/gd_fl2.png",fl3:"gen/gd_fl3.png",icons:"gen/gd_icons.png",soil:"gen/gd_soil.png",thumbs:"gen/gd_thumbs.png"};
+const SRC={hairA:"gen/gd_hairA.webp",hairB:"gen/gd_hairB.webp",outA:"gen/gd_outA.webp",outB:"gen/gd_outB.webp",acc:"gen/gd_acc.webp",
+  fl1:"gen/gd_fl1.webp",fl2:"gen/gd_fl2.webp",fl3:"gen/gd_fl3.webp",icons:"gen/gd_icons.webp",soil:"gen/gd_soil.webp",thumbs:"gen/gd_thumbs.webp"};
 const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error(src));i.src=src});
 const mk=(w,h)=>{const c=document.createElement("canvas");c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
 
