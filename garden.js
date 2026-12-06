@@ -429,16 +429,14 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
   const ms=missions(),mdone=ms.filter(x=>x.done).length,kinds=FLOWERS.filter(([k])=>bagOf(g)[k]).length;
   /* 상단: 당근이네처럼 오른쪽 위에 재화 칩 줄(꽃 송이 · 꽃 종류) + 레벨형 칩(오늘 미션 %) */
   fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top"><button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b class="${pct>=60?"w":""}">${pct}%</b></i></button></div>
-  <!-- 위: 아래에서 올라오는 시트 / 아래: 전체 페이지 (사용자 요청 2026-12-06) -->
+  <!-- 오른쪽 버튼 한 줄, 같은 간격. 꾸미기만 전체 페이지, 나머지는 아래에서 올라오는 시트 (사용자 요청 2026-12-06) -->
   <div class="yd-tr">
     <button class="yd-ib" id="hW" onclick="GD.weather()" data-t="날씨" aria-label="마음 날씨">${si("sun")}</button>
+    <button class="yd-ib" id="hTest" onclick="GD.book('tests')" data-t="테스트" aria-label="테스트">${si("heart")}</button>
+    <button class="yd-ib" id="hPlay" onclick="GD.book('games')" data-t="놀이" aria-label="놀이">${si("pad")}</button>
+    <button class="yd-ib" id="hDeco" onclick="go('deco')" data-t="꾸미기" aria-label="꾸미기">${si("paint")}</button>
     <button class="yd-ib" id="hGb" onclick="GD.gbook()" data-t="방명록" aria-label="방명록">${si("book")}${unread?`<b class="hbadge">${unread}</b>`:""}</button>
     <button class="yd-ib" id="hVil" onclick="GD.village()" data-t="놀러가기" aria-label="놀러가기">${si("town")}</button>
-  </div>
-  <div class="yd-br">
-    <button class="yd-ib" id="hDeco" onclick="go('deco')" data-t="꾸미기" aria-label="꾸미기">${si("paint")}</button>
-    <button class="yd-ib" id="hTest" onclick="go('tests')" data-t="테스트" aria-label="테스트">${si("heart")}</button>
-    <button class="yd-ib" id="hPlay" onclick="go('games')" data-t="놀이" aria-label="놀이">${si("pad")}</button>
   </div>
   ${TALK}`);
   paintThumbs(app);
@@ -665,7 +663,7 @@ function missionSheet(){const {g}=GS(),m=missions(),c=claims(g),done=m.filter(x=
 function dexSheet(){const {g}=GS(),b=bagOf(g),kinds=FLOWERS.filter(([k])=>b[k]).length;
   const d=sheet(`<h2 class="h2">꽃 도감</h2><p class="cap">오늘 미션과 테스트로 받은 꽃을 모아요.</p>
   <div class="dx-sum"><b>모은 꽃</b><span>${kinds}종 · ${bagN(g)}송이</span></div>
-  <div class="dx-act"><button class="btn btn-s" onclick="GD.water()" ${(g.water||{})["me"+todayKey()]?"disabled":""}>${(g.water||{})["me"+todayKey()]?"오늘 물을 줬어요":"꽃밭에 물 주기"}</button></div><p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div>`,"꽃 도감");
+<p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div><div class="dx-act sh-foot"><button class="btn btn-s" onclick="GD.water()" ${(g.water||{})["me"+todayKey()]?"disabled":""}>${(g.water||{})["me"+todayKey()]?"오늘 물을 줬어요":"꽃밭에 물 주기"}</button></div>`,"꽃 도감");
   paintThumbs(d)}
 /* ---------- 마을: 병원별 · 지역별 마을 목록 → 마을 안 이웃 → 이웃 마당 ---------- */
 const ALLNB=()=>NB.concat(NBX);
@@ -681,7 +679,13 @@ function villageIn(id){const v=VILLS.find(x=>x.id===id);
   <div class="nbs">${v.m.map(nid=>{const x=nbOf(nid);return `<button onclick="go('nbg-${x.id}')"><canvas data-nb="${x.id}" width="96" height="104"></canvas><span>${x.name}</span></button>`}).join("")}</div>`,v.name);
   d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirl(cv.getContext("2d"),48,100,92,nbOf(cv.dataset.nb).look,0,0))}
 function decoPick(){const d=sheet(`<h2 class="h2">꾸미기</h2><p class="cap">무엇을 꾸밀까요?</p><div class="btns2"><button class="btn btn-s" data-k="av">캐릭터</button><button class="btn btn-p" data-k="yd">마당</button></div>`,"꾸미기");d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{closeSheet();b.dataset.k==="av"?go('avatar'):yardSheet()})}
-window.GD={gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
+/* 테스트·놀이 시트: 기존 화면 함수가 그린 스티커북을 그대로 빌려 와서(마당 노드는 잠깐 빼 두었다 되돌림) 시트에 담는다 */
+function bookSheet(kind){const keep=[...app.childNodes],cls=document.body.className,h=location.href;let html="";
+  try{history.replaceState(null,"","#"+kind);kind==="tests"?testRoute():Games.route();html=["book-h","book"].map(c=>app.querySelector(":scope>."+c)?.outerHTML||"").join("")}catch(e){}
+  history.replaceState(null,"",h);app.replaceChildren(...keep);document.body.className=cls;
+  const d=sheet(`<h2 class="h2">${kind==="tests"?"테스트":"놀이"}</h2><div class="bk-sheet">${html}</div>`,kind==="tests"?"테스트":"놀이");
+  d.addEventListener("click",e=>{if(e.target.closest(".slot"))closeSheet()},true)}
+window.GD={book:k=>bookSheet(k),gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
 app.innerHTML=`<div class="gload" role="status"><span class="sr">마당을 불러오는 중이에요</span><div class="gl-top"><i class="skel"></i><i class="skel"></i><i class="skel"></i></div><div class="gl-side">${'<i class="skel"></i>'.repeat(5)}</div><div class="gl-tabs">${'<i class="skel"></i>'.repeat(4)}</div></div>`;
 window.ART.ready.then(()=>route(),()=>route());
 
@@ -740,7 +744,7 @@ function decoPage(){const {g}=GS();
    pc.querySelector(".mp-pen").onclick=()=>{const d=sheet(`<h2 class="h2">별명 바꾸기</h2><p class="cap" style="margin-top:4px">마을에서는 이 별명과 시술 단계만 보여요.</p><div class="nk-f"><input id="nk" class="inp" type="text" maxlength="10" aria-label="별명" autocomplete="off" onkeydown="if(event.key==='Enter')setNick()"><span class="nk-n" aria-hidden="true"></span></div><div class="btns2"><button class="btn btn-p" onclick="setNick()">저장하기</button></div>`,"별명 바꾸기");
      const i=d.querySelector("#nk"),cnt=d.querySelector(".nk-n"),up=()=>cnt.textContent=`${i.value.length}/10`;i.value=myNick();up();i.oninput=up;setTimeout(()=>{i.focus();i.select()},250)};
    const hero=app.querySelector(".hero");hero?hero.after(pc):app.prepend(pc);
-   drawGirl(pc.querySelector("canvas").getContext("2d"),120,232,220,myLook(g),0,0);paintThumbs(pc)}
+   lookThumb(pc.querySelector("canvas"),myLook(g),[0,.5]);/* 프로필은 얼굴만 */paintThumbs(pc)}
 const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`<h3 class="h3">배우자와 함께 키우기</h3><div id="pairBox"><p class="cap">확인하는 중이에요</p></div>`;const prof=app.querySelector(".my-prof");prof?prof.after(c):app.appendChild(c);pairFill(c.querySelector("#pairBox"))}}
 
 /* 테스트 결과마다 받는 꽃(사용자 요청 2026-12-06): 테스트 소개에 그림으로 보여 주고, 마치면 그 꽃을 한 송이 준다 */
