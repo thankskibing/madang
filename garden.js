@@ -221,7 +221,7 @@ function scene(cv,o){
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
     /* 심을 때·물 줄 때·그 뒤에도 내 캐릭터 가까이 있는 꽃은 캐릭터보다 앞에 그린다(사용자 요청) */
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y,me.y+.001):p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.05*ps,h=K*.024*ps;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y,me.y+.001):p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.02*ps/* 칸 간격(.04, .024)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
@@ -693,7 +693,7 @@ function missionSheet(){const {g}=GS(),m=missions(),c=claims(g),done=m.filter(x=
 function dexSheet(){const {g}=GS(),b=bagOf(g),kinds=FLOWERS.filter(([k])=>b[k]).length;
   const d=sheet(`<h2 class="h2">꽃 도감</h2><p class="cap">오늘 미션과 테스트로 받은 꽃을 모아요.</p>
   <div class="dx-sum"><b>모은 꽃</b><span>${kinds}종 · ${bagN(g)}송이</span></div>
-<p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div><div class="dx-act sh-foot"><button class="btn btn-s" onclick="GD.water()">꽃밭에 물 주기</button></div>`,"꽃 도감");
+<p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div><div class="dx-act sh-foot"><button class="btn btn-p" onclick="GD.water()">꽃밭에 물 주기</button></div>`,"꽃 도감");
   paintThumbs(d)}
 /* ---------- 마을: 병원별 · 지역별 마을 목록 → 마을 안 이웃 → 이웃 마당 ---------- */
 const ALLNB=()=>NB.concat(NBX);
@@ -803,7 +803,7 @@ function decoPage(){const {g}=GS();
      const i=d.querySelector("#nk"),cnt=d.querySelector(".nk-n"),up=()=>cnt.textContent=`${i.value.length}/10`;i.value=myNick();up();i.oninput=up;setTimeout(()=>{i.focus();i.select()},250)};
    const hero=app.querySelector(".hero");hero?hero.after(pc):app.prepend(pc);
    lookThumb(pc.querySelector("canvas"),myLook(g),[0,.6],.16);/* 프로필은 얼굴만 */paintThumbs(pc)}
-const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`<h3 class="h3">배우자와 함께 키우기</h3><div id="pairBox"><p class="cap">확인하는 중이에요</p></div>`;const prof=app.querySelector(".my-prof");prof?prof.after(c):app.appendChild(c);pairFill(c.querySelector("#pairBox"))}}
+const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`<h3 class="h3" style="margin-bottom:4px!important">배우자와 함께 키우기</h3><div id="pairBox"><p class="cap">확인하는 중이에요</p></div>`;const prof=app.querySelector(".my-prof");prof?prof.after(c):app.appendChild(c);pairFill(c.querySelector("#pairBox"))}}
 
 /* 테스트 결과마다 받는 꽃(사용자 요청 2026-12-06): 테스트 소개에 그림으로 보여 주고, 마치면 그 꽃을 한 송이 준다 */
 const tfHash=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);

@@ -2900,7 +2900,6 @@ function myPage2(){const s=CS();
   <div class="card"><div class="yp-h"><h3 class="h3">${ME.hosp}</h3>${pay("clinic")}</div><p class="cap" style="margin-top:8px">진료 일정, 검사 서류, 판정 결과를 받아 와요.</p></div>
   <div class="sec-h px"><h2 class="h2">짝꿍에게 보여 줄 것</h2></div>
   <div class="card">${[["sched","시술 일정"],["care","약 챙긴 횟수"],["mood","마음 날씨"]].map(([k,n])=>`<button class="tg" onclick="toggleShare('${k}')"><span>${n}</span><i class="${s.share[k]?"on":""}"></i></button>`).join("")}</div>
-  <div class="sec-h px"><h2 class="h2">이용</h2></div>
   <div class="card mymenu"><button onclick="go('plans')"><span>이용 방식과 요금</span>›</button></div>`}
 
 /* ===== v7: 나의 마당, 동그라미 없이 ===== */
@@ -2983,7 +2982,6 @@ function myPage2(){const s=CS();
   <div class="sec-h px"><h2 class="h2">별명</h2></div>
   <div class="card"><div class="qin" style="margin:0"><input id="nk" type="text" value="${myNick()}" maxlength="10" onkeydown="if(event.key==='Enter')setNick()"><button class="btn btn-p" onclick="setNick()">바꾸기</button></div><p class="cap" style="margin-top:8px">마을에서는 이 별명과 시술 단계만 보여요.</p></div>
   ${sendPanel()}
-  <div class="sec-h px"><h2 class="h2">이용</h2></div>
   <div class="card mymenu"><button onclick="go('plans')"><span>이용 방식과 요금</span>›</button></div>`}
 
 /* ===== v10: 진료 전 보내기 한 묶음, 글자 스티커 ===== */
@@ -3023,7 +3021,6 @@ resultPage=function(){_resultPage();const secs=[...document.querySelectorAll("#a
 function myPage2(){app.innerHTML=`${head()}<section class="hero"><h1 class="h1">마이</h1><p class="body">${ME.cycle} · ${ME.age}세 · ${ME.hosp}</p></section>
   <div class="sec-h px"><h2 class="h2">별명</h2></div>
   <div class="card"><div class="qin" style="margin:0"><input id="nk" type="text" value="${myNick()}" maxlength="10" onkeydown="if(event.key==='Enter')setNick()"><button class="btn btn-p" onclick="setNick()">바꾸기</button></div><p class="cap" style="margin-top:8px">마을에서는 이 별명과 시술 단계만 보여요.</p></div>
-  <div class="sec-h px"><h2 class="h2">이용</h2></div>
   <div class="card mymenu"><button onclick="go('plans')"><span>이용 방식과 요금</span>›</button></div>`}
 
 /* ===== v11: 다른 마을 하위 화면, 보내기 단순화 ===== */
@@ -4189,7 +4186,7 @@ svg.si{display:block!important;fill:currentColor}
 .my-prof canvas{width:96px;height:96px;flex:0 0 96px;border-radius:999px;background:var(--green50)}
 .mp-tx{min-width:0}.mp-nm{margin:0 0 4px;font-size:22px;line-height:30px;letter-spacing:-0.01em;font-weight:600;color:var(--grey900)}
 .mp-tx{flex:1}.mp-tx .cap{margin:0;}.mp-nmrow{display:flex;align-items:center;gap:4px;margin-bottom:4px}.mp-nmrow .mp-nm{margin:0}.mp-pen{width:28px;height:28px;border-radius:99px;display:grid;place-items:center;color:var(--grey500)}.mp-pen svg.si{width:16px;height:16px}.mp-nmrow input{flex:1;min-width:0;height:36px;padding:0 10px;border:1px solid var(--grey300);border-radius:8px;font-size:17px;line-height:24px;letter-spacing:-0.005em}.mp-save{height:36px;padding:0 12px;border-radius:8px;background:var(--green);color:#fff;font-size:15px;line-height:22px;letter-spacing:-0.005em;font-weight:600}.mp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}.my-prof .mp-fl{display:inline-flex;align-items:center;gap:2px;height:30px;padding:0 10px;border-radius:999px;background:var(--green50);color:var(--green-text);font-size:13px;line-height:18px;letter-spacing:-0.005em;font-weight:600;margin:0}
-.my-prof .mp-ed{width:auto;height:30px;padding:0 12px;font-size:13px;line-height:18px;letter-spacing:-0.005em}.pair-card .h3{margin:0 0 8px}
+.my-prof .mp-ed{width:auto;height:30px;padding:0 12px;font-size:13px;line-height:18px;letter-spacing:-0.005em}.pair-card .h3{margin:0 0 4px}
 /* 꾸미기 한 화면 */
 .dc{margin:0 -20px;padding-bottom:0}
 .dc-stage{position:relative;height:340px;background:var(--grey100);border-radius:0 0 24px 24px;display:grid;place-items:center}
@@ -4262,10 +4259,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510270"></script>
-<script src="garden.js?v=1796511290"></script>
+<script src="garden.js?v=1796511292"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=134">
+<link rel="stylesheet" href="ds.css?v=140">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=9"></script>
 <script src="flow-report.js?v=12"></script>
