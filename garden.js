@@ -603,15 +603,17 @@ function yardSheet(){const {g}=GS();const cur=myYard(g);const lab=t=>`<p class="
   }
 function pairFill(b){pairInit().then(ok=>{if(!b.isConnected)return;const {g}=GS();
     /* shortcut: 로그인 없이 볼 때는 로그인한 것처럼 화면만 보여 준다(연결은 안 됨). 실제 계정 연동 때 지운다 */
-    if(!ok){b.innerHTML=`<p class="cap">초대 코드를 배우자에게 보내면, 배우자가 이 앱에서 코드를 넣어 같은 꽃밭에 물을 주고 꽃을 심을 수 있어요.</p><div id="pdCode"></div><div class="btns2"><button class="btn btn-s" id="pdMake">초대 코드 만들기</button></div>
-      <p class="cap" style="margin-top:12px">받은 코드가 있나요? 넣으면 지금 내 꽃밭 대신 함께 키우는 꽃밭이 보여요.</p><div style="display:flex;gap:8px;margin-top:6px"><input id="pairIn" class="inp" maxlength="6" placeholder="코드 6자리" autocomplete="off" style="flex:1;text-transform:uppercase" aria-label="받은 초대 코드"><button class="btn btn-p" style="width:auto;padding:0 16px" id="pairGo">함께하기</button></div>`;
-      b.querySelector("#pdMake").onclick=()=>{b.querySelector("#pdCode").innerHTML=`<p class="cap" style="margin-top:10px">초대 코드 <b style="font-size:17px;letter-spacing:.12em;color:var(--grey900)">MD7K2Q</b></p>`;toast("초대 코드를 만들었어요")};
-      b.querySelector("#pairGo").onclick=()=>toast("배우자와 연결했어요");return}
+    if(!ok){b.innerHTML=PAIR2;b.querySelector("#pdCode").hidden=true;
+      b.querySelector("#pdMake").onclick=()=>{const c=b.querySelector("#pdCode");c.hidden=false;c.innerHTML=`<p class="cap" style="margin-top:10px">초대 코드 <b style="font-size:17px;letter-spacing:.12em;color:var(--grey900)">MD7K2Q</b></p>`;toast("초대 코드를 만들었어요")};
+      b.querySelector("#pdJoin").onclick=()=>codeSheet(()=>toast("배우자와 연결했어요"));return}
     if(g.garden){const code=(SNAP&&SNAP.code)||g.pcode||"";const names=mateIds().map(id=>MNAME[id]).filter(Boolean);b.innerHTML=`<p class="cap">같은 꽃밭을 함께 키우고 있어요.${mateIds().length?` 함께하는 사람: <b class="pn"></b>`:` 아직 배우자가 들어오지 않았어요.`}</p>${code?`<p class="cap" style="margin-top:6px">초대 코드 <b style="font-size:17px;letter-spacing:.12em;color:var(--grey900)" class="pc"></b></p>`:""}<div class="btns2"><button class="btn btn-s" onclick="GD.pairStop()">함께 키우기 그만두기</button></div>`;
       const pn=b.querySelector(".pn");if(pn)pn.textContent=names.join(", ")||"배우자";const pc=b.querySelector(".pc");if(pc)pc.textContent=code;return}
-    b.innerHTML=`<p class="cap">초대 코드를 배우자에게 보내면, 배우자가 이 앱에서 코드를 넣어 같은 꽃밭에 물을 주고 꽃을 심을 수 있어요.</p><div class="btns2"><button class="btn btn-s" onclick="GD.pairStart()">초대 코드 만들기</button></div>
-      <p class="cap" style="margin-top:12px">받은 코드가 있나요? 넣으면 지금 내 꽃밭 대신 함께 키우는 꽃밭이 보여요.</p><div style="display:flex;gap:8px;margin-top:6px"><input id="pairIn" class="inp" maxlength="6" placeholder="코드 6자리" autocomplete="off" style="flex:1;text-transform:uppercase"><button class="btn btn-p" style="width:auto;padding:0 16px" id="pairGo">함께하기</button></div>`;
-    b.querySelector("#pairGo").onclick=()=>GD.pairJoin(b.querySelector("#pairIn").value)})}
+    b.innerHTML=PAIR2;b.querySelector("#pdCode").hidden=true;b.querySelector("#pdMake").onclick=()=>GD.pairStart();
+    b.querySelector("#pdJoin").onclick=()=>codeSheet(v=>GD.pairJoin(v))})}
+/* 함께 키우기: 만드는 사람은 왼쪽, 받은 사람은 오른쪽 버튼 하나만 누르면 된다. 코드 입력은 누를 때 시트로 */
+const PAIR2=`<p class="cap">한 사람이 코드를 만들고, 다른 사람이 그 코드를 넣으면 같은 꽃밭을 함께 키워요.</p><div id="pdCode"></div><div class="btns2"><button class="btn btn-s" id="pdMake">초대 코드 만들기</button><button class="btn btn-s" id="pdJoin">받은 코드 넣기</button></div>`;
+function codeSheet(go){const d=sheet(`<h2 class="h2">받은 코드 넣기</h2><div class="nk-f"><input id="pairIn" class="inp" maxlength="6" placeholder="코드 6자리" autocomplete="off" style="text-transform:uppercase" aria-label="받은 초대 코드"></div><div class="sh-foot"><button class="btn btn-p" id="pairGo">함께하기</button></div>`,"받은 코드 넣기");
+  const i=d.querySelector("#pairIn");d.querySelector("#pairGo").onclick=()=>{closeSheet();go(i.value)};setTimeout(()=>i.focus(),250)}
 function yardSheetRest(d,cur){
   d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=+b.dataset.v;const {s,g}=GS();g.yard={...myYard(g),[k]:v};gSave(s);d.querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.toggle("on",x===b))});
   d.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const k=b.dataset.p;const {s,g}=GS();const y=myYard(g);const on=!y.props.includes(k);y.props=on?y.props.concat(k):y.props.filter(x=>x!==k);g.yard=y;gSave(s);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});

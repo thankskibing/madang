@@ -200,3 +200,7 @@ body.pg-new #app .dc-grid button.on,.dc-grid button.on{box-shadow:none!important
 .bk-sheet .book .slot .q{position:static!important;transform:none!important;background:none;box-shadow:none;border:0;padding:0;font-size:13px;font-weight:600;color:var(--grey800,#333D4B);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .bk-sheet .book-h .h2{display:none}
 .bk-sheet .book-h{justify-content:flex-end;margin:-38px 0 14px;height:28px}
+body.pg-new.pg-my #app #pdJoin{background:#fff}
+.pair-card .btns2{display:flex;gap:8px}.pair-card .btns2 .btn{flex:1;font-size:15px}
+body.pg-new #app .pair-card .btns2{display:flex!important;flex-direction:row!important;gap:8px;margin-top:14px}
+body.pg-new #app .pair-card .btns2 .btn{flex:1 1 0;height:48px!important;min-height:48px;border-radius:12px;margin:0}
