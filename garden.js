@@ -95,7 +95,7 @@ const ASP=1536/2720,WY0=.33,WY1=.785;  // 걸을 수 있는 세로 범위: 집 �
 const PSC=y=>1+(y-.6)*.8;
 const PLOTS=(()=>{const out=[];/* 5줄 × 5칸(사용자 요청 2026-12-06). 예전 4×4 칸을 먼저 넣고 늘어난 칸은 뒤에 붙여, 이미 심은 꽃 자리(번호)가 그대로 */
   for(const old of [1,0])for(const [y0,dir] of [[.478,-1],[.652,1]]){let y=y0;for(let r=0;r<5;r++){const sc=PSC(y);
-  for(let c=0;c<5;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */if((r<4&&c<4)!==!!old)continue;const x=.43-(.06+c*.04)*sc;/* 꽃 사이가 거의 안 보이게: 칸 간격 .04, 줄 간격 .024 */out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.024*sc}}return out})();
+  for(let c=0;c<5;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */if((r<4&&c<4)!==!!old)continue;const x=.43-(.06+c*.04)*sc;/* 꽃 사이가 거의 안 보이게: 칸 간격 .04, 줄 간격 .028 */out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.028*sc}}return out})();
 const DOOR={x:.5,y:.33},MAIL={x:.62,y:.335},HOST={x:.38,y:.345},START={x:.5,y:.7};
 const DECO={bird:{x:.80,y:.66,col:1,h:.085,name:"새집"},tea:{x:.30,y:.80,col:2,h:.06,name:"찻상 그루터기"}};
 const VSLOT=[[.3,.57],[.7,.57],[.12,.57],[.88,.57],[.47,.7],[.53,.76]];
@@ -222,7 +222,7 @@ function scene(cv,o){
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
     /* 심을 때·물 줄 때·그 뒤에도 내 캐릭터 가까이 있는 꽃은 캐릭터보다 앞에 그린다(사용자 요청) */
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y+.012,me.y+.001):p.y+.012/* 꽃 그림 밑동(p.y+.008)보다 아래를 기준으로: 앞에 있는 꽃은 무조건 캐릭터보다 앞에 */,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.02*ps/* 칸 간격(.04, .024)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y+.012,me.y+.001):p.y+.012/* 꽃 그림 밑동(p.y+.008)보다 아래를 기준으로: 앞에 있는 꽃은 무조건 캐릭터보다 앞에 */,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.022*ps/* 칸 간격(.04, .028)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
@@ -310,7 +310,7 @@ function scene(cv,o){
   const pm=e=>{if(!drag)return;const [x,y]=toW(e);me.target={x,y:Math.max(WY0,Math.min(WY1,y))}};const pu=()=>{drag=false};
   const pd=e=>{if(talkOpen)closeTalk();drag=true;const [x,y]=toW(e);
     for(const pp of people()){if(pp.me)continue;if(Math.abs(x-pp.x)<.05&&y<pp.y+.01&&y>pp.y-.09){if(pp.v&&o.onVisitor){drag=false;o.onVisitor(pp.v);return}if(pp.npc||(pp.host&&o.hostTalk)||pp.v||(pp.host&&o.hostSay)){drag=false;const side=me.x<pp.x?-1:1;goTalk={key:pp.v?"v"+pp.v.id:pp.npc?"n"+pp.npc.id:"host",x:pp.x,y:pp.y,v:pp.v,name:pp.v?pp.v.from:pp.name,text:pp.v?pp.v.msg:o.hostSay?o.hostSay():"",fn:pp.npc?pp.npc.talk:pp.host&&o.hostTalk?o.hostTalk:null};const others=people().filter(q=>!q.me&&q!==pp),free=(x,y)=>walkable(x,y)&&others.every(q=>Math.abs(q.x-x)>.11||Math.abs(q.y-y)>.045);const spot=[[side*.12,.006],[-side*.12,.006],[0,.06],[side*.12,.05],[-side*.12,.05]].map(([dx,dy])=>({x:pp.x+dx,y:Math.max(WY0,Math.min(WY1,pp.y+dy))})).find(q=>free(q.x,q.y))||{x:pp.x,y:Math.min(WY1,pp.y+.06)};me.target=spot;if(Math.hypot((me.x-spot.x)*ASP,me.y-spot.y)<.01)me.target=null;return}}}
-    let tx=x,ty=y;tapKey=null;for(const t of o.targets()){if(t.hit&&Math.abs(x-t.x)<t.hit&&Math.abs(y-(t.ring||t.y))<.025){tx=t.ax!=null?t.ax:t.x;ty=t.ay!=null?t.ay:t.y;askedKey=null;tapKey=t.key;break}}
+    let tx=x,ty=y;tapKey=null;/* 꽃 칸이 촘촘해서 처음 걸린 칸이 아니라 누른 곳에서 가장 가까운 칸을 고른다 */let bd=1e9;for(const t of o.targets()){const dy=y-(t.ring||t.y);if(t.hit&&Math.abs(x-t.x)<t.hit&&Math.abs(dy)<.025){const d=Math.hypot((x-t.x)*ASP,dy);if(d<bd){bd=d;tx=t.ax!=null?t.ax:t.x;ty=t.ay!=null?t.ay:t.y;askedKey=null;tapKey=t.key}}}
     me.target={x:tx,y:Math.max(WY0,Math.min(WY1,ty))}};
   resize();const ro=new ResizeObserver(resize);ro.observe(cv);
   addEventListener("keydown",kd);addEventListener("keyup",ku);cv.addEventListener("pointerdown",pd);cv.addEventListener("pointermove",pm);addEventListener("pointerup",pu);
