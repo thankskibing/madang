@@ -65,6 +65,14 @@ const YCP=["한옥 우물","돌 물확","프랑스 분수","잉어 연못","대�
   yval=(y,k)=>y&&y[k]>=0?y[k]:ydef(k,(y&&y.house)|0),YLIST={cp:YCP,yt:YTREE,wall:YWALL},
   YPI={},ypImg=n=>{if(!(n in YPI)){YPI[n]=null;loadImage(`assets/yp/${n}.webp`).then(i=>{YPI[n]=i},()=>{})}return YPI[n]},
   TREEPOS=[[.12,.195,.27],[.06,.305,.23],[.03,.44,.19]];/* 배경 양옆 사과나무 3그루씩을 덮는 자리(밑동 x, 밑동 y, 폭) */
+/* 꾸미기 미리보기: 마당 전체에 고른 가운데 장식 · 나무 · 담장을 마당과 같은 자리 · 비율로 얹는다 */
+function yardPrev(cv,Y){const L=n=>n?loadImage(n).catch(()=>null):null,cp=yval(Y,"cp"),t=yval(Y,"yt"),wv=yval(Y,"wall");
+  Promise.all([L(hImg(Y.house)),L(`assets/yp/cp${cp}.webp`),L(t&&`assets/yp/yt${YTID[t]}.webp`),L(wv&&`assets/yp/wall${wv}.webp`),L(wv&&`assets/yp/gate${WGATE[wv]}.webp`)]).then(([bg,ci,ti,wi,gi])=>{
+    if(!bg||!cv.isConnected||cv._k!==JSON.stringify(Y))return;const W=cv.width,H=cv.height,x=cv.getContext("2d"),iw=bg.naturalWidth,ih=bg.naturalHeight;
+    const spr=(im,px,yb,w)=>{if(!im)return;const ww=w*W,hh=ww*im.height/im.width;x.drawImage(im,px*W-ww/2,yb*H-hh,ww,hh)};
+    x.drawImage(bg,0,0,W,H);if(wv)for(let yy=.795;yy<.951;yy+=.061)x.drawImage(bg,0,.734*ih,iw,.061*ih,0,yy*H,W,.061*H+1);
+    if(t)TREEPOS.forEach(([px,yb,w])=>{spr(ti,px,yb,w);spr(ti,1-px,yb,w)});spr(ci,.5,.605,.26);
+    if(wi){const h=.111*H,sx=W/2*wi.height/h;x.drawImage(wi,0,0,sx,wi.height,0,.943*H-h,W/2,h);x.drawImage(wi,wi.width-sx,0,sx,wi.height,W/2,.943*H-h,W/2,h)}spr(gi,.5,.947,.46)})}
 let OBST=[];
 /* 코드로 그린 나무·강아지·소품은 뺌(그림은 Higgsfield 것만). Higgsfield 소품이 생기면 여기에 장애물로 다시 넣기 */
 function setObst(Y){OBST=[]}
@@ -784,8 +792,8 @@ function decoPage(){const {g}=GS();
   const n=need();
   const html=`<h2 class="h2">꾸미기</h2><div class="dc dc-sh">
   <div class="dc-seg" role="tablist">${DCAT.map((c,i)=>`<button role="tab" aria-selected="${i===DS.cat}" data-c="${i}">${c[1]}</button>`).join("")}</div>
-  <div class="dc-stage">
-    ${isH||isP||isY?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
+  <div class="dc-stage${isH||isY?" yd":""}">
+    ${isH||isY?`<canvas id="dcy" width="340" height="602" style="display:block;width:170px;height:301px;margin:0 auto;border-radius:16px" role="img" aria-label="${HOUSES[DS.house]} 마당 미리보기"></canvas>`:isP?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
   </div>
   <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:""}
   <div class="dc-grid ${isH||isY?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
@@ -796,6 +804,7 @@ function decoPage(){const {g}=GS();
   let root=document.querySelector(".dim .sheet.dc-sheet");
   if(root){const st=root.scrollTop;root.innerHTML=html;root.scrollTop=st}else{const d=sheet(html,"꾸미기");root=d===app?app:d.querySelector(".sheet");root.classList.add("dc-sheet")}
   paintThumbs(root);
+  {const cv=root.querySelector("#dcy");if(cv){const Y={house:DS.house,cp:DS.cp,yt:DS.yt,wall:DS.wall};cv._k=JSON.stringify(Y);yardPrev(cv,Y)}}
   if(isP)loadAll().then(()=>root.querySelectorAll("canvas[data-pet]").forEach(cc=>{const [r,c]=[Math.floor(cc.dataset.pet/4),cc.dataset.pet%4],cell=IMG.pets&&IMG.pets.cells[r][c];if(!cell)return;const x=cc.getContext("2d"),sc=Math.min(150/cell.w,150/cell.h);x.clearRect(0,0,176,176);x.drawImage(cell.canvas,(176-cell.w*sc)/2,(176-cell.h*sc)/2,cell.w*sc,cell.h*sc)}));
   if(!isH&&!isP&&!isY){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
     /* 미리보기: 지금 모습에 그 항목만 바꿔 그린 뒤, 머리·소품은 머리 부분을, 옷은 몸 부분만 잘라 칸에 꽉 차게 */
