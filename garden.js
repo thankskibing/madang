@@ -61,7 +61,7 @@ const YCP=["한옥 우물","돌 물확","프랑스 분수","잉어 연못","대�
   YTREE=["사과나무","벚나무","둥근 나무","단풍나무","천국 나무","요정 나무집","소나무"],YTID=[0,2,3,5,6,7,4],/* 뾰족 나무는 뒤 사과나무가 비쳐서 뺌. 소나무는 사용자 요청으로 다시 넣고 1.3배로 그려 덮음 */
   YWALL=["돌담","한옥 기와담","하얀 울타리","산울타리","프랑스 철책","대나무 울타리","구름 담","넝쿨 울타리"],WGATE=[-1,0,1,5,2,3,4,5],
   CP_OF={1:0,4:0,0:1,3:1,6:1,7:1,8:1,10:2,11:2,12:2,17:3,14:4,16:5,18:5},
-  ydef=(k,h)=>k==="cp"?CP_OF[HOUSE_IDS[h]]|0:k==="wall"?([1,4].includes(HOUSE_IDS[h])?1:0):0,
+  ydef=(k,h)=>k==="cp"?-1:k==="wall"?([1,4].includes(HOUSE_IDS[h])?1:0):0,
   yval=(y,k)=>y&&y[k]>=0?y[k]:ydef(k,(y&&y.house)|0),YLIST={cp:YCP,yt:YTREE,wall:YWALL},
   YPI={},ypImg=n=>{if(!(n in YPI)){YPI[n]=null;loadImage(`assets/yp/${n}.webp?v=2`).then(i=>{YPI[n]=i},()=>{})}return YPI[n]},
   TREEPOS=[[.12,.195,.27],[.06,.305,.23],[.03,.44,.19]];/* 배경 양옆 사과나무 3그루씩을 덮는 자리(밑동 x, 밑동 y, 폭) */
@@ -109,9 +109,10 @@ const DOOR={x:.5,y:.33},MAIL={x:.62,y:.335},HOST={x:.38,y:.345},START={x:.5,y:.7
 const DECO={bird:{x:.80,y:.66,col:1,h:.085,name:"새집"},tea:{x:.30,y:.80,col:2,h:.06,name:"찻상 그루터기"}};
 const VSLOT=[[.3,.57],[.7,.57],[.12,.57],[.88,.57],[.47,.7],[.53,.76]];
 const FL_H=.036;
+let CPON=false;/* 가운데 장식이 있을 때만 그 자리를 막는다 */
 function walkable(x,y){if(y<WY0||y>WY1||x<.02||x>.98)return false;if((x<.16||x>.84)&&y<.43)return false;  // 양옆 사과나무
   // shortcut: 가운데 장식은 배경에 구워져 있어 뒤로 지나가도 가려지지 않음, 받침 둘레만 막음. 장식을 따로 그리게 되면 고칠 것
-  if(((x-.5)/.14)**2+((y-.555)/.08)**2<1)return false;/* 우물 · 분수 몸통과 그 뒤(발이 거기 오면 그림 위에 그려짐)까지 */for(const o of OBST)if(Math.hypot((x-o[0])*ASP,y-o[1])<o[2])return false;return true}
+  if(CPON&&((x-.5)/.14)**2+((y-.555)/.08)**2<1)return false;/* 우물 · 분수 몸통과 그 뒤(발이 거기 오면 그림 위에 그려짐)까지 */for(const o of OBST)if(Math.hypot((x-o[0])*ASP,y-o[1])<o[2])return false;return true}
 /* 이웃이 멈춰 설 자리(사용자 요청 2026-12-06): 되도록 길 위. 잔디라면 몸이 꽃 자리를 가리지 않는 곳만.
    길 = 세로 길 · 가로 길 · 분수 광장 · 집 앞 마당(배경 그림 기준 대략값) */
 const onPath=(x,y)=>(Math.abs(x-.5)<.06&&y>.33&&y<.82)||(y>.548&&y<.59)||((x-.5)/.23)**2+((y-.565)/.075)**2<1||(x>.21&&x<.79&&y<.335);
@@ -234,7 +235,7 @@ function scene(cv,o){
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
-    items.push({y:.575,d:()=>spr(ypImg("cp"+yval(Y,"cp")),.5,.605,.26)});
+    CPON=yval(Y,"cp")>=0;if(CPON)items.push({y:.575,d:()=>spr(ypImg("cp"+yval(Y,"cp")),.5,.605,.26)});
     {const t=yval(Y,"yt");if(t)TREEPOS.forEach(([x,y,w])=>{w*=YTID[t]===4?1.3:1;items.push({y,d:()=>spr(ypImg("yt"+YTID[t]),x,y,w)},{y,d:()=>spr(ypImg("yt"+YTID[t]),1-x,y,w)})})}
     if(wv)items.push({y:.94,d:()=>{const wi=ypImg("wall"+wv),gi=ypImg("gate"+WGATE[wv]);
       if(wi){const h=.111*K,sx=DW/2*wi.height/h,[xl,yb]=P(0,.943);c.drawImage(wi,0,0,sx,wi.height,xl,yb-h,DW/2,h);c.drawImage(wi,wi.width-sx,0,sx,wi.height,xl+DW/2,yb-h,DW/2,h)}
@@ -779,9 +780,9 @@ function decoPage(){const {g}=GS();
   const html=`<h2 class="h2">꾸미기</h2><div class="dc dc-sh">
   <div class="dc-seg" role="tablist">${DCAT.map((c,i)=>`<button role="tab" aria-selected="${i===DS.cat}" data-c="${i}">${c[1]}</button>`).join("")}</div>
   ${isH||isY||isP?"":`<div class="dc-stage"><canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas></div>`}
-  <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:""}
+  <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:k==="cp"?`<p class="cap dc-note">고른 장식을 한 번 더 누르면 빼요</p>`:""}
   <div class="dc-grid ${isH||isY?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH||isY?`<i style="background-image:url(${isH?hThumb(i):`assets/yp/${k==="wall"?"wallt"+i:k==="yt"?"yt"+YTID[i]:k+i}.webp?v=2`})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH||isY?`<i style="background-image:url(${isH?hThumb(i):`assets/yp/${k==="wall"?"wallt"+i:k==="yt"?"yt"+YTID[i]:k+i}.webp?v=3`})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   /* 꾸미기는 하단 시트(사용자 요청 2026-12-06). 고를 때마다 다시 그릴 땐 열린 시트 안만 바꿔서 시트가 다시 올라오지 않게 */
@@ -795,7 +796,7 @@ function decoPage(){const {g}=GS();
     document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>lookThumb(cc,{...DS.look,[k]:i},band))}
   root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{DS.cat=+b.dataset.c;DS.tab=0;decoPage()});
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.t;decoPage()});
-  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur)return;if(isH)DS.house=i;else if(isY)DS[k]=i;else DS.look={...DS.look,[k]:i};decoPage()});
+  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur){if(isY&&k==="cp"){DS.cp=-1;return decoPage()}return}if(isH)DS.house=i;else if(isY)DS[k]=i;else DS.look={...DS.look,[k]:i};decoPage()});
   $("#dcBuy").onclick=()=>{const {s,g}=GS(),cost=need();
     if(cost>bagN(g))return toast(`꽃이 ${cost-bagN(g)}송이 모자라요. 오늘 할 일을 하면 꽃을 받아요.`);
     let left=cost;const b=bagOf(g);for(const kk of Object.keys(b).sort((a,c)=>b[c]-b[a])){const t=Math.min(b[kk],left);b[kk]-=t;left-=t;if(!b[kk])delete b[kk];if(!left)break}
