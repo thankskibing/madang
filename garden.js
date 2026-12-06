@@ -449,8 +449,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
   fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top">${(()=>{const wn=(WEA.find(x=>x[0]===r.w)||[])[1];return `<button class="dchip wx" onclick="GD.weather()" aria-label="오늘 마음 날씨 ${wn||"고르기"}"><span class="dcic">${r.w?wIcon(r.w):si("sun")}</span><b>${wn||"날씨"}</b></button>`})()}<button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b class="${pct>=60?"w":""}">${pct}%</b></i></button></div>
   <!-- 오른쪽 버튼 한 줄, 같은 간격. 꾸미기만 전체 페이지, 나머지는 아래에서 올라오는 시트 (사용자 요청 2026-12-06) -->
   <div class="yd-tr">
-    <button class="yd-ib" id="hTest" onclick="GD.book('tests')" data-t="테스트" aria-label="테스트">${si("heart")}</button>
-    <button class="yd-ib" id="hPlay" onclick="GD.book('games')" data-t="놀이" aria-label="놀이">${si("pad")}</button>
+    <button class="yd-ib" id="hTest" onclick="GD.book()" data-t="테스트·놀이" aria-label="테스트와 놀이">${si("pad")}</button>
     <button class="yd-ib" id="hDeco" onclick="GD.deco()" data-t="꾸미기" aria-label="꾸미기">${si("paint")}</button>
     <button class="yd-ib" id="hGb" onclick="GD.gbook()" data-t="방명록" aria-label="방명록">${si("book")}${unread?`<b class="hbadge">${unread}</b>`:""}</button>
     <button class="yd-ib" id="hVil" onclick="GD.village()" data-t="마을" aria-label="마을">${si("vil")}</button>
@@ -705,11 +704,21 @@ function villageIn(id){const v=VILLS.find(x=>x.id===id);
   d.querySelectorAll("canvas[data-nb]").forEach(cv=>drawGirl(cv.getContext("2d"),48,100,92,nbOf(cv.dataset.nb).look,0,0))}
 function decoPick(){const d=sheet(`<h2 class="h2">꾸미기</h2><p class="cap">무엇을 꾸밀까요?</p><div class="btns2"><button class="btn btn-s" data-k="av">캐릭터</button><button class="btn btn-p" data-k="yd">마당</button></div>`,"꾸미기");d.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{closeSheet();b.dataset.k==="av"?go('avatar'):yardSheet()})}
 /* 테스트·놀이 시트: 기존 화면 함수가 그린 스티커북을 그대로 빌려 와서(마당 노드는 잠깐 빼 두었다 되돌림) 시트에 담는다 */
-function bookSheet(kind){const keep=[...app.childNodes],cls=document.body.className,h=location.href;let html="";
-  try{history.replaceState(null,"","#"+kind);kind==="tests"?testRoute():Games.route();html=["book-h","book"].map(c=>app.querySelector(":scope>."+c)?.outerHTML||"").join("")}catch(e){}
+/* 테스트·놀이를 한 시트에 탭으로(마을 목록과 같은 줄 스타일, 사용자 요청 2026-12-06) */
+function bookRows(kind){const keep=[...app.childNodes],cls=document.body.className,h=location.href;const tmp=document.createElement("div");
+  try{history.replaceState(null,"","#"+kind);kind==="tests"?testRoute():Games.route();tmp.innerHTML=app.querySelector(":scope>.book")?.innerHTML||"";var cnt=app.querySelector(":scope>.book-h .badge")?.textContent||""}catch(e){}
   history.replaceState(null,"",h);app.replaceChildren(...keep);document.body.className=cls;
-  const d=sheet(`<h2 class="h2">${kind==="tests"?"테스트":"놀이"}</h2><div class="bk-sheet">${html}</div>`,kind==="tests"?"테스트":"놀이");
-  d.addEventListener("click",e=>{if(e.target.closest(".slot")){BKFROM=kind;closeSheet()}},true)}
+  const rows=[...tmp.querySelectorAll(".slot")].map(sl=>{const oc=sl.getAttribute("onclick")||"",id=(oc.match(/go\('([^']+)'\)/)||[])[1]||"",done=!sl.classList.contains("empty"),
+    fk=sl.querySelector("[data-fk]")?.dataset.fk||(id.startsWith("g-")?GFL[id.slice(2)]:""),t=(sl.getAttribute("aria-label")||sl.querySelector(".q")?.textContent||"").replace(/ ?(결과 보기|시작하기|하기)$/,"");
+    return `<button class="vl bk-row" onclick="${oc.replace(/"/g,"&quot;")}"><span class="vl-ic">${fk?fThumb(fk):""}</span><span class="tx"><b>${t}</b><span class="cap">${fk?fName(fk)+(done?" 받았어요":" 한 송이를 받아요"):""}</span></span>${sol("chev",20)}</button>`}).join("");
+  return {rows,cnt}}
+let BKK="tests";
+function bookSheet(kind){BKK=kind||BKK;
+  const d=sheet(`<h2 class="h2">테스트와 놀이</h2><p class="cap bk-cnt"></p><div class="seg vl-seg" role="tablist">${[["tests","테스트"],["games","놀이"]].map(([k,n])=>`<button role="tab" data-k="${k}" class="${BKK===k?"on":""}" aria-selected="${BKK===k}">${n}</button>`).join("")}</div><div class="vl-list bk-list"></div>`,"테스트와 놀이");
+  const list=d.querySelector(".bk-list"),show=()=>{const r=bookRows(BKK);list.innerHTML=r.rows;d.querySelector(".bk-cnt").textContent=r.cnt?`모은 스티커 ${r.cnt}. 하나씩 해 보면 꽃을 한 송이씩 받아요.`:"";paintThumbs(list);
+    d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===BKK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)})};
+  d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{BKK=t.dataset.k;show()});show();
+  d.addEventListener("click",e=>{if(e.target.closest(".bk-row")){BKFROM=BKK;closeSheet()}},true)}
 /* 시트에서 고른 테스트·놀이 소개에서 뒤로 오면 그 시트를 다시 연다 */
 let BKFROM=null;addEventListener("hashchange",e=>{const o=(e.oldURL.split("#")[1]||"");if(!BKFROM||location.hash.replace("#",""))return;const k=BKFROM;BKFROM=null;if(/^[tg]-/.test(o))setTimeout(()=>bookSheet(k),450)});
 window.GD={deco:()=>{DS=null;decoPage()},book:k=>bookSheet(k),gbL:id=>{const L=LETTERS.find(x=>x.id===id);if(!L)return;const {s,g}=GS();g.lread={...(g.lread||{}),[id]:Date.now()};gSave(s);visitorSheet({from:L.from+" 선배",look:SENIOR.look,msg:L.body.join("\n\n"),when:L.when,who:L.who},null)},say:inp=>{const t=inp.value.trim();if(!t)return;MYSAY={t,u:Date.now()+6500,f:1};inp.value="";inp.blur()},deco:()=>go('deco'),yard:yardSheet,mission:()=>missionSheet(),close:()=>closeSheet(),gbook:sent=>gbookPage(!!sent,1),water:()=>{closeSheet();if(location.hash.replace("#","")===""&&GW)GW();else{go("");setTimeout(()=>GW&&GW(),700)}},plant:k=>{const {g}=GS();if(PLOTS.every((_,j)=>g.plots[j]))return toast("꽃밭이 가득 찼어요. 마당에서 꽃을 비우면 새로 심을 수 있어요");PLANTK=k;closeSheet();if(location.hash.replace("#","")==="")route();else go("")},plantX:()=>{PLANTK=null;const bn=$("#plantBn");bn&&bn.remove()},dex:()=>dexSheet(),gb:i=>{const v=GS().g.gb[i];if(!v)return;const n=nbByFrom(v.from);visitorSheet(n?{...v,look:n.look}:v,n)},pairStart,pairJoin,pairStop,letter:id=>showLetter(id||(lGot()[0]||{}).id),phone:on=>{const o=document.getElementById("phone");if(!o)return;o.hidden=!on;if(on){o.onclick=e=>{if(e.target===o)GD.phone(false)};const f=o.querySelector(".hb");f&&f.focus({preventScroll:true})}else{const b=document.getElementById("hPh");b&&b.focus({preventScroll:true})}},village:()=>villageList(),mind:mindSheet,weather:()=>weatherSheet(),crit:critSheet,write:writeSheet,next:id=>{const {g}=GS();const m=matchNb(g.crit||[],id);if(m.other)toast("기준에 맞는 이웃이 없어 다른 마을에서 찾았어요");go("nbg-"+m.n.id)}};
@@ -781,7 +790,9 @@ const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`
 
 /* 테스트 결과마다 받는 꽃(사용자 요청 2026-12-06): 테스트 소개에 그림으로 보여 주고, 마치면 그 꽃을 한 송이 준다 */
 const tfHash=id=>[...id].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);
-window.TF={of:(id,i)=>FLOWERS[(tfHash(id)+i*7)%FLOWERS.length][0],name:fName,thumb:fThumb,paint:paintThumbs,
+/* 테스트마다 꽃 하나, 놀이 꽃(GFL)과도 겹치지 않게(사용자 요청 2026-12-06) */
+const tfMap=()=>{const used=new Set(Object.values(GFL).concat(typeof GPL==="object"?Object.values(GPL).map(v=>v[0]):[])),pool=FLOWERS.map(f=>f[0]).filter(k=>!used.has(k)&&!k.startsWith("i:")).sort((x,y)=>(/_|gold/.test(x))-(/_|gold/.test(y))),m={};(typeof TESTS==="object"?Object.keys(TESTS):[]).forEach((id,n)=>m[id]=pool[n%pool.length]);return m};let TFM=null;
+window.TF={of:(id,i)=>{TFM=TFM||tfMap();return TFM[id]||FLOWERS[(tfHash(id)+i*7)%FLOWERS.length][0]},name:fName,thumb:fThumb,paint:paintThumbs,
   give:k=>{const {s,g}=GS();bagOf(g)[k]=(bagOf(g)[k]|0)+1;gSave(s)}};
 })();
 addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementById("phone");if(o&&!o.hidden)GD.phone(false)}});

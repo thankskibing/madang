@@ -541,3 +541,11 @@ html body .ms-ck{width:16px!important;height:16px!important;background:none!impo
 html body .ms-row:not(.on) .ms-ck::before{content:"";width:6px;height:6px;border-radius:99px;background:var(--grey300,#D1D6DB)}
 html body .ms-row .ms-t{font-size:15px!important;line-height:22px!important;font-weight:400!important;color:#191F28!important}
 html body .ms-row.on .ms-t{color:#6B7684!important}
+/* 방명록·마을 목록 = 오늘의 주사와 약 줄(사용자 요청 2026-12-06): 12px 위아래, 1px 윗줄 구분선, 제목 17/600, 설명 13/18 */
+html body .gbk,html body #app .card.gbk,html body .dim .sheet .gbk,html body .vl,html body .dim .sheet .vl{display:flex!important;align-items:center!important;gap:12px!important;padding:12px 0!important;margin:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-top:1px solid var(--grey100,#F2F4F6)!important;width:100%;text-align:left}
+html body .gbk:first-child,html body #app .card.gbk:first-child,html body .dim .sheet .gbk:first-child,html body .vl:first-child,html body .dim .sheet .vl:first-child{border-top:0!important}
+html body .gbk .tx,html body .vl .tx{margin:0!important;flex:1;min-width:0;display:flex!important;flex-direction:column!important;gap:0!important}
+html body .gbk .tx>*,html body .vl .tx>*{margin:0!important}
+html body .gbk .tx .body,html body .vl .tx>b{order:1;font-size:17px!important;line-height:24px!important;font-weight:600!important;color:#191F28!important}
+html body .gbk .tx .cap,html body .vl .tx .cap{order:2;font-size:13px!important;line-height:18px!important;font-weight:400!important;color:#6B7684!important}
+html body .vl .vl-ic canvas.fth{width:48px!important;height:48px!important}html body .vl .vl-ic:not(.vl-four){width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:999px;background:var(--grey50,#F9FAFB)}
