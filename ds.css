@@ -147,3 +147,6 @@ body.pg-my #app .hero .body{margin-top:5px!important}
 .dim .sheet .seg{margin-bottom:16px}
 .dim .sheet .gbk{border-radius:var(--r-m,16px)!important;align-items:center}
 .dim .sheet .gbk canvas{width:48px!important;height:48px!important;flex:none}
+/* 심을 자리 안내: 화면 맨 아래(하단 탭 위), 밝은 카드 */
+.plant-bn{top:auto;bottom:16px;left:12px;right:68px;background:#fff;color:var(--grey900);box-shadow:0 4px 16px rgba(25,31,40,.16)}
+.plant-bn button{background:var(--grey100);color:var(--grey700)}
