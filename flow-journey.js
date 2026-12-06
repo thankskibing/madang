@@ -40,7 +40,7 @@ function journey(){
       <p class="fx-cap" style="margin:10px 0 0">진료가 끝나면 이 카드는 사라져요</p></section>`; })() : "";
 
   FX.page(`
-  <header class="fx-top"><span class="fx-logo">madang</span><button class="fx-pill" onclick="go('manage')">${I.pen}편집</button></header>
+  <header class="fx-top"><span class="fx-logo">madang</span></header>
   <div class="fx-title"><h1>오늘의 여정</h1><p>${FX.md(FX.TODAY)} · ${todaySched.length ? `오늘 ${FX.ampm(todaySched[0].time).ap} ${FX.ampm(todaySched[0].time).hm}에 진료가 있어요` : "오늘 할 일을 체크하고 몸의 변화를 남겨요"}</p></div>
   ${hday}
   <section class="fx-sec">
@@ -84,8 +84,8 @@ function journey(){
   <div class="fx-gap"></div>
   <section class="fx-sec">
     <div class="verdict"><span class="zpl">${FX.pxPlant()}</span><div class="tx"><b>${FX.md(vd).replace(/ \(.+/,"")}은 판정일이에요</b><span>그날 아침엔 결과보다 편지가 먼저 도착해요</span></div></div>
-    <button class="zb s" style="margin-top:16px" onclick="go('verdict-ok')">판정일 미리 보기</button>
   </section>
+  <div class="fx-bottom"><button class="zb p" onclick="go('verdict-ok')">판정일 미리 보기</button><button class="zb s" style="margin-top:12px" onclick="go('manage')">여정 편집하기</button></div>
   `);
 }
 FX.toggleMed = id => { const s = FX.S(), k = FX.todayKey; const c = s.checks[k] = s.checks[k] || {}; if(c[id]) delete c[id]; else c[id] = FX.nowHM(); FX.save(); journey(); };

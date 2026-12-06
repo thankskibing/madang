@@ -4,7 +4,7 @@ const {esc, I} = FX;
 
 /* ---------------- 공통 머리 ---------------- */
 function head(mode){
-  return `<header class="fx-top"><span class="fx-logo">madang</span><button class="fx-pill g" onclick="go('pdf')">${I.file}진료용 리포트</button></header>
+  return `<header class="fx-top"><span class="fx-logo">madang</span></header>
   <div class="fx-title"><h1>리포트</h1><p>여정에서 남긴 기록과 병원 결과지를 한곳에 모아요</p></div>
   <div class="mtabs" role="tablist">${[["result","나의 시술기록"],["result-docs","병원 결과지"],["result-talk","상담 내용"]].map(([h,t]) => `<button role="tab" aria-selected="${h===mode}" class="${h===mode?"on":""}" onclick="go('${h}')">${t}</button>`).join("")}</div>`;
 }
