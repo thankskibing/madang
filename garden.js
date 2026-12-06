@@ -98,6 +98,10 @@ const FL_H=.036;
 function walkable(x,y){if(y<WY0||y>WY1||x<.02||x>.98)return false;if((x<.16||x>.84)&&y<.43)return false;  // 양옆 사과나무
   // shortcut: 가운데 장식은 배경에 구워져 있어 뒤로 지나가도 가려지지 않음, 받침 둘레만 막음. 장식을 따로 그리게 되면 고칠 것
   if(((x-.5)/.14)**2+((y-.555)/.08)**2<1)return false;/* 우물 · 분수 몸통과 그 뒤(발이 거기 오면 그림 위에 그려짐)까지 */for(const o of OBST)if(Math.hypot((x-o[0])*ASP,y-o[1])<o[2])return false;return true}
+/* 이웃이 멈춰 설 자리(사용자 요청 2026-12-06): 되도록 길 위. 잔디라면 몸이 꽃 자리를 가리지 않는 곳만.
+   길 = 세로 길 · 가로 길 · 분수 광장 · 집 앞 마당(배경 그림 기준 대략값) */
+const onPath=(x,y)=>(Math.abs(x-.5)<.06&&y>.33&&y<.82)||(y>.548&&y<.59)||((x-.5)/.23)**2+((y-.565)/.075)**2<1||(x>.21&&x<.79&&y<.335);
+const nbSpot=(x,y)=>onPath(x,y)||(Math.random()<.15&&!PLOTS.some(p=>Math.abs(x-p.x)*ASP<.04&&p.y>y-.1&&p.y<y+.025));
 const dist=(a,b)=>Math.hypot((a.x-b.x)*ASP,a.y-b.y);
 let SC=null;
 /* shortcut: 한마디는 이 기기 마당에서 내 머리 위 말풍선으로만 보임, 실시간 이웃 채팅 서버가 생기면 그쪽으로 보냄 */
@@ -156,8 +160,8 @@ function scene(cv,o){
   /* 지금 화면에 보이는 마당 범위(오른쪽 버튼 줄 · 이름표 자리 빼고) */
   function vrect(){const side=(document.querySelector("#gfull .hud-col.r")?84:0)*dpr;return {x0:CX/DW+.03,x1:(CX+W-side)/DW-.03,y0:Math.max(WY0,(CY+.095*K)/K),y1:(CY+H-26*dpr)/K}}
   const inV=(x,y,r)=>x>=r.x0&&x<=r.x1&&y>=r.y0&&y<=r.y1;
-  function pickIn(r,near){for(let k=0;k<30;k++){let tx,ty;if(near&&k<15){const a=Math.random()*Math.PI*2,d=.05+Math.random()*.12;tx=near.x+Math.cos(a)*d;ty=near.y+Math.sin(a)*d*.6}else{tx=r.x0+Math.random()*(r.x1-r.x0);ty=r.y0+Math.random()*(r.y1-r.y0)}
-      if(inV(tx,ty,r)&&walkable(tx,ty)&&Math.hypot((tx-me.x)*ASP,ty-me.y)>.04)return {x:tx,y:ty}}return null}
+  function pickIn(r,near,vis){for(let k=0;k<(vis?80:30);k++){let tx,ty;if(near&&k<15){const a=Math.random()*Math.PI*2,d=.05+Math.random()*.12;tx=near.x+Math.cos(a)*d;ty=near.y+Math.sin(a)*d*.6}else{tx=r.x0+Math.random()*(r.x1-r.x0);ty=r.y0+Math.random()*(r.y1-r.y0)}
+      if(inV(tx,ty,r)&&walkable(tx,ty)&&(!vis||nbSpot(tx,ty))&&Math.hypot((tx-me.x)*ASP,ty-me.y)>.04)return {x:tx,y:ty}}return null}
   /* 놀러 온 이웃(o.wander): 지금 보이는 화면 안에서만 천천히 돌아다니다 잠깐 서기를 되풀이. 화면 밖에 있으면 화면 안으로 걸어 들어옴. 말을 걸면 멈춰서 나를 본다 */
   const WAN=new Map();
   /* 서로 통과하지 않기: 다른 사람 발밑에 GAP보다 가까워지는 걸음은 막음. 이미 붙어 있으면 멀어지는 걸음은 허용(끼어서 굳지 않게) */
@@ -171,11 +175,11 @@ function scene(cv,o){
   const gap=(x,y,b)=>Math.hypot((x-b[0])*ASP,(y-b[1])*2);
   const bump=(x0,y0,x1,y1,skip)=>bodies(skip).some(b=>{const d=gap(x1,y1,b);return d<GAP&&d<gap(x0,y0,b)});
   function wanderStep(dt){if(!o.wander||!DW)return;const r=vrect();(o.visitors?o.visitors():[]).forEach(v=>{let w=WAN.get(v.id);
-    if(!w){const st=inV(v.x,v.y,r)?{x:v.x,y:v.y}:(pickIn(r)||{x:v.x,y:v.y});w={x:st.x,y:st.y,t:null,wait:2+Math.random()*5,dir:0,moving:false};WAN.set(v.id,w)}
+    if(!w){const st=inV(v.x,v.y,r)?{x:v.x,y:v.y}:(pickIn(r,null,1)||{x:v.x,y:v.y});w={x:st.x,y:st.y,t:null,wait:2+Math.random()*5,dir:0,moving:false};WAN.set(v.id,w)}
     if(npc==="v"+v.id){w.moving=false;return}
-    const out=!inV(w.x,w.y,r);if(out&&(!w.t||!inV(w.t.x,w.t.y,r))){w.t=pickIn(r);w.wait=0}
+    const out=!inV(w.x,w.y,r);if(out&&(!w.t||!inV(w.t.x,w.t.y,r))){w.t=pickIn(r,null,1);w.wait=0}
     if(w.wait>0){w.wait-=dt;w.moving=false;return}
-    if(!w.t||!inV(w.t.x,w.t.y,r)){w.t=pickIn(r,w);if(!w.t){w.wait=1;return}}
+    if(!w.t||!inV(w.t.x,w.t.y,r)){w.t=pickIn(r,w,1);if(!w.t){w.wait=1;return}}
     let vx=(w.t.x-w.x)*ASP,vy=w.t.y-w.y;const len=Math.hypot(vx,vy);if(len<.005){w.t=null;w.wait=5+Math.random()*6;/* 이웃이 덜 자주 움직이게(사용자 요청) */w.moving=false;w.dir=0;return}
     vx/=len;vy/=len;const sp=out?.16:.07,self="v"+v.id;let ok=false;
     /* 앞이 막히면 비스듬히 비켜 가 보고, 그래도 막히면 잠깐 섰다가 다른 데로 */
@@ -701,10 +705,10 @@ window.ART.ready.then(()=>route(),()=>route());
 const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"]]]];
 const dCost=(k,i)=>/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
 let DS=null;
-function lookThumb(cc,L,band){const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
+function lookThumb(cc,L,band,pd){const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
   const D=t.getImageData(0,0,T.width,T.height).data,A=(x,y)=>D[(y*T.width+x)*4+3]>24;let y0=-1,y1=0;for(let y=0;y<T.height;y++)for(let x=0;x<T.width;x+=2)if(A(x,y)){if(y0<0)y0=y;y1=y;break}
   if(y0<0)return;const ya=Math.round(y0+(y1-y0)*band[0]),yb=Math.round(y0+(y1-y0)*band[1]);let x0=T.width,x1=0;for(let y=ya;y<=yb;y++)for(let x=0;x<T.width;x++)if(A(x,y)){if(x<x0)x0=x;if(x>x1)x1=x}
-  const w=x1-x0+1,h=yb-ya+1,pad=cc.width*.06,sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
+  const w=x1-x0+1,h=yb-ya+1,pad=cc.width*(pd||.06),sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
   c2.drawImage(T,x0,ya,w,h,(cc.width-w*sc)/2,(cc.height-h*sc)/2,w*sc,h*sc)}
 function decoPage(){const {g}=GS();
   if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house}}
@@ -753,7 +757,7 @@ function decoPage(){const {g}=GS();
    pc.querySelector(".mp-pen").onclick=()=>{const d=sheet(`<h2 class="h2">별명 바꾸기</h2><p class="cap" style="margin-top:4px">마을에서는 이 별명과 시술 단계만 보여요.</p><div class="nk-f"><input id="nk" class="inp" type="text" maxlength="10" aria-label="별명" autocomplete="off" onkeydown="if(event.key==='Enter')setNick()"><span class="nk-n" aria-hidden="true"></span></div><div class="btns2"><button class="btn btn-p" onclick="setNick()">저장하기</button></div>`,"별명 바꾸기");
      const i=d.querySelector("#nk"),cnt=d.querySelector(".nk-n"),up=()=>cnt.textContent=`${i.value.length}/10`;i.value=myNick();up();i.oninput=up;setTimeout(()=>{i.focus();i.select()},250)};
    const hero=app.querySelector(".hero");hero?hero.after(pc):app.prepend(pc);
-   lookThumb(pc.querySelector("canvas"),myLook(g),[0,.5]);/* 프로필은 얼굴만 */paintThumbs(pc)}
+   lookThumb(pc.querySelector("canvas"),myLook(g),[0,.6],.16);/* 프로필은 얼굴만 */paintThumbs(pc)}
 const c=document.createElement("div");c.className="card pair-card";c.innerHTML=`<h3 class="h3">배우자와 함께 키우기</h3><div id="pairBox"><p class="cap">확인하는 중이에요</p></div>`;const prof=app.querySelector(".my-prof");prof?prof.after(c):app.appendChild(c);pairFill(c.querySelector("#pairBox"))}}
 
 /* 테스트 결과마다 받는 꽃(사용자 요청 2026-12-06): 테스트 소개에 그림으로 보여 주고, 마치면 그 꽃을 한 송이 준다 */
