@@ -75,7 +75,7 @@ function docs(){
   <div class="fx-sec" style="padding-bottom:8px"><div class="fx-hd"><h2 class="fx-h">받은 결과지</h2><span class="fx-sub">${list.length}건</span></div></div>
   <div class="dlist">${list.map(d => `<button class="zdrow ${d.open?"":"lock"}" onclick="go('rd-${d.id}')"><span class="ic">${d.open ? I.doc : I.lock}</span><span class="tx"><b>${esc(d.t)}</b><span>${esc(d.d)}${d.src ? " · " + d.src : ""}</span></span><span class="bdg ${d.open?"g":""}">${d.open ? "풀이 보기" : "준비 중"}</span>${I.chev}</button>`).join("")}</div>
   <p class="fx-cap" style="padding:12px 20px 0">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p>
-  <div class="fx-bottom fbs" style="padding-top:16px"><button class="zb s sm" onclick="FX.importSheet(0)">스캔해서 올리기</button><button class="zb n sm" onclick="FX.importSheet(1)">병원에서 받아오기</button></div>
+  <div class="fx-bottom fbs" style="padding-top:16px"><button class="zb p" onclick="FX.importSheet(0)">스캔해서 올리기</button><button class="zb s" onclick="FX.importSheet(1)">병원에서 받아오기</button></div>
   <div style="height:80px"></div>`);
 }
 
@@ -154,7 +154,7 @@ function rP4(){
   <div class="icard"><span class="k">왜 이 시기에 하나요?</span>이식 전후에 질정이나 주사 같은 약이 충분한지 볼 때 참고해요</div>
   <div class="icard"><span class="k">참고하세요</span>주사인지 질정인지에 따라 피검사 수치가 다르게 나올 수 있어요</div>
   <div class="icard g">내 수치가 어떤 의미인지는 담당 의사에게 확인해 보세요</div>
-  <div class="fx-bottom" style="padding-top:40px"><button class="zb s" onclick="FX.saveQ2(this)">질문으로 저장</button><button class="zb t" onclick="FX.back('result-docs')">닫기</button></div>
+  <div class="fx-bottom" style="padding-top:40px"><button class="zb p" onclick="FX.saveQ2(this)">질문으로 저장</button><button class="zb t" onclick="FX.back('result-docs')">닫기</button></div>
   <div style="height:80px"></div>`);
 }
 FX.saveQ2 = b => saveQ("프로게스테론 28 ng/mL이면 지금 약을 그대로 써도 되나요?", b);
