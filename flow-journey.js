@@ -250,7 +250,7 @@ function snap(){
   </div>`);
   tabbar(null);
   const inp = document.getElementById("camIn");
-  const run = () => { const c = document.querySelector(".cam"); c.insertAdjacentHTML("beforeend", `<div class="reading" role="status">사진에서 약 정보를 읽고 있어요…</div>`); setTimeout(() => go("snap-read"), 1400); };
+  const run = () => { const c = document.querySelector(".cam"); document.body.insertAdjacentHTML("beforeend", `<div class="skp skp-fix" role="status"><span class="sr">사진에서 약 정보를 읽고 있어요</span><i class="skel sk-t1"></i><i class="skel sk-l s"></i>${'<div class="sk-row"><i class="skel sk-c"></i><span><i class="skel sk-l"></i><i class="skel sk-l s"></i></span></div>'.repeat(3)}</div>`); setTimeout(() => document.querySelector(".skp-fix")?.remove(), 1500); setTimeout(() => go("snap-read"), 1400); };
   inp.onchange = () => { if(inp.files && inp.files[0]) run(); };
   inp.closest("label").addEventListener("click", e => { if(!matchMedia("(pointer:coarse)").matches){ e.preventDefault(); run(); } });
 }

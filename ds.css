@@ -494,3 +494,15 @@ html body #app>.sec-h+.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not
 html body #app>.pair-card .btn,html body #app #pdMake,html body #app #pdJoin{background:var(--green50)!important}
 html body #app .my-prof{box-shadow:none!important}
 html body #app>.hero:not(:has(.cap,.chips,.bdg))+.card:not(.stat):not(.ncal):not(.nagenda):not(.avprev):not(.my-prof):not(.mymenu):not(.gbk):not(.compose):not(.post):not(.raw){border-top:0!important;padding-top:8px!important}
+/* 로딩은 스켈레톤으로(사용자 요청 2026-12-06): 도착할 화면 모양을 회색 막대로 보여 준다 */
+html body .skp{display:flex;flex-direction:column;gap:12px;padding:24px 20px}
+html body .skp-fix{position:fixed;inset:0;z-index:200;background:var(--surface,#fff);padding-top:calc(72px + env(safe-area-inset-top,0px))}
+html body .skp i{display:block;border-radius:8px}
+html body .skp .sk-art{width:200px;height:200px;border-radius:999px;align-self:center;margin:24px 0 12px}
+html body .skp .sk-t1{width:60%;height:30px}
+html body .skp .sk-l{width:100%;height:18px}
+html body .skp .sk-l.s{width:55%}
+html body .skp .sk-box{width:100%;height:96px;border-radius:16px;margin:12px 0}
+html body .skp .sk-row{display:flex;gap:12px;align-items:center;padding:12px 0}
+html body .skp .sk-row span{flex:1;display:flex;flex-direction:column;gap:6px}
+html body .skp .sk-c{width:44px;height:44px;border-radius:999px;flex:0 0 44px}

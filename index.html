@@ -1507,7 +1507,7 @@ function score(t,ans){
 function finish(){
   const t=TESTS[S.id],s=score(t,S.ans);
   S.last={id:S.id,key:s.key,meta:s.meta,stage:S.stage,words:S.words};stick(S.id,s.key);TF.give(TF.of(S.id,keys(t).indexOf(s.key)));mdReward({src:"t:"+S.id,k:"pot",spec:ART.r[S.id][s.key],h:TESTS[S.id].h,name:R(TESTS[S.id],s.key).name,from:TESTS[S.id].title});
-  app.innerHTML=`<div class="load">${box(tSpec(S.id),t.h)}<p class="h2">결과를 정리하고 있어요</p><p class="cap">${TF.name(TF.of(S.id,keys(t).indexOf(s.key)))} 한 송이도 함께 받아요</p></div>`;
+  app.innerHTML=`<div class="skp" role="status"><span class="sr">결과를 정리하고 있어요</span><i class="skel sk-art"></i><i class="skel sk-t1"></i><i class="skel sk-l"></i><i class="skel sk-l s"></i><i class="skel sk-box"></i><i class="skel sk-l"></i><i class="skel sk-l"></i><i class="skel sk-l s"></i></div>`;
   scrollTo(0,0);
   setTimeout(()=>go(`r-${S.id}-${s.key.toLowerCase()}`),1600);
 }
@@ -4255,9 +4255,9 @@ svg.si{display:block!important;fill:currentColor}
 <script src="garden.js?v=1796511000"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=110">
+<link rel="stylesheet" href="ds.css?v=111">
 <script src="flow-core.js?v=2"></script>
-<script src="flow-journey.js?v=7"></script>
+<script src="flow-journey.js?v=8"></script>
 <script src="flow-report.js?v=7"></script>
 <script src="flow-route.js?v=1"></script>
 
