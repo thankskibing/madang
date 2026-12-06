@@ -260,7 +260,7 @@ function recap(){
     ${r.terms.length ? `<p class="fx-cap" style="font-size:15px;line-height:22px;letter-spacing:-0.005em;margin:24px 0 12px">어려운 용어</p><div class="zchips">${r.terms.map(t => `<button class="chip ${t===TERM?"on":""}" onclick="FX.term('${esc(t)}')">${esc(t)}</button>`).join("")}</div>
       <div class="term"><b>${esc(TERM)}</b><p>${esc(TERMS[TERM])}</p><button class="lnk" onclick="FX.termQ()">질문으로 저장${I.chev}</button></div>` : ""}
     <p class="fx-cap" style="margin-top:20px">들은 내용과 다르면 병원에 다시 확인해 주세요</p></section>` : ""}
-  <div style="height:96px"></div>`);
+  `);
   const T = document.getElementById("rT"), G = document.getElementById("rGo");
   const upd = () => G.disabled = !T.value.trim(); T.oninput = upd; upd();
   document.getElementById("rEx").onclick = () => { T.value = SAMPLE; upd(); };

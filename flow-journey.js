@@ -86,7 +86,7 @@ function journey(){
     <div class="verdict"><span class="zpl">${FX.pxPlant()}</span><div class="tx"><b>${FX.md(vd).replace(/ \(.+/,"")}은 판정일이에요</b><span>그날 아침엔 결과보다 편지가 먼저 도착해요</span></div></div>
     <button class="zb s" style="margin-top:16px" onclick="go('verdict-ok')">판정일 미리 보기</button>
   </section>
-  <div style="height:96px"></div>`);
+  `);
 }
 FX.toggleMed = id => { const s = FX.S(), k = FX.todayKey; const c = s.checks[k] = s.checks[k] || {}; if(c[id]) delete c[id]; else c[id] = FX.nowHM(); FX.save(); journey(); };
 FX.toggleSym = t => { const s = FX.S(), k = FX.todayKey; let a = s.sym[k] || [];
@@ -165,7 +165,7 @@ function manage(){
     <p class="fx-cap" style="margin-top:10px">초록 테두리 항목이 오늘의 여정에 보여요</p>
     <button class="zb p" style="margin-top:24px" onclick="FX.saveManage()">저장</button>
   </section>
-  <div style="height:24px"></div>`);
+  `);
 }
 FX.week = n => { WEEK = n; const y = scrollY; manage(); scrollTo(0, y); };
 FX.saveManage = () => { FX.save(); FX.toast("일정을 저장했어요"); go("today"); };
@@ -327,7 +327,7 @@ function memo(){
   <div class="fx-gap"></div>
   <section class="fx-sec"><div class="faq">${FAQ.map((t,i) => { const on = s.qs.some(q => q.t === t); return `<button class="${on?"on":""}" ${on?'aria-disabled="true"':""} onclick="FX.faq(${i})">${on?"":"+ "}${esc(t)}</button>`; }).join("")}</div></section>
   ${done.length ? `<p class="fx-lbl">물어본 질문</p><div class="fx-gap"></div><section class="fx-sec"><ul class="ql">${done.map(q => `<li class="done"><button class="ck on" role="checkbox" aria-checked="true" aria-label="물어보지 않음으로 되돌리기" onclick="FX.asked('${q.id}')">${I.check}</button><span class="tx">${esc(q.t)}</span><button class="del" onclick="FX.delQ('${q.id}')">삭제</button></li>`).join("")}</ul></section>` : ""}
-  <div style="height:96px"></div>`);
+  `);
   const inp = document.getElementById("qIn"), add = () => { if(FX.addQ(inp.value)) { memo(); FX.toast("물어볼 것에 적었어요"); } };
   document.getElementById("qAdd").onclick = add; inp.onkeydown = e => { if(e.key === "Enter" && !e.isComposing) add(); };
 }
