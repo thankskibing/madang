@@ -396,3 +396,6 @@ html body .verdict+.zb{height:52px!important;border-radius:16px!important;font-s
 html body .art>canvas.fth{width:100%!important;height:100%!important;display:block}
 html body .dchip.wx{flex-direction:row!important;flex-wrap:nowrap!important;white-space:nowrap}
 html body .dchip.wx b{position:static!important;display:inline!important;transform:none!important}
+/* 진료 녹음 카드: 누르는 카드인데 회색이라 꺼진 것처럼 보였음 → 제목 진한 검정, 설명 검정 */
+html body .reccta .tx b{color:var(--grey900,#191F28)!important}
+html body .reccta .tx span{color:var(--grey700,#4E5968)!important}
