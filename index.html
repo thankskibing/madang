@@ -1350,7 +1350,7 @@ function bookHTML(){
   const b=book();
   let h=ORDER.map(id=>{const [x,y,w,r]=SLOTS[id],t=TESTS[id],k=b[id],has=k&&t.r[k];
     const spec=ART.t[id];
-    return `<button class="slot ${has?"":"empty"}" aria-label="${t.title} ${has?"결과 보기":"테스트 하러 가기"}" onclick="go('${has?`r-${id}-${k.toLowerCase()}`:`t-${id}`}')" style="left:${x};top:${y};width:${w}px;height:${w}px"><div class="art" style="--h:${t.h};--r:${r}deg">${art(spec,t.h)}</div>${has?"":`<span class="q">${SHORT[id]}</span>`}</button>`}).join("");
+    return `<button class="slot ${has?"":"empty"}" aria-label="${t.title} ${has?"결과 보기":"테스트 하러 가기"}" onclick="go('${has?`r-${id}-${k.toLowerCase()}`:`t-${id}`}')" style="left:${x};top:${y};width:${w}px;height:${w}px"><div class="art" style="--h:${t.h};--r:${r}deg">${art(spec,t.h)}</div><span class="q">${SHORT[id]}</span></button>`}).join("");
   h+=deco("star","#FFC93C","38%","-3%",46,-22)+deco("spark","#7FD3FF","90%","-4%",36,12)+deco("heart","#FF7FA6","92%","64%",45,24)
    +deco("cloud","#CFE6FF","58%","31%",50,-6)+deco("sun","#FFB547","20%","28%",42,18)+deco("leaf","#5CC48A","6%","48%",51,-28)
    +deco("daisy","#FF9EC0","56%","62%",45,10)+deco("blob","#3FB36F","24%","66%",45,-14)+deco("spark","#FFC93C","88%","40%",27,0)
@@ -3358,7 +3358,7 @@ function gfeat(id,k,r){const f=G(id);const dc=k?`${deco("dice","#20C997","12px",
 function home(){
   const r=rec(),bk=gbook(),done=GAMES.filter(g=>bk[g.id]!=null).length;
   const slots=GAMES.map(g=>{const [x,y,w,rr]=GSLOT[g.id],has=bk[g.id]!=null;
-    return `<button class="slot ${has?"":"empty"}" aria-label="${g.title}" onclick="go('g-${g.id}')" style="left:${x};top:${y};width:${w}px;height:${w}px">${has?box(g.art,g.h,"",`--r:${rr}deg`):`<div class="art" style="--r:${rr}deg">${art(g.art,g.h)}</div><span class="q">${GSHORT[g.id]}</span>`}</button>`}).join("")
+    return `<button class="slot ${has?"":"empty"}" aria-label="${g.title}" onclick="go('g-${g.id}')" style="left:${x};top:${y};width:${w}px;height:${w}px">${has?box(g.art,g.h,"",`--r:${rr}deg`):`<div class="art" style="--r:${rr}deg">${art(g.art,g.h)}</div>`}<span class="q">${GSHORT[g.id]}</span></button>`}).join("")
     +deco("smile","#FFD43B","38%","-3%",46,-22)+deco("bolt","#9775FA","90%","-4%",36,12)+deco("flame","#FF922B","92%","64%",45,24)
     +deco("coin","#FCC419","58%","31%",50,-6)+deco("dice","#20C997","20%","28%",42,18)+deco("burst","#9775FA","6%","48%",51,-28)
     +deco("trophy","#FCC419","56%","62%",45,10)+deco("target","#20C997","24%","66%",45,-14)+deco("bolt","#FF922B","88%","40%",27,0)
@@ -4253,10 +4253,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510260"></script>
-<script src="garden.js?v=1796510500"></script>
+<script src="garden.js?v=1796510540"></script>
 <script src="journey.js?v=1796510010"></script>
 <link rel="stylesheet" href="flow.css?v=6">
-<link rel="stylesheet" href="ds.css?v=34">
+<link rel="stylesheet" href="ds.css?v=37">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=2"></script>
 <script src="flow-report.js?v=2"></script>

@@ -551,7 +551,7 @@ function journeyPatch(){const h=document.querySelector("#app .hero .h1");if(h)h.
 const TABS2=[["garden","마당","home"],["today","여정","flag"],["result","리포트","chart"],["my","마이","me"]];
 /* 하단 탭은 어느 화면에서나 늘 떠 있다(사용자 요청 2026-12-06). 탭이 없는 화면은 마지막 탭을 켜 둔다 */
 let TBLAST="garden";
-tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
+tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");document.body.classList.toggle("pg-play",/^#(tests|games)$/.test(location.hash));cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
   t.style.display="";requestAnimationFrame(()=>document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"));
   t.innerHTML=`<div class="tb-in">${TABS2.map(([k,n,ic])=>`<button class="${cur===k?"on":""}" onclick="go('${k==="garden"?"":k}')" aria-label="${n}">${si(ic)}<span>${n}</span></button>`).join("")}</div>`};
 head=function(){return `<header class="nav"><div class="brand"><span class="wm">${BR.cap?"Madang":"madang"}</span></div></header>`};
@@ -691,6 +691,11 @@ window.ART.ready.then(()=>route(),()=>route());
 const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"]]]];
 const dCost=(k,i)=>/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
 let DS=null;
+function lookThumb(cc,L,band){const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
+  const D=t.getImageData(0,0,T.width,T.height).data,A=(x,y)=>D[(y*T.width+x)*4+3]>24;let y0=-1,y1=0;for(let y=0;y<T.height;y++)for(let x=0;x<T.width;x+=2)if(A(x,y)){if(y0<0)y0=y;y1=y;break}
+  if(y0<0)return;const ya=Math.round(y0+(y1-y0)*band[0]),yb=Math.round(y0+(y1-y0)*band[1]);let x0=T.width,x1=0;for(let y=ya;y<=yb;y++)for(let x=0;x<T.width;x++)if(A(x,y)){if(x<x0)x0=x;if(x>x1)x1=x}
+  const w=x1-x0+1,h=yb-ya+1,pad=cc.width*.06,sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
+  c2.drawImage(T,x0,ya,w,h,(cc.width-w*sc)/2,(cc.height-h*sc)/2,w*sc,h*sc)}
 function decoPage(){const {g}=GS();
   if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house}}
   const own=g.own||{},cat=DCAT[DS.cat],[k]=cat[3][DS.tab]||cat[3][0],isH=k==="house";
@@ -704,13 +709,15 @@ function decoPage(){const {g}=GS();
     ${isH?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
   </div>
   <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>
-  <div class="dc-grid ${/C$/.test(k)?"sw":""} ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${i===cur?"on":""}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:/C$/.test(k)?`<i style="background:${v}"></i>`:`<canvas width="112" height="112"></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+  <div class="dc-grid ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
+    return `<button class="${i===cur?"on":""}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:`<canvas width="176" height="176"></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   paintThumbs(app);
   if(!isH){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
-    if(!/C$/.test(k))document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>{const L={...DS.look,[k]:i},c2=cc.getContext("2d");if(k==="outfit")drawGirl(c2,56,108,100,L,0,0);else drawGirl(c2,56,214,200,L,0,0)})}
+    /* 미리보기: 지금 모습에 그 항목만 바꿔 그린 뒤, 머리·소품은 머리 부분을, 옷은 몸 부분만 잘라 칸에 꽉 차게 */
+    const band=/^out/.test(k)?[.54,1]:/^acc/.test(k)?[0,.5]:[0,.78];
+    document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>lookThumb(cc,{...DS.look,[k]:i},band))}
   app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{DS.cat=+b.dataset.c;DS.tab=0;decoPage()});
   app.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.t;decoPage()});
   app.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur)return;if(isH)DS.house=i;else DS.look={...DS.look,[k]:i};decoPage()});
