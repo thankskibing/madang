@@ -2218,7 +2218,7 @@ window.ySeason=i=>{YV={t:"s",i};yard()};
 function dayKey(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function cyc(){const s=MD();if(!s.cyc){s.cyc={start:new Date().toISOString().slice(0,10),skip:0};MDsave(s)}return s.cyc}
 function dayN(){const c=cyc();const st=new Date(c.start+"T00:00:00");const now=new Date();const t=new Date(now.getFullYear(),now.getMonth(),now.getDate());return Math.max(1,Math.round((t-st)/864e5)+1+(c.skip||0))}
-const openN=()=>10;
+const openN=()=>99;/* 테스트 기간: 테스트·놀이 모두 열림 */
 const isOpenTest=id=>ORDER.indexOf(id)<openN();
 const isOpenGame=id=>(window.GORDER||[]).indexOf(id)<openN();
 function lockLeft(idx){return idx-openN()+1}
@@ -4253,10 +4253,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510260"></script>
-<script src="garden.js?v=1796510670"></script>
+<script src="garden.js?v=1796510680"></script>
 <script src="journey.js?v=1796510010"></script>
 <link rel="stylesheet" href="flow.css?v=6">
-<link rel="stylesheet" href="ds.css?v=48">
+<link rel="stylesheet" href="ds.css?v=49">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=2"></script>
 <script src="flow-report.js?v=2"></script>

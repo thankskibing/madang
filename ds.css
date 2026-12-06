@@ -222,3 +222,21 @@ body.pg-new #app .pair-card .btns2 .btn{flex:1 1 0;height:48px!important;min-hei
 .plant-bn{left:12px!important;right:12px!important;width:auto}
 /* 아이콘 색: 마을 파랑, 방명록 보라, 꾸미기 핑크 */
 #hVil svg.si{color:#3182F6}#hGb svg.si{color:#A234C7}#hDeco svg.si{color:#F5679B}
+/* ===== 버튼·탭 통일(사용자 요청 2026-12-06) =====
+   버튼 색 2가지: 주(초록 바탕·흰 글자) / 보조(연한 초록 바탕·초록 글자)
+   버튼 크기 2가지: 큰(52px, 17px) / 작은(40px, 15px). 글자만 있는 링크형(btn-t, zb.t)은 버튼이 아니라 글자 링크로 둠
+   탭 1가지: 회색 바탕 안에 흰 칸이 움직이는 세그먼트 */
+html body .btn:not(.btn-t),html body .zb:not(.t),html body .dc-buy,html body .gh-again,html body .fbtn,html body .abtn,html body .sbtn{height:52px!important;min-height:52px!important;border-radius:14px!important;font-size:17px!important;font-weight:600!important;border:0!important;box-shadow:none!important;padding:0 20px}
+html body .btn-p,html body .zb.p,html body .dc-buy,html body .gh-again{background:var(--green)!important;color:#fff!important}
+html body .btn-s,html body .btn:not(.btn-p):not(.btn-t),html body .zb.s,html body .zb.n,html body .fbtn,html body .abtn,html body .sbtn,html body #app .pair-card .btns2 .btn,html body #app #pdMake,html body #app #pdJoin{background:var(--green50,#F0FAF6)!important;color:var(--green-text,#028A54)!important}
+html body .btn:disabled,html body .zb.p:disabled{background:var(--grey200)!important;color:var(--grey500)!important}
+/* 작은 버튼: 줄 안에 같이 놓이는 것들 */
+html body .btn.sm,html body .zb.sm,html body .evnow .btn,html body .qin .btn,html body .zqadd .zb,html body .plant-bn button,html body .my-prof .mp-ed,html body .dx-act .btn{height:40px!important;min-height:40px!important;border-radius:10px!important;font-size:15px!important;padding:0 14px!important}
+html body .plant-bn button{background:var(--green50,#F0FAF6)!important;color:var(--green-text,#028A54)!important}
+/* 탭 */
+html body .seg,html body .seg2,html body .mtabs,html body .btabs,html body .dc-tabs,html body .dc-seg,html body .mindseg{display:flex!important;gap:4px;padding:4px!important;border-radius:12px!important;background:var(--grey100,#F2F4F6)!important;border:0!important;overflow-x:auto;scrollbar-width:none}
+html body .seg::-webkit-scrollbar,html body .dc-tabs::-webkit-scrollbar{display:none}
+html body .seg>button,html body .seg2>button,html body .mtabs>button,html body .btabs>button,html body .dc-tabs>button,html body .dc-seg>button{flex:1 0 auto;height:36px!important;min-height:36px;padding:0 10px!important;border-radius:9px!important;border:0!important;background:none!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important;color:var(--grey600,#6B7684)!important;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+html body .seg>button.on,html body .seg2>button.on,html body .mtabs>button.on,html body .btabs>button.on,html body .dc-tabs>button[aria-selected=true],html body .dc-seg>button[aria-selected=true]{background:#fff!important;color:var(--grey900,#191F28)!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
+html body .dc-tabs>button::after{display:none!important}
+html body .dc-tabs>button{font-size:14px!important;padding:0 6px!important}

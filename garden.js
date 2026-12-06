@@ -491,7 +491,7 @@ function nbPage2(id){const n=nbOf(id);if(!n)return go("");const wk="nb"+id+today
     hostTalk:()=>SC.say({who:n.name,key:"host",text:"놀러 와 줘서 고마워요. 천천히 둘러보고 가요.",ch:(wd()?[]:[{t:"꽃에 물 줄게요",fn:waterTalk}]).concat([{t:sent()?"방명록 고칠게요":"방명록 남길게요",fn:mailTalk},{t:"잘 있어요",q:1}])}),
     visitors:()=>{const v=(GS().g.sent||{})[id];return v?[{id:"me",from:"내가 남긴 방명록",msg:v.msg,look:myLook(GS().g),x:VSLOT[0][0],y:VSLOT[0][1],read:1}]:[]},
     targets:()=>{const t=PLOTS.map(p=>({key:"nbp",place:"꽃밭",x:p.x,y:p.y+.004,ring:p.y,r:.03,hit:.035,get off(){return wd()},
-        q:()=>wd()?`오늘은 이미 <em class="b">물</em>을 줬어요. 내일 또 줄 수 있어요.`:`${n.name}님의 <em class="g">꽃밭</em>이에요. 물을 줄까요?`,
+        q:()=>wd()&&!TESTALL?`오늘은 이미 <em class="b">물</em>을 줬어요. 내일 또 줄 수 있어요.`:`${n.name}님의 <em class="g">꽃밭</em>이에요. 물을 줄까요?`,
         ch:()=>wd()?[]:[{t:"물 주기",fn:waterTalk}]}));
       t.push({key:"mail",place:"우편함",x:MAIL.x,y:MAIL.y+.02,r:.06,hit:.04,ax:MAIL.x+.02,ay:MAIL.y+.02,
         q:()=>sent()?`남긴 <em class="b">방명록</em>을 고칠까요?`:`이웃에게 <em class="b">방명록</em>을 남길까요?`,ch:()=>[{t:sent()?"방명록 고치기":"방명록 남기기",fn:mailTalk}]});return t}})}
@@ -673,7 +673,7 @@ function missionSheet(){const {g}=GS(),m=missions(),c=claims(g),done=m.filter(x=
 function dexSheet(){const {g}=GS(),b=bagOf(g),kinds=FLOWERS.filter(([k])=>b[k]).length;
   const d=sheet(`<h2 class="h2">꽃 도감</h2><p class="cap">오늘 미션과 테스트로 받은 꽃을 모아요.</p>
   <div class="dx-sum"><b>모은 꽃</b><span>${kinds}종 · ${bagN(g)}송이</span></div>
-<p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div><div class="dx-act sh-foot"><button class="btn btn-s" onclick="GD.water()" ${(g.water||{})["me"+todayKey()]?"disabled":""}>${(g.water||{})["me"+todayKey()]?"오늘 물을 줬어요":"꽃밭에 물 주기"}</button></div>`,"꽃 도감");
+<p class="cap dx-h">모은 꽃을 누른 뒤 마당에서 심을 자리를 골라요.</p><div class="dx-grid">${FLOWERS.map(([k,n])=>b[k]?`<button class="dx" onclick="GD.plant('${k}')" aria-label="${n} 심기">${fThumb(k)}<em>x${b[k]}</em><span>${n}</span></button>`:`<div class="dx off">${fThumb(k)}<span>${n}</span></div>`).join("")}</div><div class="dx-act sh-foot"><button class="btn btn-s" onclick="GD.water()">꽃밭에 물 주기</button></div>`,"꽃 도감");
   paintThumbs(d)}
 /* ---------- 마을: 병원별 · 지역별 마을 목록 → 마을 안 이웃 → 이웃 마당 ---------- */
 const ALLNB=()=>NB.concat(NBX);
@@ -703,7 +703,9 @@ window.ART.ready.then(()=>route(),()=>route());
 /* 꾸미기 한 화면(사용자 요청 2026-12-06): 위 캐릭터 미리보기 + 왼쪽 갈래(캐릭터·마당),
    아래 작은 탭과 아이템 칸. 모양 아이템은 모은 꽃으로 사고, 색은 무료. 처음 두 개는 무료. */
 const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"]]]];
-const dCost=(k,i)=>/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
+/* 테스트 기간(사용자 요청 2026-12-06): 꾸미기 항목은 모두 무료. 꽃 값으로 되돌리려면 TESTALL을 0으로 */
+const TESTALL=1;
+const dCost=(k,i)=>TESTALL||/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
 let DS=null;
 function lookThumb(cc,L,band,pd){const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
   const D=t.getImageData(0,0,T.width,T.height).data,A=(x,y)=>D[(y*T.width+x)*4+3]>24;let y0=-1,y1=0;for(let y=0;y<T.height;y++)for(let x=0;x<T.width;x+=2)if(A(x,y)){if(y0<0)y0=y;y1=y;break}
