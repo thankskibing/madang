@@ -244,11 +244,9 @@ function scene(cv,o){
       c.save();c.translate(Math.round(x),Math.round(y));if(p.face===1)c.scale(-1,1);c.translate(-cell.ox*s,-cell.oy*s);
       /* 다리: 발끝 줄에서 가장 넓은 빈틈으로 앞다리 묶음 · 뒷다리 묶음을 나누고, 묶음마다 통째로 서로 반대로 흔든다 */
       if(cell._sp==null){let sp=cell.w*.5;try{const y=Math.floor(cell.h*.94),D=cell.canvas.getContext("2d").getImageData(0,y,cell.w,1).data,on=[];for(let i=0;i<cell.w;i++)if(D[i*4+3]>100)on.push(i);let best=0;for(let j=1;j<on.length;j++){const gap=on[j]-on[j-1];if(gap>best){best=gap;sp=(on[j]+on[j-1])/2}}}catch(e){}cell._sp=sp}
-      if(mv)for(const [x0,x1,sg] of [[0,cell._sp,1],[cell._sp,cell.w,-1]]){const px=(x0+x1)/2*s,py=lg*s;c.save();c.translate(px,py-hop*.4);c.rotate(sg*sw*.5);c.translate(-px,-py);
-        img(x0,lg,x1-x0,cell.h-lg);c.restore()}
-      if(mv){c.translate(0,-hop);c.translate(cell.w*s/2,cut*s);c.rotate(sw*.03);c.translate(-cell.w*s/2,-cut*s)}
-      c.save();c.beginPath();c.rect(0,0,cell.w*s,cut*s);c.rect(0,0,EX1*s,EY1*s);c.clip("evenodd");img(0,0,cell.w,cut);c.restore();
-      c.save();c.translate(EX1*s*.5,EY1*s);c.rotate(-ear);c.translate(-EX1*s*.5,-EY1*s);c.beginPath();c.rect(0,0,EX1*s,EY1*s);c.clip();img(0,0,cell.w,cut);c.restore();
+      /* 다리 · 귀를 잘라 움직이면 찢어져 보여서(사용자 요청) 한 장 그대로 통통 튀며 걷는다 */
+      if(mv){c.translate(0,-hop);c.translate(cell.w*s/2,cell.h*s);c.rotate(sw*.03);c.translate(-cell.w*s/2,-cell.h*s)}
+      img(0,0,cell.w,cell.h);
       c.restore()}}));
     /* 분수 가림(사용자 요청 2026-12-06): 분수는 배경 그림 안에 있어서, 분수 앞선(y .582)보다 뒤에 선 캐릭터·동물 위에 분수 모양만 배경을 다시 덧그린다 */
     items.push({y:FY,d:()=>{const pts=FPOLY.map(([x,y])=>P(x,y)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),w=Math.max(...xs)-x0,h=Math.max(...ys)-y0;
@@ -521,7 +519,7 @@ function nbPage2(id){const n=nbOf(id);if(!n)return go("");const wk="nb"+id+today
 
 /* ---------- 화면: 캐릭터 만들기 ---------- */
 let AFTER=null,DRAFT=null,ADIR=0;
-const ACAT=[["hair","머리"],["hairC","머리 색"],["face","표정"],["outfit","옷"],["acc","소품"]];
+const ACAT=[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]];
 function avatarPage(){const {g}=GS();if(!DRAFT)DRAFT=window.ART.normLook(g.look);
   const sw=k=>/C$/.test(k);
   app.innerHTML=`${backNav("내 캐릭터")}
@@ -531,7 +529,7 @@ function avatarPage(){const {g}=GS();if(!DRAFT)DRAFT=window.ART.normLook(g.look)
   <div class="btns2 stick"><button class="btn btn-p" id="aSave">${AFTER?"저장하고 방명록 쓰기":"저장하기"}</button></div>`;
   const draw=()=>{const cv=$("#avc"),x=cv.getContext("2d");x.clearRect(0,0,320,320);drawGirl(x,160,300,270,DRAFT,ADIR,0);
     document.querySelectorAll(".aopts:not(.sw) button").forEach(b=>{const k=b.dataset.a,i=+b.dataset.i;const L={...DRAFT,[k]:i};const cc=b.querySelector("canvas").getContext("2d");cc.clearRect(0,0,112,112);
-      window.ART.partThumb(b.querySelector("canvas"),k,L)});
+      if(k==="outfit")drawGirl(cc,56,108,100,L,0,0);else drawGirl(cc,56,214,200,L,0,0)});
     document.querySelectorAll(".aopts button").forEach(b=>b.classList.toggle("on",DRAFT[b.dataset.a]===+b.dataset.i))};
   draw();
   document.querySelectorAll(".aopts button").forEach(b=>b.onclick=()=>{DRAFT[b.dataset.a]=+b.dataset.i;draw()});
@@ -749,13 +747,13 @@ Promise.allSettled([window.ART.ready,loadAll()]).then(()=>document.querySelector
 
 /* 꾸미기 한 화면(사용자 요청 2026-12-06): 위 캐릭터 미리보기 + 왼쪽 갈래(캐릭터·마당),
    아래 작은 탭과 아이템 칸. 모양 아이템은 모은 꽃으로 사고, 색은 무료. 처음 두 개는 무료. */
-const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["face","표정"],["outfit","옷"],["acc","소품"]]],["house","마당","home",[["house","집 모양"],["pet","동물"]]]];
+const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"],["pet","동물"]]]];
 const PETN=["진돗개","말티즈","포메라니안","갈색 푸들","비숑","코기","시바","치즈냥이","러시안블루","흰 고양이","토끼","햄스터"],PETMAX=2;
 /* 테스트 기간(사용자 요청 2026-12-06): 꾸미기 항목은 모두 무료. 꽃 값으로 되돌리려면 TESTALL을 0으로 */
 const TESTALL=1;
-const dCost=(k,i)=>TESTALL||/C$/.test(k)||k==="face"||i<2?0:Math.min(30,3*(i-1));
+const dCost=(k,i)=>TESTALL||/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
 let DS=null;
-function lookThumb(cc,L,band,pd){if(!window.ART.compose(L,0)){window.ART.need(L).then(()=>cc.isConnected&&lookThumb(cc,L,band,pd));return}const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
+function lookThumb(cc,L,band,pd){const T=document.createElement("canvas");T.width=260;T.height=420;const t=T.getContext("2d");drawGirl(t,130,410,400,L,0,0);
   const D=t.getImageData(0,0,T.width,T.height).data,A=(x,y)=>D[(y*T.width+x)*4+3]>24;let y0=-1,y1=0;for(let y=0;y<T.height;y++)for(let x=0;x<T.width;x+=2)if(A(x,y)){if(y0<0)y0=y;y1=y;break}
   if(y0<0)return;const ya=Math.round(y0+(y1-y0)*band[0]),yb=Math.round(y0+(y1-y0)*band[1]);let x0=T.width,x1=0;for(let y=ya;y<=yb;y++)for(let x=0;x<T.width;x++)if(A(x,y)){if(x<x0)x0=x;if(x>x1)x1=x}
   const w=x1-x0+1,h=yb-ya+1,pad=cc.width*(pd||.06),sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
@@ -785,7 +783,7 @@ function decoPage(){const {g}=GS();
   if(!isH&&!isP){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
     /* 미리보기: 지금 모습에 그 항목만 바꿔 그린 뒤, 머리·소품은 머리 부분을, 옷은 몸 부분만 잘라 칸에 꽉 차게 */
     const band=/^out/.test(k)?[.54,1]:/^acc/.test(k)?[0,.5]:[0,.78];
-    document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>window.ART.partThumb(cc,k,{...DS.look,[k]:i}))}
+    document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>lookThumb(cc,{...DS.look,[k]:i},band))}
   root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{DS.cat=+b.dataset.c;DS.tab=0;decoPage()});
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.t;decoPage()});
   root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur)return;if(isH)DS.house=i;else DS.look={...DS.look,[k]:i};decoPage()});
