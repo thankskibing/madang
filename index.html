@@ -3765,7 +3765,7 @@ window.RUN=RUN;window.match=match;window.stopAll=stopAll;window.GORDER=GAMES.map
 return {route,stop:stopAll};
 })();
 
-addEventListener("hashchange",route);route();
+addEventListener("hashchange",route);/* 첫 화면은 garden.js·flow-route.js 가 그린다: 여기서 그리면 옛 화면이 잠깐 보였다 */
 // No code-drawn content pictures (user, 2026-12-06): only Higgsfield images (tart/gart3d/dart hooks in garden.js) show; otherwise nothing. Small UI icons (WSVG weather, hearts, AI icons) stay.
 {const pic=(fs,a)=>{for(const f of fs){try{const o=f&&f(...a);if(o)return o}catch(e){}}return ""};
 art=(s,h)=>pic([window.tart,window.gart3d],[s,h]);
@@ -4253,10 +4253,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510260"></script>
-<script src="garden.js?v=1796510580"></script>
+<script src="garden.js?v=1796510610"></script>
 <script src="journey.js?v=1796510010"></script>
 <link rel="stylesheet" href="flow.css?v=6">
-<link rel="stylesheet" href="ds.css?v=43">
+<link rel="stylesheet" href="ds.css?v=46">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=2"></script>
 <script src="flow-report.js?v=2"></script>

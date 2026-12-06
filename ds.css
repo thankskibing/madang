@@ -204,3 +204,17 @@ body.pg-new.pg-my #app #pdJoin{background:#fff}
 .pair-card .btns2{display:flex;gap:8px}.pair-card .btns2 .btn{flex:1;font-size:15px}
 body.pg-new #app .pair-card .btns2{display:flex!important;flex-direction:row!important;gap:8px;margin-top:14px}
 body.pg-new #app .pair-card .btns2 .btn{flex:1 1 0;height:48px!important;min-height:48px;border-radius:12px;margin:0}
+/* 꾸미기 시트: 맨 위 캐릭터/마당 탭, 작은 미리보기, 항목 탭, 3열 칸, 완료 버튼은 시트 맨 아래 고정 */
+.dc-sheet{padding-bottom:0!important}
+.dc-sh{padding:0!important}
+.dc-sh .dc-seg{display:flex;gap:4px;background:var(--grey100,#F2F4F6);border-radius:12px;padding:4px;margin:0 0 12px}
+.dc-sh .dc-seg button{flex:1;height:36px;border-radius:9px;font-size:15px;font-weight:600;color:var(--grey600,#6B7684);background:none;border:0}
+.dc-sh .dc-seg button[aria-selected=true]{background:#fff;color:var(--grey900,#191F28);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.dc-sh .dc-stage{height:160px!important;min-height:0!important;margin:0 0 8px;background:none;display:flex;justify-content:center;align-items:center}
+.dc-sh #dcv{width:160px!important;height:160px!important}
+.dc-sh .dc-house{height:150px!important;width:100%;background-size:contain!important;background-position:center!important}
+.dc-sh .dc-tabs{padding:0;margin:0 0 4px}
+.dc-sh .dc-grid,.dc-sh .dc-grid.hs{padding:8px 0 0!important}
+.dc-sh .dc-foot{position:sticky!important;bottom:0;left:auto;right:auto;margin:12px -20px 0;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));background:#fff;width:auto;max-width:none;transform:none}
+.dc.dc-sh{margin:0!important}
+.dc-sh .dc-house{background-size:62% auto!important;background-position:center 4%!important;background-color:var(--grey50,#F9FAFB)!important;border-radius:16px}
