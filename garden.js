@@ -94,7 +94,7 @@ const ASP=1536/2720,WY0=.33,WY1=.785;  // 걸을 수 있는 세로 범위: 집 �
    길이 만나는 가운데 쪽에서 시작해 바깥으로 놓고, 멀수록(위로 갈수록) 작고 촘촘하게(PSC). 좌우·위아래는 거울 대칭 */
 const PSC=y=>1+(y-.6)*.8;
 const PLOTS=(()=>{const out=[];for(const [y0,dir] of [[.478,-1],[.652,1]]){let y=y0;for(let r=0;r<4;r++){const sc=PSC(y);
-  for(let c=0;c<4;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */const x=.43-(.075+c*.062)*sc;out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.036*sc}}return out})();
+  for(let c=0;c<4;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */const x=.43-(.068+c*.05)*sc;/* 더 촘촘하게(사용자 요청 2026-12-06): 칸 간격 .062→.05, 줄 간격 .036→.029 */out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.029*sc}}return out})();
 const DOOR={x:.5,y:.33},MAIL={x:.62,y:.335},HOST={x:.38,y:.345},START={x:.5,y:.7};
 const DECO={bird:{x:.80,y:.66,col:1,h:.085,name:"새집"},tea:{x:.30,y:.80,col:2,h:.06,name:"찻상 그루터기"}};
 const VSLOT=[[.3,.57],[.7,.57],[.12,.57],[.88,.57],[.47,.7],[.53,.76]];
