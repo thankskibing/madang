@@ -628,7 +628,7 @@ function visitorSheet(v,n){const name=n?n.name:String(v.from||"이웃").replace(
   d.querySelector("#vX").onclick=()=>closeSheet()}
 function yardSheet(){const {g}=GS();const cur=myYard(g);const lab=t=>`<p class="cap" style="margin:16px 0 6px;font-weight:600">${t}</p>`,row=(k,list,cur)=>`<div class="chips" style="margin-top:0">${list.map((n,i)=>`<button class="fchip ${cur===i?"on":""}" data-k="${k}" data-v="${i}">${n}</button>`).join("")}</div>`;
   const d=sheet(`<h2 class="h2">마당 꾸미기</h2><p class="cap">집을 고르고 「다 꾸몄어요」를 누르면 마당이 바뀌어요. 이웃이 놀러 오면 이 모습으로 보여요.</p>
-  ${lab("집 모양")}<div class="hgrid">${HOUSES.map((n,i)=>`<button class="${cur.house===i?"on":""}" data-h="${i}" aria-pressed="${cur.house===i}"><i style="background-image:url(${hImg(i)})"></i><span>${n}</span></button>`).join("")}</div>
+  ${lab("집 모양")}<div class="hgrid">${HOUSES.map((n,i)=>`<button class="${cur.house===i?"on":""}" data-h="${i}" aria-pressed="${cur.house===i}"><i style="background-image:url(${hThumb(i)})"></i><span>${n}</span></button>`).join("")}</div>
 
   <div class="btns2"><button class="btn btn-p" id="yOk">다 꾸몄어요</button></div>`,"마당 꾸미기");yardSheetRest(d,cur);
   }
@@ -652,6 +652,8 @@ function yardSheetRest(d,cur){
   let hp=cur.house;d.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{hp=+b.dataset.h;d.querySelectorAll("[data-h]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)})});
   d.querySelector("#yOk").onclick=()=>{if(hp!==cur.house){const {s,g}=GS();g.yard={...myYard(g),house:hp};gSave(s)}closeSheet();toast("마당을 꾸몄어요")}}
 const hImg=i=>`assets/yard4_${String(HOUSE_IDS[i]|0).padStart(2,"0")}.jpg`;
+/* 고르기 칸은 마당 캡처 대신 배경 없는 집 그림만(사용자 요청 2026-12-06) */
+const hThumb=i=>`assets/house/house_${String(HOUSE_IDS[i]|0).padStart(2,"0")}.webp`;
 /* ---------- 배우자와 함께 키우기: gardens/<마당 id> 문서 하나를 두 사람이 같이 읽고 씀(꽃밭 · 물 준 날 · 서로의 캐릭터) ---------- */
 let PDB=null,PUID=null,PUSER=null,PREADY=null,SNAP=null,PUNSUB=null,PSUBID=null,PCH=Promise.resolve();const MNAME={};
 function pairInit(){if(PREADY)return PREADY;PREADY=(async()=>{try{if(!window.claude||!window.claude.use)return false;const db=await window.claude.use("db");const u=await window.claude.use("user");if(!db||!u)return false;const id=await u.id();if(!id)return false;PDB=db;PUSER=u;PUID=id;return true}catch(e){return false}})();return PREADY}
@@ -772,7 +774,7 @@ function decoPage(){const {g}=GS();
   </div>
   <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:""}
   <div class="dc-grid ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hThumb(i)})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   /* 꾸미기는 하단 시트(사용자 요청 2026-12-06). 고를 때마다 다시 그릴 땐 열린 시트 안만 바꿔서 시트가 다시 올라오지 않게 */

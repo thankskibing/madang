@@ -615,3 +615,6 @@ html body #app>.nav:has(~.prog){border-bottom-color:transparent!important}html b
 html body .dg-top>.dlv>i{margin-right:-7px!important}/* 여정 칩: 바 오른쪽 여백 = 위아래 여백 9 */
 html body .mymenu button svg.si{width:18px!important;height:18px!important;color:#191F28!important;flex:0 0 18px}/* 다른 줄 이동 아이콘(여정 linkrow)과 같게 */
 html body #hDeco svg.si{color:#A234C7!important}html body #hGb svg.si{color:#3182F6!important}html body #hVil svg.si{color:#8B95A1!important}/* 꾸미기 보라, 방명록 파랑, 마을 회색 */
+
+/* 집 고르기 칸: 배경 없는 집 그림을 칸 안에 통째로 */
+html body .dc-grid.hs i,html body .hgrid button i{background-size:contain!important;background-position:50% 50%!important;background-repeat:no-repeat!important}
