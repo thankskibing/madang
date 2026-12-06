@@ -1547,7 +1547,7 @@ function result(id,raw){
   body+=`<div class="card"><h3 class="h3">다른 결과도 구경해 보세요</h3><div class="others">${keys(t).map(k=>`<button class="${k===key?"me":""}" onclick="go('r-${id}-${k.toLowerCase()}')"><span class="tf-s">${TF.thumb(TF.of(id,keys(t).indexOf(k)))}</span><span>${R(t,k).name}</span></button>`).join("")}</div></div>`;
   body+=`<div class="sec-h"><h2 class="h2">다른 테스트</h2></div><div class="hscroll">${ORDER.filter(x=>x!==id).map(x=>tcard(x,1)).join("")}</div>`;
   app.innerHTML=`
-  <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('')">${IC.back}</button><span class="t">${t.title}</span></header>
+  <header class="nav"><button class="icon-btn" aria-label="뒤로" onclick="goBack('')">${IC.back}</button><span class="t">${t.title}</span>${mine?`<button class="icon-btn nav-share" aria-label="결과 공유하기" onclick="shareSheet('result')">${sol("share",24)}</button>`:""}</header>
   ${mine?"":`<div class="notice">친구가 보낸 결과예요. 나는 어떤 유형인지 확인해 보세요.</div>`}
   <section class="card r-top">
     <p class="cap">${mine?t.lead:"친구의 결과는"}</p>
@@ -1560,7 +1560,7 @@ function result(id,raw){
   </section>
   ${body}
   ${note(t)}
-  <div class="bar"><div class="in">${mine?`<button class="btn btn-s" onclick="retry('${id}')">다시 하기</button><button class="btn btn-p" onclick="shareSheet('result')">결과 공유하기</button>`:`<button class="btn btn-p" onclick="go('t-${id}')">나도 테스트하기</button>`}</div></div>`;TF.paint(app);
+  <div class="bar"><div class="in">${mine?`<button class="btn btn-s" onclick="retry('${id}')">다시 하기</button><button class="btn btn-p" onclick="go('')">나가기</button>`:`<button class="btn btn-p" onclick="go('t-${id}')">나도 테스트하기</button>`}</div></div>`;TF.paint(app);
   scrollTo(0,0);
 }
 
@@ -4252,10 +4252,10 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510270"></script>
-<script src="garden.js?v=1796510840"></script>
+<script src="garden.js?v=1796510850"></script>
 <script src="journey.js?v=1796510010"></script>
 <link rel="stylesheet" href="flow.css?v=6">
-<link rel="stylesheet" href="ds.css?v=67">
+<link rel="stylesheet" href="ds.css?v=70">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=2"></script>
 <script src="flow-report.js?v=2"></script>

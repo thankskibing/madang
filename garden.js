@@ -495,7 +495,8 @@ function nbPage2(id){const n=nbOf(id);if(!n)return go("");const wk="nb"+id+today
   SC=scene($("#isle"),{yard:()=>n.yard,talk:$("#talk"),root:$("#gfull"),clock:$("#clk"),look:()=>myLook(GS().g),weather:()=>n.w,
     plots:()=>n.plots,watered:wd,host:{look:n.look,name:n.name},hostSay:()=>"놀러 와 줘서 고마워요.",
     hostTalk:()=>SC.say({who:n.name,key:"host",text:"놀러 와 줘서 고마워요. 천천히 둘러보고 가요.",ch:(wd()?[]:[{t:"꽃에 물 줄게요",fn:waterTalk}]).concat([{t:sent()?"방명록 고칠게요":"방명록 남길게요",fn:mailTalk},{t:"잘 있어요",q:1}])}),
-    visitors:()=>{const v=(GS().g.sent||{})[id];return v?[{id:"me",from:"내가 남긴 방명록",msg:v.msg,look:myLook(GS().g),x:VSLOT[0][0],y:VSLOT[0][1],read:1}]:[]},
+    /* 내가 남긴 방명록은 캐릭터로 세우지 않는다: 이미 '나'가 서 있어 같은 캐릭터가 둘로 보이던 문제(사용자 요청). 고치기는 오른쪽 방명록 버튼 */
+    visitors:()=>[],
     targets:()=>{const t=PLOTS.map(p=>({key:"nbp",place:"꽃밭",x:p.x,y:p.y+.004,ring:p.y,r:.03,hit:.035,get off(){return wd()},
         q:()=>wd()&&!TESTALL?`오늘은 이미 <em class="b">물</em>을 줬어요. 내일 또 줄 수 있어요.`:`${n.name}님의 <em class="g">꽃밭</em>이에요. 물을 줄까요?`,
         ch:()=>wd()?[]:[{t:"물 주기",fn:waterTalk}]}));
