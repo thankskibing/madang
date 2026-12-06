@@ -600,7 +600,7 @@ html body .fx-sec:not(.fx-title+.fx-sec),html body .sec-h{padding-top:20px!impor
 html body .fx-hd>div>.fx-h+.fx-cap,html body .fx-h+.fx-desc{margin-top:4px!important}/* 섹션 설명은 서브타이틀 바로 아래 */
 html body #app>.pair-card+.mymenu{border-top:16px solid var(--grey100,#F2F4F6)!important;margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important}/* '이용' 타이틀을 지운 자리에 섹션 구분 띠 유지 */
 html body .dg-top>.dchip,html body .dg-top>.dlv{padding-left:16px!important;padding-right:16px!important}html body .dg-top>.dchip.wx .dcic{margin-left:-6px!important}html body .dg-top>.dchip:not(.wx) .dcic{margin-left:-3px!important}html body .dg-top>.dlv .dcic{margin-left:-4px!important}/* 상단 칩 3개: 눈에 보이는 좌우 여백 16 (아이콘 그림 안쪽 여백만큼 당김) */
-html body .fx-top,html body #app>.nav{border-bottom:1px solid #E5E8EB!important}/* 하단바처럼 상단바 보더 */
+html body .fx-top:has(.fx-logo),html body #app>.nav:has(.wm,.fx-logo){border-bottom:1px solid #E5E8EB!important}/* 하단바처럼 상단바 보더 */
 html body #app>.nav{margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important}/* 상단바 보더를 화면 끝까지 */
 html body #app>.pair-card+.mymenu{padding-top:12px!important;padding-bottom:12px!important}/* 줄 자체 12 + 12 = 배우자 카드와 같은 24 */
 html body .stage-line b+span,html body .verdict .tx b+span{display:block!important;margin-top:4px!important;font-size:13px!important;line-height:18px!important;letter-spacing:-0.005em!important;color:#6B7684!important;font-weight:400!important}/* 마을 '이웃 5명'과 같은 설명 스타일 */
