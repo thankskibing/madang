@@ -722,23 +722,12 @@ function bookRows(kind){const keep=[...app.childNodes],cls=document.body.classNa
     return `<button class="vl bk-row${done?" got":""}" onclick="${oc.replace(/"/g,"&quot;")}"><span class="vl-ic">${fk?fThumb(fk):""}</span><span class="tx"><b>${t}</b><span class="cap">${fk?`<em class="bk-f">${fName(fk)}</em> · `:""}${esc0(id.startsWith("g-")?BKD[id.slice(2)]:(typeof TESTS==="object"&&TESTS[id.replace(/^[tr]-/,"").split("-")[0]]||{}).sub||"")}</span></span>${sol("chev",20)}</button>`}).join("");
   return {rows,cnt}}
 let BKK="tests";
-/* 임시 여백 표시(사용자 요청 2026-12-06: 눈으로 확인 후 한 번에 지움). SPDBG=0 이거나 이 블록과 spDbg 호출을 지우면 사라짐 */
-const SPDBG=1,SPC={16:"rgba(240,68,82,.45)",12:"rgba(49,130,246,.4)",4:"rgba(255,149,0,.6)",20:"rgba(162,52,199,.35)",24:"rgba(162,52,199,.35)"};
-function spDbg(S){if(!SPDBG||!S)return;S.querySelectorAll(".spd").forEach(x=>x.remove());if(getComputedStyle(S).position==="static")S.style.position="relative";
-  const B=S.getBoundingClientRect(),put=(x0,y0,x1,y1,lab,vert)=>{const w=x1-x0,h=y1-y0;if(w<1||h<1)return;const v=Math.round(vert?h:w),e=document.createElement("i");e.className="spd";e.style.cssText=`position:absolute;left:${x0-B.left}px;top:${y0-B.top+S.scrollTop}px;width:${w}px;height:${h}px;background:${SPC[lab]||"rgba(0,0,0,.25)"};pointer-events:none;z-index:9;font:600 9px/1 sans-serif;color:#191F28;display:flex;align-items:center;justify-content:center;font-style:normal`;e.textContent=Math.min(w,h)>=8?v:"";S.appendChild(e)};
-  const R=e=>e.getBoundingClientRect(),h2=S.querySelector(".h2"),seg=S.querySelector(".vl-seg"),list=S.querySelector(".bk-list");if(!h2||!seg||!list)return;
-  const rows=[...list.children],L=R(rows[0]||list);
-  put(B.left,B.top,B.right,R(h2).top,24,1);put(B.left,R(h2).top,L.left,B.bottom+S.scrollHeight,20,0);put(L.right,R(h2).top,B.right,B.bottom+S.scrollHeight,20,0);
-  put(L.left,R(h2).bottom,L.right,R(seg).top,16,1);put(L.left,R(seg).bottom,L.right,R(list).top,16,1);
-  rows.forEach((row,i)=>{const r=R(row),ic=row.querySelector(".vl-ic"),tx=row.querySelector(".tx"),b=tx&&tx.querySelector("b"),cap=tx&&tx.querySelector(".cap"),ch=row.lastElementChild;if(!ic||!tx)return;const ri=R(ic),rt=R(tx),rc=R(ch);
-    put(r.left,r.top,r.right,Math.min(ri.top,rt.top),12,1);put(r.left,Math.max(ri.bottom,rt.bottom),r.right,r.bottom,12,1);put(r.left,r.top,ri.left,r.bottom,12,0);put(rc.right,r.top,r.right,r.bottom,12,0);
-    put(ri.right,r.top,rt.left,r.bottom,12,0);put(rt.right,r.top,rc.left,r.bottom,12,0);if(b&&cap)put(rt.left,R(b).bottom,rt.right,R(cap).top,4,1);
-    const nx=rows[i+1];if(nx)put(r.left,r.bottom,r.right,R(nx).top,4,1)})}
+
 /* 활동 시트 한 줄 설명. 놀이 소개 문구(sub)에는 바뀌기 전 꽃 이름이 들어 있어 따로 둔다 */
 const BKD={catch:"떨어지는 꽃을 바구니로 받아요",water:"타이밍을 맞춰 물을 주고 씨앗을 키워요",three:"같은 꽃을 세 개씩 줄 세워 모아요",stack:"움직이는 화단을 딱 맞춰 높이 쌓아요",simon:"반짝인 순서대로 꽃을 눌러요",drop:"씨앗을 떨어뜨려 합치며 크게 키워요",match:"뒤집힌 꽃 카드의 짝을 찾아요",bugs:"화분에 올라온 벌레를 톡톡 쫓아요",sudoku:"식물을 겹치지 않게 줄 세워요"},esc0=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function bookSheet(kind){BKK=kind||BKK;
   const d=sheet(`<h2 class="h2">활동</h2><p class="cap bk-cnt"></p><div class="seg vl-seg" role="tablist">${[["tests","테스트"],["games","놀이"]].map(([k,n])=>`<button role="tab" data-k="${k}" class="${BKK===k?"on":""}" aria-selected="${BKK===k}">${n}</button>`).join("")}</div><div class="vl-list bk-list"></div>`,"활동");
-  const list=d.querySelector(".bk-list"),show=()=>{const r=bookRows(BKK);list.innerHTML=r.rows;d.querySelector(".bk-cnt").textContent=r.cnt?`모은 스티커 ${r.cnt}. 하나씩 해 보면 꽃을 한 송이씩 받아요.`:"";paintThumbs(list);requestAnimationFrame(()=>spDbg(d.querySelector(".sheet")));
+  const list=d.querySelector(".bk-list"),show=()=>{const r=bookRows(BKK);list.innerHTML=r.rows;d.querySelector(".bk-cnt").textContent=r.cnt?`모은 스티커 ${r.cnt}. 하나씩 해 보면 꽃을 한 송이씩 받아요.`:"";paintThumbs(list);
     d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===BKK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)})};
   d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{BKK=t.dataset.k;show()});show();
   d.addEventListener("click",e=>{if(e.target.closest(".bk-row")){BKFROM=BKK;closeSheet()}},true)}
@@ -846,3 +835,26 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementB
 })();
 /* 상단 madang 로고를 누르면 마당으로(사용자 요청 2026-12-06). 첫 진입 로고 화면은 제외 */
 document.addEventListener("click",e=>{const l=e.target.closest(".fx-logo,.nav .wm");if(l&&!l.closest(".gload"))go("")});
+
+/* 임시 여백 표시: 모든 화면·시트(사용자 요청 2026-12-06, 확인 후 한 번에 지움). 이 블록만 지우면 사라짐.
+   안쪽 여백(padding)과 형제 요소 사이 간격을 값별 색으로 칠하고 숫자를 적는다. 4 주황 · 8 노랑 · 12 파랑 · 16 빨강 · 20 보라 · 24 진보라 · 그 밖 회색 */
+(()=>{const C={4:"rgba(255,149,0,.55)",8:"rgba(255,214,0,.55)",12:"rgba(49,130,246,.4)",16:"rgba(240,68,82,.42)",20:"rgba(162,52,199,.35)",24:"rgba(98,0,170,.35)"};
+  const ov=document.createElement("div");ov.id="spov";ov.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:99999";document.body.appendChild(ov);
+  let q=0;const draw=()=>{q=0;ov.textContent="";const W=innerWidth,H=innerHeight,f=document.createDocumentFragment();
+    const put=(x0,y0,x1,y1,v)=>{const w=x1-x0,h=y1-y0;if(w<1||h<1||y1<0||y0>H||x1<0||x0>W)return;v=Math.round(v);if(!v)return;const e=document.createElement("i");
+      e.style.cssText=`position:absolute;left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;background:${C[v]||"rgba(110,118,132,.45)"};font:600 9px/1 sans-serif;color:#191F28;display:flex;align-items:center;justify-content:center;font-style:normal;overflow:hidden`;
+      if(Math.min(w,h)>=7)e.textContent=v;f.appendChild(e)};
+    const dim=document.querySelector(".dim .sheet"),roots=dim?[dim]:[...document.querySelectorAll("#app,.tabbar,.bar")];/* 시트가 열려 있으면 시트만 */const seen=new Set();
+    roots.forEach(rt=>[rt,...rt.querySelectorAll("*")].forEach(el=>{if(seen.has(el))return;seen.add(el);if(el.closest("svg,canvas")||el.tagName==="CANVAS"||el.tagName==="svg")return;
+      const cs=getComputedStyle(el);if(cs.display==="inline"||cs.display==="none"||!el.offsetHeight)return;const r=el.getBoundingClientRect();if(r.bottom<0||r.top>H)return;
+      const pt=parseFloat(cs.paddingTop),pb=parseFloat(cs.paddingBottom),pl=parseFloat(cs.paddingLeft),pr=parseFloat(cs.paddingRight),bt=parseFloat(cs.borderTopWidth),bl=parseFloat(cs.borderLeftWidth),br=parseFloat(cs.borderRightWidth),bb=parseFloat(cs.borderBottomWidth);
+      if(pt>=1)put(r.left+bl,r.top+bt,r.right-br,r.top+bt+pt,pt);if(pb>=1)put(r.left+bl,r.bottom-bb-pb,r.right-br,r.bottom-bb,pb);
+      if(pl>=1)put(r.left+bl,r.top+bt+pt,r.left+bl+pl,r.bottom-bb-pb,pl);if(pr>=1)put(r.right-br-pr,r.top+bt+pt,r.right-br,r.bottom-bb-pb,pr);
+      const kids=[...el.children].filter(k=>{if(!k.offsetHeight||k.tagName==="I"&&k.parentElement===ov)return false;const d=getComputedStyle(k);return d.position!=="absolute"&&d.position!=="fixed"&&d.display!=="none"});
+      for(let i=1;i<kids.length;i++){const a=kids[i-1].getBoundingClientRect(),b=kids[i].getBoundingClientRect();
+        if(b.top>=a.bottom-.5){const x0=Math.max(a.left,b.left),x1=Math.min(a.right,b.right);put(x1>x0?x0:Math.min(a.left,b.left),a.bottom,x1>x0?x1:Math.max(a.right,b.right),b.top,b.top-a.bottom)}
+        else if(b.left>=a.right-.5){const y0=Math.max(a.top,b.top),y1=Math.min(a.bottom,b.bottom);if(y1>y0&&b.left-a.right<=40)put(a.right,y0,b.left,y1,b.left-a.right)}/* 양끝 정렬로 생긴 빈 공간(40 넘음)은 여백이 아니라 뺌 */}}));
+    ov.appendChild(f)};
+  const later=()=>{if(!q)q=requestAnimationFrame(()=>setTimeout(draw,60))};
+  new MutationObserver(m=>{if(m.every(x=>x.target===ov||ov.contains(x.target)))return;later()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});
+  addEventListener("scroll",later,true);addEventListener("resize",later);addEventListener("animationend",later,true);addEventListener("transitionend",later,true);setTimeout(draw,800)})();
