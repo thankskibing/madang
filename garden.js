@@ -199,7 +199,7 @@ function scene(cv,o){
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),pl=1+Math.sin(now/260)*.12;c.save();c.strokeStyle="#03B26C";c.fillStyle="rgba(3,178,108,.18)";c.lineWidth=2.5*dpr;c.beginPath();c.ellipse(px,py+K*.004,DW*.03*pl,K*.01*pl,0,0,Math.PI*2);c.fill();c.stroke();c.restore()}});
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),w=DW*.05,h=K*.024;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
@@ -428,7 +428,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
   const pct=dayPct();
   const ms=missions(),mdone=ms.filter(x=>x.done).length,kinds=FLOWERS.filter(([k])=>bagOf(g)[k]).length;
   /* 상단: 당근이네처럼 오른쪽 위에 재화 칩 줄(꽃 송이 · 꽃 종류) + 레벨형 칩(오늘 미션 %) */
-  fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top"><button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b style="clip-path:inset(0 0 0 ${pct}%)">${pct}%</b><em aria-hidden="true" style="clip-path:inset(0 ${100-pct}% 0 0)">${pct}%</em></i></button></div>
+  fullShell(`${PLANTK?`<div class="plant-bn" id="plantBn" role="status"><span>${fName(PLANTK)}${(fName(PLANTK).charCodeAt(fName(PLANTK).length-1)-44032)%28?"을":"를"} 심을 빈자리를 눌러 주세요</span><button onclick="GD.plantX()">취소</button></div>`:""}<div class="dg-top"><button class="dchip" onclick="GD.dex()" aria-label="모은 꽃 ${bagN(g)}송이"><span class="dcic f">${si("flower")}</span><b>${bagN(g).toLocaleString()}</b></button><button class="dlv" onclick="GD.mission()" aria-label="오늘 미션 ${pct}% 완료"><span class="dcic j">${si("flag")}</span><i style="--p:${pct}%"><b class="${pct>=60?"w":""}">${pct}%</b></i></button></div>
   <!-- 위: 아래에서 올라오는 시트 / 아래: 전체 페이지 (사용자 요청 2026-12-06) -->
   <div class="yd-tr">
     <button class="yd-ib" id="hW" onclick="GD.weather()" data-t="날씨" aria-label="마음 날씨">${si("sun")}</button>
@@ -551,7 +551,7 @@ function journeyPatch(){const h=document.querySelector("#app .hero .h1");if(h)h.
 const TABS2=[["garden","마당","home"],["today","여정","flag"],["result","리포트","chart"],["my","마이","me"]];
 /* 하단 탭은 어느 화면에서나 늘 떠 있다(사용자 요청 2026-12-06). 탭이 없는 화면은 마지막 탭을 켜 둔다 */
 let TBLAST="garden";
-tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
+tabbar=function(cur){if(cur==="village"||cur==="tests")cur="garden";document.body.classList.toggle("pg-my",location.hash==="#my");cur=cur||TBLAST;TBLAST=cur;let t=document.getElementById("tabbar");if(!t){t=document.createElement("nav");t.id="tabbar";t.className="tabbar";document.body.appendChild(t)}
   t.style.display="";requestAnimationFrame(()=>document.documentElement.style.setProperty("--tbh",t.offsetHeight+"px"));
   t.innerHTML=`<div class="tb-in">${TABS2.map(([k,n,ic])=>`<button class="${cur===k?"on":""}" onclick="go('${k==="garden"?"":k}')" aria-label="${n}">${si(ic)}<span>${n}</span></button>`).join("")}</div>`};
 head=function(){return `<header class="nav"><div class="brand"><span class="wm">${BR.cap?"Madang":"madang"}</span></div></header>`};
@@ -725,7 +725,7 @@ function decoPage(){const {g}=GS();
 {const _mp=myPage2;myPage2=function(){_mp();
   /* 내 프로필을 맨 위에 크게: 캐릭터 · 별명(여기서 바꾼다) · 시술 단계 · 나이 · 병원 */
   {const nk=app.querySelector("#nk"),nc=nk&&nk.closest(".card");if(nc){const h=nc.previousElementSibling;if(h&&/별명/.test(h.textContent))h.remove();nc.remove()}
-   const hb=app.querySelector(".hero .body");hb&&hb.remove();
+   const hb=app.querySelector(".hero .body");if(hb)hb.textContent="내 정보와 함께 키우는 사람을 관리해요";
    const {g}=GS(),pc=document.createElement("div");pc.className="card my-prof";
    pc.innerHTML=`<canvas width="240" height="240" aria-label="내 캐릭터"></canvas><div class="mp-tx"><div class="mp-nmrow"><p class="mp-nm"></p><button class="mp-pen" aria-label="별명 바꾸기">${sol("pen",16)}</button></div><p class="cap">${ME.cycle} · ${ME.age}세</p><p class="cap">${ME.hosp} · 이식 ${ME.day}일째</p></div>`;
    pc.querySelector(".mp-nm").textContent=myNick();
