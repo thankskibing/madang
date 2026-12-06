@@ -842,10 +842,10 @@ document.addEventListener("click",e=>{const l=e.target.closest(".fx-logo,.nav .w
    shortcut: CSS 원본 값은 그대로 두고 화면에서만 맞춤, 디자인 토큰을 CSS에 넣을 때 이 블록을 지우고 원본 값을 고칠 것 */
 (()=>{const ST=[4,12,16,20,24],near=v=>{/* 음수 바깥 여백은 글자 위치를 눈으로 맞춘 값이라 그대로 */if(v<0)return null;const a=Math.abs(v);if(a<1||a>26)return null;let b=ST[0];for(const t of ST)if(Math.abs(t-a)<=Math.abs(b-a))b=t;return b===Math.round(a)?null:Math.sign(v)*b};
   const P=["padding-top","padding-right","padding-bottom","padding-left","margin-top","margin-bottom","row-gap","column-gap"];
-  const fix=()=>{q=0;document.querySelectorAll("#app,#app *,.dim .sheet,.dim .sheet *,.tabbar,.tabbar *,.bar,.bar *").forEach(el=>{if(el.closest("svg,canvas,.pg,.gload")||/^(INPUT|TEXTAREA|SELECT|CANVAS|svg)$/.test(el.tagName))return;
+  const fix=()=>{q=0;/* CSS(ds.css는 body 끝)가 다 붙기 전에 맞추면 옛 값이 인라인으로 굳는다 */if(document.readyState!=="complete")return;document.querySelectorAll("#app,#app *,.dim .sheet,.dim .sheet *,.tabbar,.tabbar *,.bar,.bar *").forEach(el=>{if(el.closest("svg,canvas,.pg,.gload")||/^(INPUT|TEXTAREA|SELECT|CANVAS|svg)$/.test(el.tagName))return;
     const cs=getComputedStyle(el);if(cs.display==="none"||cs.display==="inline")return;
     for(const p of P){const raw=cs.getPropertyValue(p);if(!raw||raw==="normal"||raw.indexOf("px")<0)continue;const n=near(parseFloat(raw));if(n!=null)el.style.setProperty(p,n+"px","important")}
     /* 좌우 바깥 여백은 같은 값이면 가운데 맞춤(auto)일 수 있어 건드리지 않음 */
     const ml=parseFloat(cs.marginLeft),mr=parseFloat(cs.marginRight);if(ml!==mr){const a=near(ml),b=near(mr);if(a!=null)el.style.setProperty("margin-left",a+"px","important");if(b!=null)el.style.setProperty("margin-right",b+"px","important")}})};
-  let q=0;const later=()=>{if(!q)q=requestAnimationFrame(fix)};new MutationObserver(later).observe(document.body,{childList:true,subtree:true});later()})();
+  let q=0;const later=()=>{if(!q)q=requestAnimationFrame(fix)};new MutationObserver(later).observe(document.body,{childList:true,subtree:true});addEventListener("load",later);later()})();
 

@@ -3187,7 +3187,7 @@ function plansPage(){const P=[["free","무료","누구나",["약 기록, 마음 
   ["once","1회 구매","필요할 때 한 번",["이번 회차 종합 리포트"]],
   ["ticket","교환권","스티커 10장마다 1장",["회차 종합 리포트 1회"]]];
   app.innerHTML=`${backNav("이용 방식")}<section class="hero"><h1 class="h1">돌봄은 무료,<br>서류 풀이는 병원과 함께</h1><p class="body">돌봄 화면에는 광고를 넣지 않아요.</p></section>
-  <div class="plans" role="radiogroup" aria-label="이용 방식 고르기">${P.map(([k,n,who,f])=>{const buy=PLAN_BUY[k];return `<${buy?`button type="button" role="radio" aria-checked="false" data-k="${k}" onclick="planPick(this)"`:"div"} class="card plan ${buy?"":"info"}"><div class="yp-h"><h3 class="h3">${n}</h3>${pay(k)}</div><p class="cap" style="margin-top:4px">${who}${k==="free"?" · "+buy:""}</p><ul class="flist">${f.map(x=>`<li>${x}</li>`).join("")}</ul></${buy?"button":"div"}>`}).join("")}</div>
+  <div class="plans" role="radiogroup" aria-label="이용 방식 고르기">${P.map(([k,n,who,f])=>{const buy=PLAN_BUY[k];return `<${buy?`button type="button" role="radio" aria-checked="false" data-k="${k}" onclick="planPick(this)"`:"div"} class="card plan ${buy?"":"info"}"><div class="yp-h"><h3 class="h3">${n}</h3>${k==="free"?`<span class="bdg g" style="margin:-4px 0">${buy}</span>`:""}</div><p class="cap" style="margin-top:4px">${who}</p><ul class="flist">${f.map(x=>`<li>${x}</li>`).join("")}</ul></${buy?"button":"div"}>`}).join("")}</div>
   <div class="bar"><div class="in"><button class="btn btn-p" id="payBtn" disabled onclick="planPay()">결제하기</button></div></div>`}
 /* 환자가 직접 고르는 방식만 선택 가능. shortcut: 실제 결제 연동 없이 안내 토스트만, 결제 대행사 붙일 때 planPay 교체 */
 const PLAN_BUY={free:"지금 쓰는 중",clinic:"병원 제휴",sub:"월 구독",once:"한 번 결제",ticket:"교환권"};
@@ -4259,12 +4259,12 @@ svg.si{display:block!important;fill:currentColor}
 </style>
 <script src="sprites.js?v=1796510010"></script>
 <script src="art.js?v=1796510270"></script>
-<script src="garden.js?v=1796511292"></script>
+<script src="garden.js?v=1796511293"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=143">
+<link rel="stylesheet" href="ds.css?v=147">
 <script src="flow-core.js?v=2"></script>
-<script src="flow-journey.js?v=11"></script>
+<script src="flow-journey.js?v=12"></script>
 <script src="flow-report.js?v=14"></script>
 <script src="flow-route.js?v=1"></script>
 

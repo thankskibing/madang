@@ -44,7 +44,7 @@ function journey(){
   <div class="fx-title"><h1>오늘의 여정</h1><p>${FX.md(FX.TODAY)} · ${todaySched.length ? `오늘 ${FX.ampm(todaySched[0].time).ap} ${FX.ampm(todaySched[0].time).hm}에 진료가 있어요` : "오늘 할 일을 체크하고 몸의 변화를 남겨요"}</p></div>
   ${hday}
   <section class="fx-sec">
-    <div class="fx-hd"><h2 class="fx-h">2차 시술 단계</h2><span class="fx-sub">신선 이식 · 10월 27일 시작</span></div>
+    <div class="fx-hd"><div><h2 class="fx-h">2차 시술 단계</h2><p class="fx-cap">신선 이식 · 10월 27일 시작</p></div></div>
     <ol class="steps" style="padding:0">
       <span class="tr" style="left:${w/2}%;right:${w/2}%"></span><span class="td" style="left:${w/2}%;width:${w*(NOW-1)+w*0.8}%"></span>
       ${STEPS.map((t,i) => `<li class="${i<NOW?"done":i===NOW?"now":"fut"}"><i>${i<NOW?I.check:""}</i>${t}</li>`).join("")}
