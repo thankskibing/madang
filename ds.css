@@ -579,3 +579,4 @@ html body .dim .sheet .vl.bk-row.got+.vl.bk-row{border-top-color:transparent!imp
 /* 칠한 줄과 안 칠한 줄의 글자 시작점을 맞춤: 활동 줄은 모두 좌우 12 안쪽 여백 + 4 간격, 구분선 없음 */
 html body .dim .sheet .vl.bk-row{padding:12px!important;border-radius:16px!important;box-shadow:none!important}
 html body .dim .sheet .vl.bk-row+.vl.bk-row{margin-top:4px!important}
+html body .fx-top .fx-logo,html body .nav .wm{cursor:pointer}

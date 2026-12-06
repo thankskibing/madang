@@ -169,7 +169,11 @@ function scene(cv,o){
   /* 놀러 온 이웃(o.wander): 지금 보이는 화면 안에서만 천천히 돌아다니다 잠깐 서기를 되풀이. 화면 밖에 있으면 화면 안으로 걸어 들어옴. 말을 걸면 멈춰서 나를 본다 */
   const WAN=new Map();
   /* 한 번 움직이면 길 건너 반대쪽 텃밭까지(사용자 요청 2026-12-06). 화면에 반대쪽이 안 보이면 가까운 데로 */
-  const pickFar=(r,w)=>{for(let k=0;k<25;k++){const t=pickIn(r,null,1);if(t&&(t.x-.5)*(w.x-.5)<0&&Math.abs(t.x-w.x)>.25)return t}return pickIn(r,w,1)};
+  /* 좌우로만 걷기(사용자 요청 2026-12-06): 목표는 지금 높이(y) 그대로, 가는 길이 막히지 않은 곳만 */
+  const rowPick=(r,w,far)=>{const ok=tx=>{if(!walkable(tx,w.y))return false;for(let j=1;j<12;j++)if(!walkable(w.x+(tx-w.x)*j/12,w.y))return false;return true};
+    for(const f of far?[1,0]:[0])for(let k=0;k<40;k++){const tx=r.x0+Math.random()*(r.x1-r.x0);if(f?!((tx-.5)*(w.x-.5)<0&&Math.abs(tx-w.x)>.25):Math.abs(tx-w.x)<.08)continue;if(ok(tx))return {x:tx,y:w.y}}return null};
+  /* 한 번 움직이면 길 건너 반대쪽 텃밭까지(사용자 요청 2026-12-06). 막혀 있으면 같은 줄 안에서 */
+  const pickFar=(r,w)=>rowPick(r,w,1);
   /* 서로 통과하지 않기: 다른 사람 발밑에 GAP보다 가까워지는 걸음은 막음. 이미 붙어 있으면 멀어지는 걸음은 허용(끼어서 굳지 않게) */
   const GAP=.04;
   /* 마당 동물: 사람과 같은 곳(walkable)을 돌아다니고, 사람·동물 누구와도 통과하지 않음. 걷는 동물만(새 제외) */
@@ -191,16 +195,16 @@ function scene(cv,o){
     let vx=(w.t.x-w.x)*ASP,vy=w.t.y-w.y;const len=Math.hypot(vx,vy);if(len<.005){w.t=null;w.wait=12+Math.random()*10;/* 이웃이 덜 자주 움직이게(사용자 요청 2026-12-06: 텀을 더 길게) */w.moving=false;w.dir=0;return}
     vx/=len;vy/=len;const sp=out?.16:.07,self="v"+v.id;let ok=false;
     /* 앞이 막히면 비스듬히 비켜 가 보고, 그래도 막히면 잠깐 섰다가 다른 데로 */
-    for(const a of [0,.6,-.6,1.2,-1.2]){const ux=vx*Math.cos(a)-vy*Math.sin(a),uy=vx*Math.sin(a)+vy*Math.cos(a),nx=w.x+ux*sp*dt/ASP,ny=w.y+uy*sp*dt;
+    for(const a of [0]){const ux=vx*Math.cos(a)-vy*Math.sin(a),uy=vx*Math.sin(a)+vy*Math.cos(a),nx=w.x+ux*sp*dt/ASP,ny=w.y+uy*sp*dt;
       if(walkable(nx,ny)&&!bump(w.x,w.y,nx,ny,self)){w.x=nx;w.y=ny;w.moving=true;w.dir=faceDir(w.dir,ux,uy);ok=true;break}}
     if(!ok){w.moving=false;w.wait=.4+Math.random()*.6;if(Math.random()<.5)w.t=null}})}
   function petStep(dt){if(!DW||!IMG.pets)return;const r=vrect();
-    if(!PETS.length)(GS().pets||[5,3]).forEach((k,i)=>{const st=pickIn(r);if(st&&PET_KINDS[k])PETS.push({id:"p"+i,k,x:st.x,y:st.y,t:null,wait:Math.random()*2,face:0,moving:false})});
+    if(!PETS.length)(GS().g.pets||[5,3]).forEach((k,i)=>{const st=pickIn(r);if(st&&PET_KINDS[k])PETS.push({id:"p"+i,k,x:st.x,y:st.y,t:null,wait:Math.random()*2,face:0,moving:false})});
     PETS.forEach(p=>{if(p.wait>0){p.wait-=dt;p.moving=false;return}
-      if(!p.t||!inV(p.t.x,p.t.y,r)){p.t=pickIn(r,p);if(!p.t){p.wait=1;return}}
+      if(!p.t||!inV(p.t.x,p.t.y,r)){p.t=rowPick(r,p,0);if(!p.t){p.wait=1;return}}
       let vx=(p.t.x-p.x)*ASP,vy=p.t.y-p.y;const len=Math.hypot(vx,vy);if(len<.005){p.t=null;p.wait=1+Math.random()*3;p.moving=false;return}
       vx/=len;vy/=len;let ok=false;
-      for(const a of [0,.6,-.6,1.2,-1.2]){const ux=vx*Math.cos(a)-vy*Math.sin(a),uy=vx*Math.sin(a)+vy*Math.cos(a),nx=p.x+ux*.09*dt/ASP,ny=p.y+uy*.09*dt;
+      for(const a of [0]){const ux=vx*Math.cos(a)-vy*Math.sin(a),uy=vx*Math.sin(a)+vy*Math.cos(a),nx=p.x+ux*.09*dt/ASP,ny=p.y+uy*.09*dt;
         if(walkable(nx,ny)&&!bump(p.x,p.y,nx,ny,p.id)){p.x=nx;p.y=ny;p.moving=true;if(Math.abs(ux)>.2)p.face=ux>0?1:0;ok=true;break}}
       if(!ok){p.moving=false;p.wait=.4+Math.random()*.6;if(Math.random()<.5)p.t=null}})}
   function people(){const list=[];
@@ -718,11 +722,23 @@ function bookRows(kind){const keep=[...app.childNodes],cls=document.body.classNa
     return `<button class="vl bk-row${done?" got":""}" onclick="${oc.replace(/"/g,"&quot;")}"><span class="vl-ic">${fk?fThumb(fk):""}</span><span class="tx"><b>${t}</b><span class="cap">${fk?`<em class="bk-f">${fName(fk)}</em> · `:""}${esc0(id.startsWith("g-")?BKD[id.slice(2)]:(typeof TESTS==="object"&&TESTS[id.replace(/^[tr]-/,"").split("-")[0]]||{}).sub||"")}</span></span>${sol("chev",20)}</button>`}).join("");
   return {rows,cnt}}
 let BKK="tests";
+/* 임시 여백 표시(사용자 요청 2026-12-06: 눈으로 확인 후 한 번에 지움). SPDBG=0 이거나 이 블록과 spDbg 호출을 지우면 사라짐 */
+const SPDBG=1,SPC={16:"rgba(240,68,82,.45)",12:"rgba(49,130,246,.4)",4:"rgba(255,149,0,.6)",20:"rgba(162,52,199,.35)",24:"rgba(162,52,199,.35)"};
+function spDbg(S){if(!SPDBG||!S)return;S.querySelectorAll(".spd").forEach(x=>x.remove());if(getComputedStyle(S).position==="static")S.style.position="relative";
+  const B=S.getBoundingClientRect(),put=(x0,y0,x1,y1,lab,vert)=>{const w=x1-x0,h=y1-y0;if(w<1||h<1)return;const v=Math.round(vert?h:w),e=document.createElement("i");e.className="spd";e.style.cssText=`position:absolute;left:${x0-B.left}px;top:${y0-B.top+S.scrollTop}px;width:${w}px;height:${h}px;background:${SPC[lab]||"rgba(0,0,0,.25)"};pointer-events:none;z-index:9;font:600 9px/1 sans-serif;color:#191F28;display:flex;align-items:center;justify-content:center;font-style:normal`;e.textContent=Math.min(w,h)>=8?v:"";S.appendChild(e)};
+  const R=e=>e.getBoundingClientRect(),h2=S.querySelector(".h2"),seg=S.querySelector(".vl-seg"),list=S.querySelector(".bk-list");if(!h2||!seg||!list)return;
+  const rows=[...list.children],L=R(rows[0]||list);
+  put(B.left,B.top,B.right,R(h2).top,24,1);put(B.left,R(h2).top,L.left,B.bottom+S.scrollHeight,20,0);put(L.right,R(h2).top,B.right,B.bottom+S.scrollHeight,20,0);
+  put(L.left,R(h2).bottom,L.right,R(seg).top,16,1);put(L.left,R(seg).bottom,L.right,R(list).top,16,1);
+  rows.forEach((row,i)=>{const r=R(row),ic=row.querySelector(".vl-ic"),tx=row.querySelector(".tx"),b=tx&&tx.querySelector("b"),cap=tx&&tx.querySelector(".cap"),ch=row.lastElementChild;if(!ic||!tx)return;const ri=R(ic),rt=R(tx),rc=R(ch);
+    put(r.left,r.top,r.right,Math.min(ri.top,rt.top),12,1);put(r.left,Math.max(ri.bottom,rt.bottom),r.right,r.bottom,12,1);put(r.left,r.top,ri.left,r.bottom,12,0);put(rc.right,r.top,r.right,r.bottom,12,0);
+    put(ri.right,r.top,rt.left,r.bottom,12,0);put(rt.right,r.top,rc.left,r.bottom,12,0);if(b&&cap)put(rt.left,R(b).bottom,rt.right,R(cap).top,4,1);
+    const nx=rows[i+1];if(nx)put(r.left,r.bottom,r.right,R(nx).top,4,1)})}
 /* 활동 시트 한 줄 설명. 놀이 소개 문구(sub)에는 바뀌기 전 꽃 이름이 들어 있어 따로 둔다 */
 const BKD={catch:"떨어지는 꽃을 바구니로 받아요",water:"타이밍을 맞춰 물을 주고 씨앗을 키워요",three:"같은 꽃을 세 개씩 줄 세워 모아요",stack:"움직이는 화단을 딱 맞춰 높이 쌓아요",simon:"반짝인 순서대로 꽃을 눌러요",drop:"씨앗을 떨어뜨려 합치며 크게 키워요",match:"뒤집힌 꽃 카드의 짝을 찾아요",bugs:"화분에 올라온 벌레를 톡톡 쫓아요",sudoku:"식물을 겹치지 않게 줄 세워요"},esc0=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
 function bookSheet(kind){BKK=kind||BKK;
   const d=sheet(`<h2 class="h2">활동</h2><p class="cap bk-cnt"></p><div class="seg vl-seg" role="tablist">${[["tests","테스트"],["games","놀이"]].map(([k,n])=>`<button role="tab" data-k="${k}" class="${BKK===k?"on":""}" aria-selected="${BKK===k}">${n}</button>`).join("")}</div><div class="vl-list bk-list"></div>`,"활동");
-  const list=d.querySelector(".bk-list"),show=()=>{const r=bookRows(BKK);list.innerHTML=r.rows;d.querySelector(".bk-cnt").textContent=r.cnt?`모은 스티커 ${r.cnt}. 하나씩 해 보면 꽃을 한 송이씩 받아요.`:"";paintThumbs(list);
+  const list=d.querySelector(".bk-list"),show=()=>{const r=bookRows(BKK);list.innerHTML=r.rows;d.querySelector(".bk-cnt").textContent=r.cnt?`모은 스티커 ${r.cnt}. 하나씩 해 보면 꽃을 한 송이씩 받아요.`:"";paintThumbs(list);requestAnimationFrame(()=>spDbg(d.querySelector(".sheet")));
     d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===BKK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)})};
   d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{BKK=t.dataset.k;show()});show();
   d.addEventListener("click",e=>{if(e.target.closest(".bk-row")){BKFROM=BKK;closeSheet()}},true)}
@@ -737,7 +753,8 @@ Promise.allSettled([window.ART.ready,loadAll()]).then(()=>document.querySelector
 
 /* 꾸미기 한 화면(사용자 요청 2026-12-06): 위 캐릭터 미리보기 + 왼쪽 갈래(캐릭터·마당),
    아래 작은 탭과 아이템 칸. 모양 아이템은 모은 꽃으로 사고, 색은 무료. 처음 두 개는 무료. */
-const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"]]]];
+const DCAT=[["char","캐릭터","person",[["hair","머리"],["hairC","머리 색"],["outfit","옷"],["outC","옷 색"],["acc","소품"],["accC","소품 색"]]],["house","마당","home",[["house","집 모양"],["pet","동물"]]]];
+const PETN=["진돗개","말티즈","포메라니안","갈색 푸들","비숑","코기","시바","치즈냥이","러시안블루","흰 고양이","토끼","햄스터"],PETMAX=2;
 /* 테스트 기간(사용자 요청 2026-12-06): 꾸미기 항목은 모두 무료. 꽃 값으로 되돌리려면 TESTALL을 0으로 */
 const TESTALL=1;
 const dCost=(k,i)=>TESTALL||/C$/.test(k)||i<2?0:Math.min(30,3*(i-1));
@@ -748,38 +765,39 @@ function lookThumb(cc,L,band,pd){const T=document.createElement("canvas");T.widt
   const w=x1-x0+1,h=yb-ya+1,pad=cc.width*(pd||.06),sc=Math.min((cc.width-pad*2)/w,(cc.height-pad*2)/h),c2=cc.getContext("2d");c2.clearRect(0,0,cc.width,cc.height);
   c2.drawImage(T,x0,ya,w,h,(cc.width-w*sc)/2,(cc.height-h*sc)/2,w*sc,h*sc)}
 function decoPage(){const {g}=GS();
-  if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house}}
-  const own=g.own||{},cat=DCAT[DS.cat],[k]=cat[3][DS.tab]||cat[3][0],isH=k==="house";
-  const cur=isH?DS.house:DS.look[k],list=isH?HOUSES.map(n=>[null,n]):OPT[k];
+  if(!DS){const y=myYard(g);DS={cat:0,tab:0,look:window.ART.normLook(g.look),house:y.house,pets:[...(g.pets||[5,3])]}}
+  const own=g.own||{},cat=DCAT[DS.cat],[k]=cat[3][DS.tab]||cat[3][0],isH=k==="house",isP=k==="pet";
+  const cur=isH?DS.house:isP?-1:DS.look[k],list=isH?HOUSES.map(n=>[null,n]):isP?PETN.map(n=>[null,n]):OPT[k],on=i=>isP?DS.pets.includes(i):i===cur;
   const L0=window.ART.normLook(g.look),owned=(kk,i)=>!dCost(kk,i)||own[kk+":"+i]||(kk==="house"?myYard(g).house:L0[kk])===i;
   const need=()=>{const g0=GS().g,L0=window.ART.normLook(g0.look);let n=0;for(const [kk] of ACAT){const i=DS.look[kk];if(i!==L0[kk]&&!owned(kk,i))n+=dCost(kk,i)}if(DS.house!==myYard(g0).house&&!owned("house",DS.house))n+=dCost("house",DS.house);return n};
   const n=need();
   const html=`<h2 class="h2">꾸미기</h2><div class="dc dc-sh">
   <div class="dc-seg" role="tablist">${DCAT.map((c,i)=>`<button role="tab" aria-selected="${i===DS.cat}" data-c="${i}">${c[1]}</button>`).join("")}</div>
   <div class="dc-stage">
-    ${isH?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
+    ${isH||isP?`<div class="dc-house" style="background-image:url(${hImg(DS.house)})" role="img" aria-label="${HOUSES[DS.house]}"></div>`:`<canvas id="dcv" width="320" height="320" aria-label="캐릭터 미리보기"></canvas>`}
   </div>
-  <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>
+  <div class="dc-tabs" role="tablist">${cat[3].map(([kk,lab],i)=>`<button role="tab" aria-selected="${i===DS.tab}" data-t="${i}">${lab}</button>`).join("")}</div>${isP?`<p class="cap dc-note">마당에서 함께 지낼 동물을 ${PETMAX}마리까지 골라요</p>`:""}
   <div class="dc-grid ${isH?"hs":""}">${list.map(([v,lab],i)=>{const c=dCost(k,i),have=owned(k,i);
-    return `<button class="${i===cur?"on":""}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:`<canvas width="176" height="176"></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
+    return `<button class="${on(i)?"on":""}" data-i="${i}" aria-pressed="${on(i)}" aria-label="${lab}${have?(c?" 보유":""):` 꽃 ${c}송이`}">${isH?`<i style="background-image:url(${hImg(i)})"></i>`:`<canvas width="176" height="176"${isP?` data-pet="${i}"`:""}></canvas>`}<em>${lab}</em>${have?"":`<b class="dc-pr" aria-hidden="true">${si("flower")}${c}</b>`}</button>`}).join("")}</div>
   <div class="dc-foot"><button class="dc-buy" id="dcBuy">${n?`꽃 ${n}송이로 완료`:"완료"}</button></div>
   </div>`;
   /* 꾸미기는 하단 시트(사용자 요청 2026-12-06). 고를 때마다 다시 그릴 땐 열린 시트 안만 바꿔서 시트가 다시 올라오지 않게 */
   let root=document.querySelector(".dim .sheet.dc-sheet");
   if(root){const st=root.scrollTop;root.innerHTML=html;root.scrollTop=st}else{const d=sheet(html,"꾸미기");root=d===app?app:d.querySelector(".sheet");root.classList.add("dc-sheet")}
   paintThumbs(root);
-  if(!isH){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
+  if(isP)loadAll().then(()=>root.querySelectorAll("canvas[data-pet]").forEach(cc=>{const [r,c]=[Math.floor(cc.dataset.pet/4),cc.dataset.pet%4],cell=IMG.pets&&IMG.pets.cells[r][c];if(!cell)return;const x=cc.getContext("2d"),sc=Math.min(150/cell.w,150/cell.h);x.clearRect(0,0,176,176);x.drawImage(cell.canvas,(176-cell.w*sc)/2,(176-cell.h*sc)/2,cell.w*sc,cell.h*sc)}));
+  if(!isH&&!isP){const cv=$("#dcv"),x=cv.getContext("2d");drawGirl(x,160,300,270,DS.look,0,0);
     /* 미리보기: 지금 모습에 그 항목만 바꿔 그린 뒤, 머리·소품은 머리 부분을, 옷은 몸 부분만 잘라 칸에 꽉 차게 */
     const band=/^out/.test(k)?[.54,1]:/^acc/.test(k)?[0,.5]:[0,.78];
     document.querySelectorAll(".dc-grid canvas").forEach((cc,i)=>lookThumb(cc,{...DS.look,[k]:i},band))}
   root.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{DS.cat=+b.dataset.c;DS.tab=0;decoPage()});
   root.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{DS.tab=+b.dataset.t;decoPage()});
-  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===cur)return;if(isH)DS.house=i;else DS.look={...DS.look,[k]:i};decoPage()});
+  root.querySelectorAll(".dc-grid [data-i]").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isP){const a=DS.pets.filter(x=>x!==i);DS.pets=a.length<DS.pets.length?a:[...DS.pets,i].slice(-PETMAX);return decoPage()}if(i===cur)return;if(isH)DS.house=i;else DS.look={...DS.look,[k]:i};decoPage()});
   $("#dcBuy").onclick=()=>{const {s,g}=GS(),cost=need();
     if(cost>bagN(g))return toast(`꽃이 ${cost-bagN(g)}송이 모자라요. 오늘 할 일을 하면 꽃을 받아요.`);
     let left=cost;const b=bagOf(g);for(const kk of Object.keys(b).sort((a,c)=>b[c]-b[a])){const t=Math.min(b[kk],left);b[kk]-=t;left-=t;if(!b[kk])delete b[kk];if(!left)break}
     g.own=g.own||{};for(const [kk] of ACAT)g.own[kk+":"+DS.look[kk]]=1;g.own["house:"+DS.house]=1;
-    g.look={...DS.look};g.yard={...myYard(g),house:DS.house};gSave(s);DS=null;closeSheet();toast(cost?`꽃 ${cost}송이로 꾸몄어요`:"다 꾸몄어요");go("")};
+    g.look={...DS.look};g.yard={...myYard(g),house:DS.house};g.pets=[...DS.pets];gSave(s);DS=null;closeSheet();toast(cost?`꽃 ${cost}송이로 꾸몄어요`:"다 꾸몄어요");go("")};
 }
 
 /* 배우자 초대는 마이에서(사용자 요청 2026-12-06) */
@@ -826,3 +844,5 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementB
     sec.appendChild(bot)};
   new MutationObserver(()=>{if(!app.querySelector(".game"))app.classList.remove("ghud");dress()}).observe(app,{childList:true,subtree:true});
 })();
+/* 상단 madang 로고를 누르면 마당으로(사용자 요청 2026-12-06). 첫 진입 로고 화면은 제외 */
+document.addEventListener("click",e=>{const l=e.target.closest(".fx-logo,.nav .wm");if(l&&!l.closest(".gload"))go("")});
