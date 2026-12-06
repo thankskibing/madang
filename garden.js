@@ -114,7 +114,7 @@ function stopScene(){if(SC){SC.stop();SC=null}}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const short=t=>{t=t.replace(/\s*(정원|마당)$/,"");return [...t].length>9?[...t].slice(0,8).join("")+"…":t};
 function scene(cv,o){
-  const c=cv.getContext("2d");let W=0,H=0,K=0,dpr=1,raf=0,alive=true,last=0;
+  const c=cv.getContext("2d");/* 색 보정은 캔버스 필터(매 프레임 CPU) 대신 CSS 필터(GPU) 한 번: 걷다가 끊기던 원인 */cv.style.filter="saturate(1.1) contrast(1.03)";let W=0,H=0,K=0,dpr=1,raf=0,alive=true,last=0;
   const me={x:START.x,y:START.y,dir:0,moving:false,target:null,ph:0};
   const drops=Array.from({length:70},(_,i)=>({x:(i*.618)%1,y:(i*.377)%1,s:.6+((i*7)%5)/10}));
   let DW=0,CX=0,CY=0,camInit=false;
@@ -175,6 +175,8 @@ function scene(cv,o){
     if(o.host&&skip!=="host")a.push([HOST.x,HOST.y]);(o.npcs?o.npcs():[]).forEach(n=>{if("n"+n.id!==skip)a.push([n.x,n.y])});PETS.forEach(p=>{if(p.id!==skip)a.push([p.x,p.y])});return a}
   const gap=(x,y,b)=>Math.hypot((x-b[0])*ASP,(y-b[1])*2);
   const bump=(x0,y0,x1,y1,skip)=>bodies(skip).some(b=>{const d=gap(x1,y1,b);return d<GAP&&d<gap(x0,y0,b)});
+  /* 방향 바꿈에 여유(1.4배)를 둬서 비스듬히 걸을 때 앞모습·옆모습이 매 프레임 번갈아 깜빡이지 않게 */
+  const faceDir=(d,ux,uy)=>{const side=d===1||d===2,ax=Math.abs(ux),ay=Math.abs(uy);const useSide=side?!(ay>ax*1.4):ax>ay*1.4;return useSide?(ux<0?1:2):(uy<0?3:0)};
   function wanderStep(dt){if(!o.wander||!DW)return;const r=vrect();(o.visitors?o.visitors():[]).forEach(v=>{let w=WAN.get(v.id);
     if(!w){const st=inV(v.x,v.y,r)?{x:v.x,y:v.y}:(pickIn(r,null,1)||{x:v.x,y:v.y});w={x:st.x,y:st.y,t:null,wait:2+Math.random()*5,dir:0,moving:false};WAN.set(v.id,w)}
     if(npc==="v"+v.id){w.moving=false;return}
@@ -185,7 +187,7 @@ function scene(cv,o){
     vx/=len;vy/=len;const sp=out?.16:.07,self="v"+v.id;let ok=false;
     /* 앞이 막히면 비스듬히 비켜 가 보고, 그래도 막히면 잠깐 섰다가 다른 데로 */
     for(const a of [0,.6,-.6,1.2,-1.2]){const ux=vx*Math.cos(a)-vy*Math.sin(a),uy=vx*Math.sin(a)+vy*Math.cos(a),nx=w.x+ux*sp*dt/ASP,ny=w.y+uy*sp*dt;
-      if(walkable(nx,ny)&&!bump(w.x,w.y,nx,ny,self)){w.x=nx;w.y=ny;w.moving=true;w.dir=Math.abs(ux)>Math.abs(uy)?(ux<0?1:2):(uy<0?3:0);ok=true;break}}
+      if(walkable(nx,ny)&&!bump(w.x,w.y,nx,ny,self)){w.x=nx;w.y=ny;w.moving=true;w.dir=faceDir(w.dir,ux,uy);ok=true;break}}
     if(!ok){w.moving=false;w.wait=.4+Math.random()*.6;if(Math.random()<.5)w.t=null}})}
   function petStep(dt){if(!DW||!IMG.pets)return;const r=vrect();
     if(!PETS.length)(GS().pets||[5,3]).forEach((k,i)=>{const st=pickIn(r);if(st&&PET_KINDS[k])PETS.push({id:"p"+i,k,x:st.x,y:st.y,t:null,wait:Math.random()*2,face:0,moving:false})});
@@ -203,7 +205,7 @@ function scene(cv,o){
     list.push({x:me.x,y:me.y,look:o.look(),dir:me.dir,me:1});return list}
   function frame(now){if(!alive)return;raf=requestAnimationFrame(frame);if(!IMG.bg)return;const Y=o.yard?o.yard():null;NOWATER=!!(Y&&Y.water===0);const BG=greenify((Y&&yardImg(Y))||IMG.bg);const dt=Math.min(.05,(now-(last||now))/1000);last=now;setObst(Y);step(dt);if(Y&&Y.dog)petStep(dt);
     if(ACT){if(!ACT.t0&&!me.target){ACT.t0=now;if(ACT.dir!=null)me.dir=ACT.dir}else if(ACT.t0&&now-ACT.t0>2400){const f=ACT.fn;ACT=null;f&&f()}}
-    cam();const iw=BG.naturalWidth,ih=BG.naturalHeight;c.filter="saturate(1.08) contrast(1.03)";c.drawImage(BG,CX/DW*iw,CY/K*ih,W/DW*iw,H/K*ih,0,0,W,H);c.filter="none";c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
+    cam();const iw=BG.naturalWidth,ih=BG.naturalHeight;c.drawImage(BG,CX/DW*iw,CY/K*ih,W/DW*iw,H/K*ih,0,0,W,H);c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
     
     const plots=o.plots();const wat=o.watered&&o.watered();
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
@@ -236,7 +238,7 @@ function scene(cv,o){
       c.save();c.beginPath();c.rect(0,0,cell.w*s,cut*s);c.rect(0,0,EX1*s,EY1*s);c.clip("evenodd");img(0,0,cell.w,cut);c.restore();
       c.save();c.translate(EX1*s*.5,EY1*s);c.rotate(-ear);c.translate(-EX1*s*.5,-EY1*s);c.beginPath();c.rect(0,0,EX1*s,EY1*s);c.clip();img(0,0,cell.w,cut);c.restore();
       c.restore()}}));
-    items.sort((a,b)=>a.y-b.y).forEach(i=>{c.filter="saturate(1.15)";i.d();c.filter="none"});
+    items.sort((a,b)=>a.y-b.y).forEach(i=>i.d());
     if(o.unread&&o.unread()){const n=o.unread();const [x,y]=P(MAIL.x,MAIL.y);const up=Math.abs(Math.sin(now/320))*K*.004;c.fillStyle="#F04452";c.beginPath();c.arc(x,y-K*.042-up,11*dpr,0,Math.PI*2);c.fill();c.fillStyle="#fff";c.font=`700 ${12*dpr}px Pretendard, sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillText(n,x,y-K*.042-up)}
     // 날씨
     const w=o.weather();light(w);
@@ -688,9 +690,12 @@ const VILLS=[{id:"h1",kind:"병원",name:"봄빛 여성병원 마을",mine:1,m:[
   {id:"r1",kind:"지역",name:"서울 마을",mine:1,m:["n1","n3","n6","n9","x2"]},{id:"r2",kind:"지역",name:"경기 마을",m:["n2","n4","n7","x1"]},{id:"r3",kind:"지역",name:"부산 마을",m:["n5","n8","n10","x3"]}];
 function villageList(){const card=v=>`<button class="vl" data-v="${v.id}"><span class="vl-ic">${si(v.kind==="병원"?"home":"town")}</span><span class="tx"><b>${v.name}${v.mine?`<em>내 마을</em>`:""}</b><span class="cap">이웃 ${v.m.length}명</span></span>${sol("chev",20)}</button>`;
   const d=sheet(`<h2 class="h2">마을</h2><p class="cap">같은 병원, 같은 지역 이웃이 모여 사는 마을이에요. 마을을 골라 들어가 보세요.</p>
-  <p class="vl-h">병원별 마을</p>${VILLS.filter(v=>v.kind==="병원").map(card).join("")}
-  <p class="vl-h">지역별 마을</p>${VILLS.filter(v=>v.kind==="지역").map(card).join("")}`,"마을");
-  d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>d===app?go("vl-"+b.dataset.v):villageIn(b.dataset.v))}
+  <div class="seg vl-seg" role="tablist">${["병원","지역"].map(k=>`<button role="tab" data-k="${k}" class="${VLK===k?"on":""}" aria-selected="${VLK===k}">${k}별 마을</button>`).join("")}</div><div class="vl-list"></div>`,"마을");
+  /* 병원별 · 지역별을 탭으로 나눔(사용자 요청) */
+  const list=d.querySelector(".vl-list"),show=()=>{list.innerHTML=VILLS.filter(v=>v.kind===VLK).map(card).join("");d.querySelectorAll(".vl-seg [data-k]").forEach(t=>{const on=t.dataset.k===VLK;t.classList.toggle("on",on);t.setAttribute("aria-selected",on)});
+    list.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>d===app?go("vl-"+b.dataset.v):villageIn(b.dataset.v))};
+  d.querySelectorAll(".vl-seg [data-k]").forEach(t=>t.onclick=()=>{VLK=t.dataset.k;show()});show()}
+let VLK="병원";
 function villageIn(id){const v=VILLS.find(x=>x.id===id);
   const d=sheet(`<h2 class="h2">${v.name}</h2><p class="cap">${v.kind==="병원"?"같은 병원에 다니는":"같은 지역에 사는"} 이웃 ${v.m.length}명이에요. 이웃을 골라 마당에 놀러 가요.</p>
   <div class="nbs">${v.m.map(nid=>{const x=nbOf(nid);return `<button onclick="go('nbg-${x.id}')"><canvas data-nb="${x.id}" width="96" height="104"></canvas><span>${x.name}</span></button>`}).join("")}</div>`,v.name);

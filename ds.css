@@ -342,3 +342,10 @@ html body #app .card{background:var(--grey50,#F9FAFB)!important;box-shadow:none!
 html body.pg-plans #app .pay{display:none!important}
 html body #app .qc{background:var(--grey50,#F9FAFB)!important;box-shadow:none!important;border-radius:16px!important}
 html body.pg-plans #app>.hero{display:none!important}html body.pg-plans #app>.hero+.card{margin-top:20px!important}
+/* 리포트: 회차·기록 종류를 드롭다운 두 개로(사용자 요청) */
+html body #app .rp-sel{display:flex;gap:8px;padding:0 20px 8px}
+html body #app .rp-sel select{appearance:none;-webkit-appearance:none;height:40px;padding:0 36px 0 14px;border:0;border-radius:12px;background:var(--grey100,#F2F4F6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%236B7684' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 12px center/16px no-repeat;font:600 15px/40px inherit;color:var(--grey800,#333D4B);font-family:inherit}
+/* 단계 번호 동그라미(왼쪽 20 + 지름 24 → 가운데 32)에 세로선 가운데 맞춤 */
+html body #app .ztl:before{left:31px!important}
+html body .dim .sheet .vl-seg{margin-bottom:16px}
+html body #app .rp-sel{padding:12px 20px!important}html body #app .rp-sel select{font-size:15px!important;font-weight:600!important;line-height:40px}

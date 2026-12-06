@@ -45,10 +45,9 @@ function record(){
     const pr = cur.rows.find(r => r[1] === "처치"); if(pr) pr[2] = `${58 + Math.max(0, ck - 1)} / ${63 + Math.max(0, ck - 1)} 챙김`;
   }
   FX.page(`${head("result")}
-  <div class="cyc"><button class="${CYC===1?"on":""}" onclick="FX.cyc(1)">1차 · 9월</button><button class="${CYC===2?"on":""}" onclick="FX.cyc(2)">2차 · 진행 중</button></div>
+  <div class="rp-sel"><select aria-label="회차" onchange="FX.cyc(+this.value)"><option value="1"${CYC===1?" selected":""}>1차 · 9월</option><option value="2"${CYC===2?" selected":""}>2차 · 진행 중</option></select><select aria-label="기록 종류" onchange="FX.fil(this.value)">${FILS.map(([k,t]) => `<option value="${k}"${k===FIL?" selected":""}>${t}</option>`).join("")}</select></div>
   <div class="meta"><b>${CYC===2 ? "2026.10.27 – 진행 중 · 신선 이식" : "2026.9.1 – 9.28 · 신선 이식"}</b><span>여정에서 체크하고 적은 것이 자동으로 쌓여요</span></div>
   ${CYC===2 ? `<div class="pxs" style="margin:4px 24px 0">${FX.pxField(FX.STEPS, FX.NOW)}</div>` : ""}
-  <div class="fchips2">${FILS.map(([k,t]) => `<button class="${k===FIL?"on":""}" aria-pressed="${k===FIL}" onclick="FX.fil('${k}')">${t}</button>`).join("")}</div>
   <div class="ztl">${data.map((st, i) => { const rows = st.rows.filter(r => FIL === "all" || r[0] === FIL || (FIL === "body" && r[0] === "mind"));
     return `<div class="ztls ${st.fut?"fut":""}"><div class="th"><span class="n">${i+1}</span><b>${st.t}</b><span>${st.d}</span></div>
       ${rows.length ? `<div class="box"><dl>${rows.map(r => `<dt>${r[1]}</dt><dd>${r[0]==="mind" ? `<span class="wx">${W(r[2])}</span>` : r[2]}</dd>`).join("")}</dl></div>` : ""}</div>`; }).join("")}</div>
