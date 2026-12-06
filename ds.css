@@ -349,3 +349,17 @@ html body #app .rp-sel select{appearance:none;-webkit-appearance:none;height:40p
 html body #app .ztl:before{left:31px!important}
 html body .dim .sheet .vl-seg{margin-bottom:16px}
 html body #app .rp-sel{padding:12px 20px!important}html body #app .rp-sel select{font-size:15px!important;font-weight:600!important;line-height:40px}
+
+/* ===== 탭 통일 (사용자 결정 2026-12-06, 시안 B): 화면 전환 = 밑줄 탭, 그 아래 고르기·거르기 = 칩 ===== */
+html body .seg:not([role=radiogroup]),html body .seg2,html body .mtabs,html body .dc-seg,html body .mindseg{display:flex!important;gap:20px!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:inset 0 -1px var(--grey100,#F2F4F6)!important;overflow-x:auto;scrollbar-width:none}
+html body .seg:not([role=radiogroup])>button,html body .seg2>button,html body .mtabs>button,html body .dc-seg>button,html body .mindseg>button{flex:0 0 auto!important;height:44px!important;min-height:44px;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:15px!important;font-weight:600!important;color:var(--grey500,#8B95A1)!important;white-space:nowrap}
+html body .seg:not([role=radiogroup])>button.on,html body .seg2>button.on,html body .mtabs>button.on,html body .mtabs>button[aria-selected=true],html body .dc-seg>button[aria-selected=true],html body .mindseg>button.on{color:var(--grey900,#191F28)!important;font-weight:700!important;box-shadow:inset 0 -2px var(--grey900,#191F28)!important}
+html body .seg:not([role=radiogroup])>button.lock{color:var(--grey300,#D1D6DB)!important}
+/* 칩: 회색 바탕, 고르면 진한 바탕 + 흰 글자 */
+html body .btabs,html body .dc-tabs,html body .seg[role=radiogroup],html body #app .rp-chips{display:flex!important;flex-wrap:nowrap;gap:8px!important;padding:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;overflow-x:auto;scrollbar-width:none}
+html body .btabs::-webkit-scrollbar,html body .dc-tabs::-webkit-scrollbar,html body .rp-chips::-webkit-scrollbar,html body .mtabs::-webkit-scrollbar,html body .seg::-webkit-scrollbar{display:none}
+html body .fchip,html body .zchips>.chip,html body .btabs>button,html body .dc-tabs>button,html body .seg[role=radiogroup]>button{flex:0 0 auto!important;height:36px!important;min-height:36px!important;padding:0 14px!important;border-radius:999px!important;border:0!important;background:var(--grey100,#F2F4F6)!important;box-shadow:none!important;color:var(--grey700,#4E5968)!important;font-size:15px!important;font-weight:600!important;line-height:36px!important;white-space:nowrap}
+html body .fchip.on,html body .zchips>.chip.on,html body .btabs>button.on,html body .dc-tabs>button[aria-selected=true],html body .seg[role=radiogroup]>button.on{background:var(--grey900,#191F28)!important;color:#fff!important;box-shadow:none!important}
+html body #app .rp-chips{padding:12px 20px!important}
+html body .rp-div{flex:0 0 1px;align-self:center;height:16px;background:var(--grey200,#E5E8EB)}
+html body .dc.dc-sh .dc-seg{margin:0 0 12px!important}

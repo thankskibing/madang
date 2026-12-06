@@ -45,7 +45,7 @@ function record(){
     const pr = cur.rows.find(r => r[1] === "처치"); if(pr) pr[2] = `${58 + Math.max(0, ck - 1)} / ${63 + Math.max(0, ck - 1)} 챙김`;
   }
   FX.page(`${head("result")}
-  <div class="rp-sel"><select aria-label="회차" onchange="FX.cyc(+this.value)"><option value="1"${CYC===1?" selected":""}>1차 · 9월</option><option value="2"${CYC===2?" selected":""}>2차 · 진행 중</option></select><select aria-label="기록 종류" onchange="FX.fil(this.value)">${FILS.map(([k,t]) => `<option value="${k}"${k===FIL?" selected":""}>${t}</option>`).join("")}</select></div>
+  <div class="rp-chips" role="group" aria-label="회차와 기록 종류">${[[1,"1차 · 9월"],[2,"2차 · 진행 중"]].map(([n,t]) => `<button class="fchip ${CYC===n?"on":""}" aria-pressed="${CYC===n}" onclick="FX.cyc(${n})">${t}</button>`).join("")}<i class="rp-div" aria-hidden="true"></i>${FILS.map(([k,t]) => `<button class="fchip ${k===FIL?"on":""}" aria-pressed="${k===FIL}" onclick="FX.fil('${k}')">${t}</button>`).join("")}</div>
   <div class="meta"><b>${CYC===2 ? "2026.10.27 – 진행 중 · 신선 이식" : "2026.9.1 – 9.28 · 신선 이식"}</b><span>여정에서 체크하고 적은 것이 자동으로 쌓여요</span></div>
   ${CYC===2 ? `<div class="pxs" style="margin:4px 24px 0">${FX.pxField(FX.STEPS, FX.NOW)}</div>` : ""}
   <div class="ztl">${data.map((st, i) => { const rows = st.rows.filter(r => FIL === "all" || r[0] === FIL || (FIL === "body" && r[0] === "mind"));
