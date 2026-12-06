@@ -457,3 +457,15 @@ html body #app .fchip.ck,html body .dim .fchip.ck{padding:0 0 0 30px!important;h
 /* 회색 칸 안 연초록 버튼 → 흰색 (판정 결과 등) */
 html body .box .zb.s,html body .tbox .zb.s,html body .vbox .zb.s,html body [class*="card"] .zb.s,html body .fx-card .zb.s{background:#fff!important}
 html body #app .card .btn-s,html body #app .card .zb.s{background:#fff!important}
+html body .ztodo.sch .sd{flex:0 0 48px;width:48px;display:flex;flex-direction:column;align-items:flex-start}
+html body .ztodo.sch .sd b{font-size:15px;line-height:22px;font-weight:600;color:#191F28}
+html body .ztodo.sch .sd span{font-size:13px;line-height:18px;color:#6B7684}
+html body #app .my-prof canvas{flex:0 0 64px!important;min-width:64px!important;aspect-ratio:1}
+html body #app .card .yp-h .h3{margin:0!important}
+html body #app .card .yp-h+.cap{margin-top:2px!important}
+html body #app .card .flist{margin-top:12px!important;gap:4px!important;row-gap:4px!important}
+html body #app .card .flist li{margin:0!important}
+html body #app .mymenu{padding:0!important;background:none!important}
+html body #app .mymenu button{padding-left:0!important;padding-right:0!important}
+html body .talk-ch button.p{background:var(--green,#03B26C)!important;color:#fff!important;text-align:center}
+html body #app .card .btn-p,html body #app .card .zb.p{background:var(--green)!important;color:#fff!important}

@@ -77,9 +77,9 @@ function journey(){
   <div class="fx-gap"></div>
   <section class="fx-sec">
     <div class="fx-hd"><h2 class="fx-h">병원 일정</h2><button class="zrb" aria-label="병원 일정 더하기" onclick="FX.schedSheet()">${I.plus}</button></div>
-    <div style="margin-top:8px">${up.map((x,i) => { const d = FX.parse(x.d), a = FX.ampm(x.time);
-      return `${i ? '<div class="fx-div" style="margin:8px 0"></div>' : ""}<div class="srow"><div class="d"><b>${FX.mdShort(d)}</b><span>${x.d===k?"오늘":FX.DAYN[d.getDay()]+"요일"}</span></div>
-        <div style="flex:1"><div class="w"><span class="bdg g">${a.ap}</span>${a.hm} ${esc(x.t)}</div><div class="p">${esc(x.place||"")}</div></div></div>`; }).join("") || `<p class="fx-cap">다가오는 병원 일정이 없어요</p>`}</div>
+    <div style="margin-top:6px">${up.map(x => { const d = FX.parse(x.d), a = FX.ampm(x.time);
+      return `<div class="ztodo sch"><div class="sd"><b>${FX.mdShort(d)}</b><span>${x.d===k?"오늘":FX.DAYN[d.getDay()]}</span></div>
+        <div class="tx"><span class="nm">${esc(x.t)}</span><span class="zsb">${a.ap} ${a.hm}${x.place?" · "+esc(x.place):""}</span></div></div>`; }).join("") || `<p class="fx-cap">다가오는 병원 일정이 없어요</p>`}</div>
   </section>
   <div class="fx-gap"></div>
   <section class="fx-sec">
@@ -344,7 +344,7 @@ function qcards(){
   FX.page(`${FX.nav("물어볼 것", {close: true})}
   <div class="fx-title"><p class="k">${nx ? `${FX.md(FX.parse(nx.d))} ${FX.t12(nx.time)} 진료` : "다음 진료"}</p><h1>물어볼 것 ${shown.length}개</h1><p>물어본 건 눌러서 표시해요${askedN ? ` · ${askedN}개 물어봤어요` : ""}</p></div>
   ${shown.map((q,i) => `<button class="qc ${q.asked?"on":""}" aria-pressed="${q.asked}" onclick="FX.qcard('${q.id}')"><span class="qh"><b>${i+1}</b>${esc(q.src)}</span><span class="qt">${esc(q.t)}</span><span class="qs"><span class="ck ${q.asked?"on":""}">${I.check}</span>${q.asked?"물어봤어요":"물어봤으면 누르기"}</span></button>`).join("") || '<p class="fx-cap" style="padding:0 20px">물어볼 것이 없어요. 진료 메모에서 적어 보세요</p>'}
-  <div class="fx-bottom"><button class="zb s" onclick="go('rec')">진료 녹음도 같이 하기</button><p class="fx-cap" style="text-align:center;margin-top:10px">보는 동안 화면이 꺼지지 않아요</p></div>`);
+  <div class="fx-bottom"><button class="zb p" onclick="go('rec')">진료 녹음도 같이 하기</button><p class="fx-cap" style="text-align:center;margin-top:10px">보는 동안 화면이 꺼지지 않아요</p></div>`);
   tabbar(null); FX.wake();
 }
 FX.qcard = id => { const q = FX.S().qs.find(z => z.id === id); if(q){ q.asked = !q.asked; FX.save(); } const y = scrollY; qcards(); scrollTo(0, y); };

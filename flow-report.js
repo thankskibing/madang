@@ -51,7 +51,7 @@ function record(){
   <div class="ztl">${data.map((st, i) => { const rows = st.rows.filter(r => FIL === "all" || r[0] === FIL || (FIL === "body" && r[0] === "mind"));
     return `<div class="ztls ${st.fut?"fut":""}"><div class="th"><span class="n">${i+1}</span><b>${st.t}</b><span>${st.d}</span></div>
       ${rows.length ? `<div class="box"><dl>${rows.map(r => `<dt>${r[1]}</dt><dd>${r[0]==="mind" ? `<span class="wx">${W(r[2])}</span>` : r[2]}</dd>`).join("")}</dl></div>` : ""}</div>`; }).join("")}</div>
-  <div class="fx-bottom"><button class="zb s" onclick="go('pdf')">시술 기록지로 내보내기</button></div>
+  <div class="fx-bottom"><button class="zb p" onclick="go('pdf')">시술 기록지로 내보내기</button></div>
   <div style="height:80px"></div>`);
 }
 FX.cyc = n => { CYC = n; record(); };

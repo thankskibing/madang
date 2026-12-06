@@ -130,7 +130,7 @@ function scene(cv,o){
     T.querySelector(".talk-tag").textContent=t.place;T.querySelector(".talk-q").innerHTML=t.q();
     const ch=T.querySelector(".talk-ch"),box=T.querySelector(".talk-box");const list=t.npc?[]:t.raw?t.ch():t.ch().concat([{t:t.off?"알겠어요":"그만두기",q:1}]);
     ch.hidden=!list.length;box.classList.toggle("tap",!!t.npc);if(t.npc){box.tabIndex=0;box.setAttribute("aria-label",t.place+"의 말, 누르면 "+(t.next?"다음 말":"닫혀요"));const go2=()=>{closeTalk();if(t.next)t.next()};box.onclick=e=>{e.stopPropagation();go2()};box.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go2()}}}else{box.removeAttribute("tabindex");box.removeAttribute("aria-label");box.onclick=null;box.onkeydown=null}
-    ch.innerHTML=list.map((x,i)=>`<button data-i="${i}" class="${x.q?"q":""}">${x.t}</button>`).join("");
+    ch.innerHTML=list.map((x,i)=>`<button data-i="${i}" class="${x.q?"q":x.p?"p":""}">${x.t}</button>`).join("");
     ch.querySelectorAll("button").forEach(b=>b.onclick=e=>{e.stopPropagation();const x=list[+b.dataset.i];closeTalk();if(x.fn)x.fn()});
     T.hidden=false;o.root&&o.root.classList.add("talking");setTimeout(()=>{const b=t.npc?box:ch.querySelector("button");b&&b.focus({preventScroll:true})},30)}
   /* 대화 한 마디: ch 가 있으면 고르기, 없으면 눌러서 다음(next)으로 */
@@ -471,7 +471,7 @@ function gardenPage(){seedPast();const {g}=GS();for(const k in g.plots)if(+k>=PL
     onVisitor:v=>{if(v.mate)return;const {s,g}=GS();const x=g.gb.find(y=>y.id===v.id);if(x&&!x.read){x.read=1;gSave(s);syncBadge()}const n=nbByFrom(v.from);visitorSheet(v,n)},
     targets:()=>{const {g}=GS();const t=PLOTS.map((p,i)=>{const f=g.plots[i];const nm=f&&fName(f.k);return {key:"p"+i+(f?f.k:""),place:"꽃밭",x:p.x,y:p.y+.004,ring:p.y,r:.03,hit:.035,
         q:()=>{if(!f)return `<em class="g">빈 자리</em>예요. 어떤 꽃을 심을까요?`;const w=wOf(GS().g.plots[i]||f),st=w>=GROW?`<em>${nm}</em>${josa(nm,"가","이")} 활짝 피었어요.`:`<em>${nm}</em>${josa(nm,"가","이")} 자라고 있어요. 물을 ${GROW-w}번 더 주면 활짝 펴요.`;return st+(myWd()?` 오늘은 <em class="b">물</em>을 줬어요.`:w<GROW?` <em class="b">물</em>을 줄까요?`:"")},
-        ch:()=>{if(f)return (myWd()?[]:[{t:"물 주기",fn:myWater}]).concat([{t:"다른 꽃으로 바꾸기",fn:()=>plantSheet(i,f.k)},{t:"꽃 비우기",fn:()=>pullPlot(i)}]);const {g}=GS();const tried=new Set(g.tried||[]);const pick=FLOWERS.filter(x=>!tried.has(x[0])).concat(FLOWERS.filter(x=>tried.has(x[0])));const o=(i*5+new Date().getDate())%Math.max(1,pick.length-3);
+        ch:()=>{if(f)return (myWd()?[]:[{t:"물 주기",fn:myWater,p:1}]).concat([{t:"다른 꽃으로 바꾸기",fn:()=>plantSheet(i,f.k)},{t:"꽃 비우기",fn:()=>pullPlot(i)}]);const {g}=GS();const tried=new Set(g.tried||[]);const pick=FLOWERS.filter(x=>!tried.has(x[0])).concat(FLOWERS.filter(x=>tried.has(x[0])));const o=(i*5+new Date().getDate())%Math.max(1,pick.length-3);
           return pick.slice(o,o+3).map(([k,n])=>({t:n,fn:()=>plantSheet(i,null,k)})).concat([{t:"다른 꽃 고르기",fn:()=>plantSheet(i)}])}}});
       t.push({key:"mail",place:"우편함",x:MAIL.x,y:MAIL.y+.02,r:.06,hit:.04,ax:MAIL.x+.02,ay:MAIL.y+.02,
         q:()=>{const n=GS().g.gb.filter(v=>!v.read).length;return n?`<em>새 방명록 ${n}개</em>가 와 있어요. 읽어 볼까요?`:`이웃이 남긴 <em class="b">방명록</em>이 들어 있어요.`},ch:()=>[{t:"하나씩 읽기",fn:readGb},{t:"방명록 전체 보기",fn:()=>go("gbook")}]});
@@ -502,7 +502,7 @@ function nbPage2(id){const n=nbOf(id);if(!n)return go("");const wk="nb"+id+today
     visitors:()=>[],
     targets:()=>{const t=PLOTS.map(p=>({key:"nbp",place:"꽃밭",x:p.x,y:p.y+.004,ring:p.y,r:.03,hit:.035,get off(){return wd()},
         q:()=>wd()&&!TESTALL?`오늘은 이미 <em class="b">물</em>을 줬어요. 내일 또 줄 수 있어요.`:`${n.name}님의 <em class="g">꽃밭</em>이에요. 물을 줄까요?`,
-        ch:()=>wd()?[]:[{t:"물 주기",fn:waterTalk}]}));
+        ch:()=>wd()?[]:[{t:"물 주기",fn:waterTalk,p:1}]}));
       t.push({key:"mail",place:"우편함",x:MAIL.x,y:MAIL.y+.02,r:.06,hit:.04,ax:MAIL.x+.02,ay:MAIL.y+.02,
         q:()=>sent()?`남긴 <em class="b">방명록</em>을 고칠까요?`:`이웃에게 <em class="b">방명록</em>을 남길까요?`,ch:()=>[{t:sent()?"방명록 고치기":"방명록 남기기",fn:mailTalk}]});return t}})}
 
@@ -672,11 +672,12 @@ const dayPct=()=>{const m=missions();return Math.round(m.filter(x=>x.done).lengt
 const claims=g=>{const k=todayKey();g.claim=g.claim&&g.claim.k===k?g.claim:{k,ids:{}};return g.claim.ids};
 const BIG="golddaisy";
 function missionSheet(){const {g}=GS(),m=missions(),c=claims(g),done=m.filter(x=>x.done).length,pct=Math.round(done/m.length*100),allDone=done===m.length;
-  const row=x=>`<div class="ms-row ${x.done?"on":""}"><span class="ms-ck">${x.done?sol("check",16):""}</span><span class="ms-t">${x.t}</span>${x.done?"":`<button class="ms-b d" onclick="GD.close();${x.go}">하러 가기</button>`}</div>`;
+  const row=x=>`<div class="ms-row ${x.done?"on":""}"><span class="ms-ck">${x.done?sol("check",16):""}</span><span class="ms-t">${x.t}</span></div>`;
   const d=sheet(`<h2 class="h2">오늘 미션</h2><p class="cap">오늘 미션을 모두 하면 꽃 한 송이를 받아요.</p>
   <div class="ms-pct"><b>${pct}%</b><i><s style="width:${pct}%"></s></i><span>${done} / ${m.length}</span></div>
   <div class="ms-list">${m.map(row).join("")}</div>
-  <div class="ms-big ${allDone?"on":""}">${fThumb(BIG)}<span class="tx"><b>보상 · ${fName(BIG)}</b><span class="cap">${allDone?"오늘 미션을 모두 마쳤어요":`미션 ${m.length-done}개 남았어요`}</span></span>${c.all?`<button class="ms-b" disabled>받았어요</button>`:`<button class="ms-b p" data-claim="all" ${allDone?"":"disabled"}>받기</button>`}</div>`,"오늘 미션");
+  <div class="ms-big ${allDone?"on":""}">${fThumb(BIG)}<span class="tx"><b>보상 · ${fName(BIG)}</b><span class="cap">${allDone?"오늘 미션을 모두 마쳤어요":`미션 ${m.length-done}개 남았어요`}</span></span>${c.all?`<button class="ms-b" disabled>받았어요</button>`:`<button class="ms-b p" data-claim="all" ${allDone?"":"disabled"}>받기</button>`}</div>
+  <button class="zb p" style="margin-top:16px" onclick="GD.close();go('today')">여정에서 기록하기</button>`,"오늘 미션");
   paintThumbs(d);
   d.querySelectorAll("[data-claim]").forEach(b=>b.onclick=()=>{const {s,g}=GS(),c=claims(g),id=b.dataset.claim;if(c[id])return;c[id]=1;
     const k=id==="all"?BIG:FLOWERS[Math.floor(Math.random()*FLOWERS.length)][0];bagOf(g)[k]=(bagOf(g)[k]||0)+1;gSave(s);toast(`${fName(k)} 한 송이를 받았어요`);if(d===app)route();else missionSheet()})}
