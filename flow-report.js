@@ -134,10 +134,9 @@ function rEgg(){
   FX.page(`${FX.nav("결과지 풀이")}
   <div class="fx-title"><p class="k">11월 7일 – 12일 · 병원에서 받은 결과지</p><h1>채취·배양 결과</h1></div>
   <div class="oneline"><span class="k">한 줄로 보면</span><p>난자 12개를 모아 5일 배반포 3개가 됐어요. 1개를 이식했고 2개를 얼려 두었어요</p></div>
-  <section class="fx-sec"><div class="fx-hd"><h2 class="fx-h">단계별 개수</h2><button class="lnk" style="color:var(--grey800)!important;font-weight:600" onclick="FX.orig()">원본 사진${I.chev}</button></div>
+  <section class="fx-sec"><div class="fx-hd"><div><h2 class="fx-h">단계별 개수</h2><p class="fx-cap">단계마다 개수가 줄어드는 건 누구에게나 있는 과정이에요</p></div><button class="lnk" style="color:var(--grey800)!important;font-weight:600" onclick="FX.orig()">원본 사진${I.chev}</button></div>
     <div class="fun" style="margin-top:14px" role="list">${F.map(([t,n],i) => `<span role="listitem">${t}</span><i style="width:${n/12*100}%;opacity:${1-i*0.13}"></i><b>${n}개</b>`).join("")}</div>
-    <div class="bx2"><div><span>이식</span><b>1개</b><small>4AA · 신선 · 11월 12일</small></div><div><span>동결</span><b>2개</b><small>4AB · 3BB</small></div></div>
-    <p class="fx-cap" style="margin-top:12px">단계마다 개수가 줄어드는 건 누구에게나 있는 과정이에요</p></section>
+    <div class="bx2"><div><span>이식</span><b>1개</b><small>4AA · 신선 · 11월 12일</small></div><div><span>동결</span><b>2개</b><small>4AB · 3BB</small></div></div></section>
   <div class="fx-gap"></div>
   <section class="fx-sec"><h2 class="fx-h" style="margin-bottom:8px">결과지 원문</h2><dl class="kv"><dt>수정 방법</dt><dd>ICSI (미세수정)</dd><dt>배반포 등급</dt><dd>4AA · 4AB · 3BB</dd><dt>이식</dt><dd>5일 배반포 1개 (신선)</dd><dt>동결</dt><dd>5일 배반포 2개</dd></dl></section>
   <div class="fx-gap"></div>

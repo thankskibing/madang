@@ -70,9 +70,9 @@ function journey(){
   </section>
   <div class="fx-gap"></div>
   <section class="fx-sec">
-    <div class="fx-hd"><h2 class="fx-h">진료 때 물어볼 것</h2><div class="zrbs"><button class="zrb" aria-label="질문 카드로 보기" onclick="go('qcards')">${I.cards}</button><button class="zrb" aria-label="질문 적기" onclick="go('memo')">${I.plus}</button></div></div>
+    <div class="fx-hd"><div><h2 class="fx-h">진료 때 물어볼 것</h2>${openQ.length ? `<p class="fx-cap">진료 날 아침에 다시 알려 드릴게요</p>` : ""}</div><div class="zrbs"><button class="zrb" aria-label="질문 카드로 보기" onclick="go('qcards')">${I.cards}</button><button class="zrb" aria-label="질문 적기" onclick="go('memo')">${I.plus}</button></div></div>
     <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">${openQ.slice(0,3).map(q => `<p class="zqrow" style="margin:0">${esc(q.t)}</p>`).join("") || `<p class="fx-cap">아직 없어요. 떠오를 때 + 로 적어 두세요</p>`}</div>
-    ${openQ.length ? `<p class="fx-cap" style="margin-top:6px">${openQ.length > 3 ? `외 ${openQ.length-3}개 · ` : ""}진료 날 아침에 다시 알려 드릴게요</p>` : ""}
+    ${openQ.length > 3 ? `<p class="fx-cap" style="margin-top:6px">외 ${openQ.length-3}개</p>` : ""}
   </section>
   <div class="fx-gap"></div>
   <section class="fx-sec">
@@ -133,7 +133,7 @@ function manage(){
   <div class="seg2" role="tablist"><button role="tab" class="${WEEK===0?"on":""}" onclick="FX.week(0)">이번 주</button><button role="tab" class="${WEEK===1?"on":""}" onclick="FX.week(1)">다음 주</button></div>
   <div class="zweek">${days.map((d,i) => `<span class="${dk[i]===FX.todayKey?"today":""} ${sd.has(dk[i])?"dot":""}">${FX.DAYN[i]}<b>${d.getDate()}</b></span>`).join("")}</div>
   <section class="fx-sec" style="padding-top:4px">
-    <h2 class="fx-h">복약 · 주사 스케줄</h2>
+    <h2 class="fx-h">복약 · 주사 스케줄</h2>${ends && WEEK === 0 ? `<p class="fx-cap fx-desc">다음 주를 누르면 ${FX.md(FX.parse(ends)).replace(/ \(.+/,"")}에 끝나는 약이 어디까지인지 보여요</p>` : ""}
     <div class="tbox"><h3>하루 시간표</h3>${ord.map(t => `<div class="trow"><span class="tm">${label(t)}</span><span class="zchips">${slots[t].map(m => `<span class="bdg ${m.kind==="주사"?"b":"g"}">${esc(medLine(m))}${m.kind==="주사"?" 주사":""}</span>`).join("")}</span></div>`).join("") || '<p class="fx-cap">아직 넣은 약이 없어요</p>'}</div>
     <div class="tbox"><h3>${WEEK ? "다음 주" : "이번 주"} 기간 <span>${days[0].getDate()} ${FX.DAYN[0]} ~ ${days[6].getDate()} ${FX.DAYN[6]}</span></h3>
       ${meds.map(m => `<div class="pbar"><div class="zph">${esc(medLine(m))}${m.kind==="주사"?" 주사":""}<span>하루 ${m.times.length||1}번${m.until?` · ${FX.md(FX.parse(m.until)).replace(/ \(.+/,"")}까지`:""}</span></div>
@@ -141,7 +141,6 @@ function manage(){
       <div class="pbar"><div class="zph">병원<span>${s.scheds.filter(x => dk.includes(x.d)).map(x => `${FX.md(FX.parse(x.d)).replace(/^\d+월 /,"")} ${x.t.replace(/ \(.+/,"")}`).join(" · ") || "이번 주는 없어요"}</span></div>
         <div class="segs">${dk.map(k => `<i class="${sd.has(k)?"b":""}"></i>`).join("")}</div></div>
     </div>
-    ${ends && WEEK === 0 ? `<p class="fx-cap" style="margin-top:10px">다음 주를 누르면 ${FX.md(FX.parse(ends)).replace(/ \(.+/,"")}에 끝나는 약이 어디까지인지 보여요</p>` : ""}
   </section>
   <section class="fx-sec" style="padding-top:8px">
     <div class="fx-hd"><h2 class="fx-h">약 · 주사</h2><button class="zrb" aria-label="약봉투 찍기" onclick="go('snap')">${I.cam}</button></div>
@@ -160,9 +159,8 @@ function manage(){
   </section>
   <div class="fx-gap"></div>
   <section class="fx-sec" id="m-sym">
-    <div class="fx-hd"><h2 class="fx-h">몸의 변화에 보일 항목</h2><button class="zrb" aria-label="항목 더하기" onclick="FX.symAdd()">${I.plus}</button></div>
+    <div class="fx-hd"><div><h2 class="fx-h">몸의 변화에 보일 항목</h2><p class="fx-cap">초록 테두리 항목이 오늘의 여정에 보여요</p></div><button class="zrb" aria-label="항목 더하기" onclick="FX.symAdd()">${I.plus}</button></div>
     <div class="zchips lg" style="margin-top:12px">${s.symOpts.map(t => `<button class="chip ${s.symShow.includes(t)?"on":""}" aria-pressed="${s.symShow.includes(t)}" onclick="FX.symShow('${esc(t)}')">${esc(t)}</button>`).join("")}</div>
-    <p class="fx-cap" style="margin-top:10px">초록 테두리 항목이 오늘의 여정에 보여요</p>
     <button class="zb p" style="margin-top:24px" onclick="FX.saveManage()">저장</button>
   </section>
   `);
