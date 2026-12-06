@@ -836,6 +836,18 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){const o=document.getElementB
 /* 상단 madang 로고를 누르면 마당으로(사용자 요청 2026-12-06). 첫 진입 로고 화면은 제외 */
 document.addEventListener("click",e=>{const l=e.target.closest(".fx-logo,.nav .wm");if(l&&!l.closest(".gload"))go("")});
 
+/* 간격 5단계로 맞추기(사용자 요청 2026-12-06): 4 · 12 · 16 · 20 · 24 밖의 안쪽 여백 · 바깥 여백 · gap 값을
+   그려질 때 가장 가까운 단계로 바꾼다(같은 거리면 큰 쪽). 음수 여백, 26 넘는 값(탭바 자리, 아이콘 자리 등)과 진료용 리포트 문서(.pg), 입력칸은 그대로.
+   shortcut: CSS 원본 값은 그대로 두고 화면에서만 맞춤, 디자인 토큰을 CSS에 넣을 때 이 블록을 지우고 원본 값을 고칠 것 */
+(()=>{const ST=[4,12,16,20,24],near=v=>{/* 음수 바깥 여백은 글자 위치를 눈으로 맞춘 값이라 그대로 */if(v<0)return null;const a=Math.abs(v);if(a<1||a>26)return null;let b=ST[0];for(const t of ST)if(Math.abs(t-a)<=Math.abs(b-a))b=t;return b===Math.round(a)?null:Math.sign(v)*b};
+  const P=["padding-top","padding-right","padding-bottom","padding-left","margin-top","margin-bottom","row-gap","column-gap"];
+  const fix=()=>{q=0;document.querySelectorAll("#app,#app *,.dim .sheet,.dim .sheet *,.tabbar,.tabbar *,.bar,.bar *").forEach(el=>{if(el.closest("svg,canvas,#spov,.pg,.gload")||/^(INPUT|TEXTAREA|SELECT|CANVAS|svg)$/.test(el.tagName))return;
+    const cs=getComputedStyle(el);if(cs.display==="none"||cs.display==="inline")return;
+    for(const p of P){const raw=cs.getPropertyValue(p);if(!raw||raw==="normal"||raw.indexOf("px")<0)continue;const n=near(parseFloat(raw));if(n!=null)el.style.setProperty(p,n+"px","important")}
+    /* 좌우 바깥 여백은 같은 값이면 가운데 맞춤(auto)일 수 있어 건드리지 않음 */
+    const ml=parseFloat(cs.marginLeft),mr=parseFloat(cs.marginRight);if(ml!==mr){const a=near(ml),b=near(mr);if(a!=null)el.style.setProperty("margin-left",a+"px","important");if(b!=null)el.style.setProperty("margin-right",b+"px","important")}})};
+  let q=0;const later=()=>{if(!q)q=requestAnimationFrame(fix)};new MutationObserver(later).observe(document.body,{childList:true,subtree:true});later()})();
+
 /* 임시 여백 표시: 모든 화면·시트(사용자 요청 2026-12-06, 확인 후 한 번에 지움). 이 블록만 지우면 사라짐.
    안쪽 여백(padding)과 형제 요소 사이 간격을 값별 색으로 칠하고 숫자를 적는다. 4 주황 · 8 노랑 · 12 파랑 · 16 빨강 · 20 보라 · 24 진보라 · 그 밖 회색 */
 (()=>{const C={4:"rgba(255,149,0,.55)",8:"rgba(255,214,0,.55)",12:"rgba(49,130,246,.4)",16:"rgba(240,68,82,.42)",20:"rgba(162,52,199,.35)",24:"rgba(98,0,170,.35)"};

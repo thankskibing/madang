@@ -52,7 +52,7 @@ function record(){
     return `<div class="ztls ${st.fut?"fut":""}"><div class="th"><span class="n">${i+1}</span><b>${st.t}</b><span>${st.d}</span></div>
       ${rows.length ? `<div class="box"><dl>${rows.map(r => `<dt>${r[1]}</dt><dd>${r[0]==="mind" ? `<span class="wx">${W(r[2])}</span>` : r[2]}</dd>`).join("")}</dl></div>` : ""}</div>`; }).join("")}</div>
   <div class="fx-bottom"><button class="zb p" onclick="go('pdf')">시술 기록지로 내보내기</button></div>
-  <div style="height:80px"></div>`);
+  `);
 }
 FX.cyc = n => { CYC = n; record(); };
 FX.fil = k => { FIL = k; const y = scrollY; record(); scrollTo(0, y); };
@@ -76,7 +76,7 @@ function docs(){
   <div class="dlist">${list.map(d => `<button class="zdrow ${d.open?"":"lock"}" onclick="go('rd-${d.id}')"><span class="ic">${d.open ? I.doc : I.lock}</span><span class="tx"><b>${esc(d.t)}</b><span>${esc(d.d)}${d.src ? " · " + d.src : ""}</span></span><span class="bdg ${d.open?"g":""}">${d.open ? "풀이 보기" : "준비 중"}</span>${I.chev}</button>`).join("")}</div>
   <p class="fx-cap" style="padding:12px 20px 0">풀이는 지금 세 가지만 열려 있어요. 나머지는 준비되는 대로 열려요</p>
   <div class="fx-bottom fbs" style="padding-top:16px"><button class="zb p" onclick="FX.importSheet(0)">스캔해서 올리기</button><button class="zb s" onclick="FX.importSheet(1)">병원에서 받아오기</button></div>
-  <div style="height:80px"></div>`);
+  `);
 }
 
 /* ---------------- R2 결과지 가져오기 시트 ---------------- */
@@ -125,7 +125,7 @@ function rHormone(){
     ${MORE ? "" : `<button class="lnk" style="margin-top:14px" onclick="FX.more()">LH · E2 · TSH · 프로락틴 풀이 더 보기${I.chev}</button>`}</section>
   <div class="fx-gap"></div>
   ${qBlock("AMH와 FSH로 보면 주사 용량은 어떻게 정해지나요?", "진단이나 예측이 아니에요. 참고 범위는 검사 기관마다 달라요")}
-  <div style="height:80px"></div>`);
+  `);
 }
 FX.more = () => { MORE = true; const y = scrollY; rHormone(); scrollTo(0, y); };
 FX.orig = () => FX.toast("원본 사진은 이 기기에만 보관돼요");
@@ -144,7 +144,7 @@ function rEgg(){
   <section class="fx-sec expl"><h2 class="fx-h">용어 풀이</h2><h4>ICSI</h4><p>정자를 난자 안에 직접 넣어 수정시키는 방법이에요</p><h4>배반포 등급 4AA</h4><p>앞 숫자는 배아가 자란 정도, 뒤 글자 둘은 안쪽 세포와 바깥 세포의 모양이에요. 등급은 참고일 뿐 결과를 정하지 않아요</p></section>
   <div class="fx-gap"></div>
   ${qBlock("얼려 둔 2개는 언제, 어떤 순서로 쓰게 되나요?", "진단이나 예측이 아니에요. 등급 기준은 병원마다 조금씩 달라요")}
-  <div style="height:80px"></div>`);
+  `);
 }
 function rP4(){
   FX.page(`${FX.nav("검사 결과")}
@@ -155,7 +155,7 @@ function rP4(){
   <div class="icard"><span class="k">참고하세요</span>주사인지 질정인지에 따라 피검사 수치가 다르게 나올 수 있어요</div>
   <div class="icard g">내 수치가 어떤 의미인지는 담당 의사에게 확인해 보세요</div>
   <div class="fx-bottom" style="padding-top:40px"><button class="zb p" onclick="FX.saveQ2(this)">질문으로 저장</button><button class="zb t" onclick="FX.back('result-docs')">닫기</button></div>
-  <div style="height:80px"></div>`);
+  `);
 }
 FX.saveQ2 = b => saveQ("프로게스테론 28 ng/mL이면 지금 약을 그대로 써도 되나요?", b);
 function rLock(d){
@@ -168,7 +168,7 @@ function rLock(d){
   <div class="fx-bottom" style="padding-top:32px"><p class="fx-cap" style="text-align:center;margin-bottom:12px">알림을 신청한 분이 많은 결과지부터 열어요</p>
     <button class="zb ${on?"s":"p"}" onclick="FX.notify('${d.id}')">${on ? "알림 신청했어요 · 취소하기" : "열리면 알림 받기"}</button>
     <button class="zb t" onclick="FX.toast('원본 사진을 보관해 두었어요');FX.back('result-docs')">원본 사진만 보관하기</button></div>
-  <div style="height:80px"></div>`);
+  `);
 }
 FX.notify = id => { const s = FX.S(); s.notify[id] = !s.notify[id]; FX.save(); FX.toast(s.notify[id] ? "풀이가 열리면 알려 드릴게요" : "알림 신청을 취소했어요"); route(); };
 function rd(id){
@@ -194,7 +194,7 @@ function talk(){
   <div style="padding:0 20px">${all.map(x => { const tag = x.i != null ? `button class="ztalk" onclick="FX.openRecap(${x.i})"` : `div class="ztalk"`; /* 예시 상담은 더 볼 내용이 없어 누르지 않게(사용자 요청 2026-12-06), 내 녹음만 정리 화면으로 */ return `<${tag}><span class="t1"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></span><p>${esc(x.s)}</p><span class="zchips">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</span></${tag.split(" ")[0]}>`; }).join("")}</div>
   <div class="fx-gap" style="margin-top:16px"></div>
   <section class="fx-sec"><button class="linkrow" onclick="go('memo')"><span class="tx"><b style="font-size:17px;line-height:24px;letter-spacing:-0.005em">다음 진료 때 물어볼 것 ${open}개</b><span>여정 탭에서 적어 둔 질문이에요</span></span>${I.chev}</button></section>
-  <div style="height:80px"></div>`);
+  `);
 }
 FX.talkSheet = k => { const x = TALKS[k]; const d = FX.sheet(`<h2>${esc(x.t)}</h2><p class="s-sub">${esc(x.d)}</p><ul class="dot">${x.s.split(/(?<=[.요])\s+/).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
   <div class="zchips" style="margin-top:16px">${x.tags.map(t => `<span class="bdg">${esc(t)}</span>`).join("")}</div><button class="zb t" style="margin-top:12px">닫기</button>`, x.t); d.querySelector(".zb").onclick = () => d.remove(); };
