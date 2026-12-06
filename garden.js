@@ -126,7 +126,7 @@ function scene(cv,o){
   const P=(x,y)=>[x*DW-CX,y*K-CY];
   function near(){let best=null,bd=1;for(const t of o.targets()){const d=dist(me,t);if(d<(t.r||.05)&&d<bd){bd=d;best=t}}return best}
   /* 물 주기·심기 동작: 그 자리로 걸어가 2.4초 동안 몸짓을 보여 준 뒤 fn 실행 */
-  let ACT=null;
+  let ACT=null,nbHide=0;
   let tapKey=null,askedKey=null,moved=false,talkOpen=false,mf=0,lastClk=0,goTalk=null,npc=null;
   function closeTalk(){if(!o.talk)return;talkOpen=false;npc=null;o.talk.hidden=true;o.root&&o.root.classList.remove("talking")}
   function openTalk(t){const T=o.talk;if(!T)return;talkOpen=true;me.target=null;
@@ -208,12 +208,13 @@ function scene(cv,o){
         if(walkable(nx,ny)&&!bump(p.x,p.y,nx,ny,p.id)){p.x=nx;p.y=ny;p.moving=true;if(Math.abs(ux)>.2)p.face=ux>0?1:0;ok=true;break}}
       if(!ok){p.moving=false;p.wait=.4+Math.random()*.6;if(Math.random()<.5)p.t=null}})}
   function people(){const list=[];
-    (o.visitors?o.visitors():[]).forEach(v=>{const w=o.wander&&WAN.get(v.id);const x=w?w.x:v.x,y=w?w.y:v.y;list.push({x,y,look:v.look,dir:npc==="v"+v.id?(me.x<x?1:2):(w?w.dir:(v.dir||0)),walk:w&&w.moving,name:v.name,v})});
+    /* 꽃 심기 · 물 주기 하는 동안(과 끝나고 잠깐)은 이웃을 숨김(사용자 요청 2026-12-06) */
+    (ACT||performance.now()<nbHide?[]:o.visitors?o.visitors():[]).forEach(v=>{const w=o.wander&&WAN.get(v.id);const x=w?w.x:v.x,y=w?w.y:v.y;list.push({x,y,look:v.look,dir:npc==="v"+v.id?(me.x<x?1:2):(w?w.dir:(v.dir||0)),walk:w&&w.moving,name:v.name,v})});
     if(o.host)list.push({x:HOST.x,y:HOST.y,look:o.host.look,dir:npc==="host"?(me.x<HOST.x?1:2):me.x<HOST.x-.05?1:me.x>HOST.x+.05?2:0,name:o.host.name,host:1});
     (o.npcs?o.npcs():[]).forEach(n=>list.push({x:n.x,y:n.y,look:n.look,dir:npc==="n"+n.id?(me.x<n.x?1:2):0,name:n.name,npc:n}));
     list.push({x:me.x,y:me.y,look:o.look(),dir:me.dir,me:1});return list}
   function frame(now){if(!alive)return;raf=requestAnimationFrame(frame);if(!IMG.bg)return;const Y=o.yard?o.yard():null;NOWATER=!!(Y&&Y.water===0);const BG=greenify((Y&&yardImg(Y))||IMG.bg);const dt=Math.min(.05,(now-(last||now))/1000);last=now;setObst(Y);step(dt);if(Y&&Y.dog)petStep(dt);
-    if(ACT){if(!ACT.t0&&!me.target){ACT.t0=now;if(ACT.dir!=null)me.dir=ACT.dir}else if(ACT.t0&&now-ACT.t0>2400){const f=ACT.fn;ACT=null;f&&f()}}
+    if(ACT){if(!ACT.t0&&!me.target){ACT.t0=now;if(ACT.dir!=null)me.dir=ACT.dir}else if(ACT.t0&&now-ACT.t0>2400){const f=ACT.fn;ACT=null;nbHide=performance.now()+800;f&&f()}}
     cam();const iw=BG.naturalWidth,ih=BG.naturalHeight;c.drawImage(BG,CX/DW*iw,CY/K*ih,W/DW*iw,H/K*ih,0,0,W,H);c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
     
     const plots=o.plots();const wat=o.watered&&o.watered();
