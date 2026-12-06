@@ -230,6 +230,8 @@ function scene(cv,o){
     const wv=yval(Y,"wall"),spr=(im,x,yb,w)=>{if(!im)return;const [px,py]=P(x,yb),ww=w*DW,hh=ww*im.height/im.width;c.drawImage(im,px-ww/2,py-hh,ww,hh)};
     /* 다른 담장을 고르면 배경의 돌담 자리를 바로 위 풀밭 · 길 띠(같은 배경 그림)로 덮는다 */
     if(wv)for(let yy=.795;yy<.951;yy+=.061){const [x0,y0]=P(0,yy);c.drawImage(BG,0,.734*ih,iw,.061*ih,x0,y0,DW,.061*K+1)}
+    /* 다른 나무를 고르면 배경에 그려진 양옆 사과나무를 같은 배경의 잔디 띠(나무 바로 아래) · 하늘 띠(맨 위)로 먼저 덮는다 — 성긴 나무(소나무) 틈으로 비치지 않게(사용자 지적) */
+    {const tv=yval(Y,"yt");if(tv)for(const sx of [0,.78]){for(let yy=.07;yy<.445;yy+=.07){const [x0,y0]=P(sx,yy);c.drawImage(BG,sx*iw,.45*ih,.22*iw,.07*ih,x0,y0,.22*DW+1,.07*K+1)}const [x0,y0]=P(sx,.03);c.drawImage(BG,sx*iw,0,.22*iw,.03*ih,x0,y0,.22*DW+1,.045*K+1)}}
     c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=.2;c.fillStyle="#03B26C";c.fillRect(0,0,W,H);c.restore();
     
     const plots=o.plots();const wat=o.watered&&o.watered();
