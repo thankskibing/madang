@@ -93,8 +93,9 @@ const ASP=1536/2720,WY0=.33,WY1=.785;  // 걸을 수 있는 세로 범위: 집 �
 /* 꽃 자리(사용자 요청 2026-12-06): 길로 나뉜 잔디 네 칸에 똑같이 4줄 × 4칸(분수 쪽 모서리 한 칸 뺀 15칸).
    길이 만나는 가운데 쪽에서 시작해 바깥으로 놓고, 멀수록(위로 갈수록) 작고 촘촘하게(PSC). 좌우·위아래는 거울 대칭 */
 const PSC=y=>1+(y-.6)*.8;
-const PLOTS=(()=>{const out=[];for(const [y0,dir] of [[.478,-1],[.652,1]]){let y=y0;for(let r=0;r<4;r++){const sc=PSC(y);
-  for(let c=0;c<4;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */const x=.43-(.06+c*.04)*sc;/* 꽃 사이가 거의 안 보이게(사용자 요청 2026-12-06): 칸 간격 .062→.04, 줄 간격 .036→.024 */out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.024*sc}}return out})();
+const PLOTS=(()=>{const out=[];/* 5줄 × 5칸(사용자 요청 2026-12-06). 예전 4×4 칸을 먼저 넣고 늘어난 칸은 뒤에 붙여, 이미 심은 꽃 자리(번호)가 그대로 */
+  for(const old of [1,0])for(const [y0,dir] of [[.478,-1],[.652,1]]){let y=y0;for(let r=0;r<5;r++){const sc=PSC(y);
+  for(let c=0;c<5;c++){if(!r&&!c)continue;/* 분수에 가장 가까운 한 칸은 비움 */if((r<4&&c<4)!==!!old)continue;const x=.43-(.06+c*.04)*sc;/* 꽃 사이가 거의 안 보이게: 칸 간격 .04, 줄 간격 .024 */out.push({x:+x.toFixed(4),y:+y.toFixed(4)},{x:+(1-x).toFixed(4),y:+y.toFixed(4)})}y+=dir*.024*sc}}return out})();
 const DOOR={x:.5,y:.33},MAIL={x:.62,y:.335},HOST={x:.38,y:.345},START={x:.5,y:.7};
 const DECO={bird:{x:.80,y:.66,col:1,h:.085,name:"새집"},tea:{x:.30,y:.80,col:2,h:.06,name:"찻상 그루터기"}};
 const VSLOT=[[.3,.57],[.7,.57],[.12,.57],[.88,.57],[.47,.7],[.53,.76]];
@@ -221,7 +222,7 @@ function scene(cv,o){
     /* 풀밭(꽃 자리) 위를 지날 때 고리는 그리지 않는다(사용자 요청). 심을 자리 고를 때만 초록 고리 */
     const items=[];
     /* 심을 때·물 줄 때·그 뒤에도 내 캐릭터 가까이 있는 꽃은 캐릭터보다 앞에 그린다(사용자 요청) */
-    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y,me.y+.001):p.y,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.02*ps/* 칸 간격(.04, .024)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
+    PLOTS.forEach((p,i)=>{const f=plots[i];if(f)items.push({y:Math.hypot((me.x-p.x)*ASP,me.y-p.y)<.09?Math.max(p.y+.012,me.y+.001):p.y+.012/* 꽃 그림 밑동(p.y+.008)보다 아래를 기준으로: 앞에 있는 꽃은 무조건 캐릭터보다 앞에 */,d:()=>drawFlower(p,f,i,now)});else if(PLANTK){const [px,py]=P(p.x,p.y),ps=PSC(p.y),w=DW*.034*ps,h=K*.02*ps/* 칸 간격(.04, .024)보다 작게: 빈자리 박스끼리 안 겹치게 */;c.save();c.fillStyle="rgba(255,255,255,.45)";c.beginPath();c.roundRect(px-w/2,py-h/2+K*.004,w,h,3*dpr);c.fill();c.restore()}});
     people().forEach(pp=>items.push({y:pp.y,d:()=>{const [x,y]=P(pp.x,pp.y);const moving=pp.me?me.moving:!!pp.walk;
       /* 걸음: 한 걸음마다 살짝 튀었다 내려앉음(발이 땅에 닿을 때 그림자가 가장 진함), 서 있을 땐 숨쉬듯 아주 작게 */
       const ph=moving?Math.abs(Math.sin(now/130)):0,lift=ph*3*dpr,breathe=moving?0:Math.sin(now/700+pp.x*40)*.006;
