@@ -3322,7 +3322,7 @@ const GAMES=window.__GAMES=[
   how:["꽃 화단 한 줄이 좌우로 움직여요.","아래 화단 위에 왔을 때 눌러서 내려놓아요.","벗어난 부분은 잘려 나가요. 화단이 다 잘려 없어지면 끝나요."]},
  {id:"simon",title:"꽃 순서 기억하기",sub:"히아신스와 꽃들이 반짝인 순서를 기억했다가 따라 눌러요",h:200,art:["hy_b"],time:"약 1분",unit:"개",pass:4,best:"max",grade:[0,3,6,9],
   how:["네 송이 꽃이 하나씩 반짝여요.","반짝인 순서대로 똑같이 눌러요.","맞출 때마다 하나씩 늘어나요. 7개까지 가면 끝이에요."]},
- {id:"drop",title:"씨앗 떨어뜨리기",sub:"씨앗을 떨어뜨려 합치면서 소나무까지 키워요",h:30,art:["pine2"],time:"60초",unit:"점",pass:200,best:"max",grade:[0,300,900,2000],
+ {id:"drop",title:"씨앗 떨어뜨리기",sub:"꽃송이를 떨어뜨려 합치면서 작약까지 키워요",h:30,art:["pine2"],time:"60초",unit:"점",pass:200,best:"max",grade:[0,300,900,2000],
   how:["마당 위 원하는 곳을 누르면 씨앗이 그 자리로 떨어져요.","같은 식물끼리 닿으면 합쳐져서 한 단계 더 큰 식물이 돼요.","60초가 지나거나 식물이 분홍 점선 위로 넘치면 끝나요."]},
  {id:"match",title:"짝꿍 카드 맞추기",sub:"꽃 카드의 짝을 찾아요. 혼자서도, 짝꿍과 번갈아서도 돼요",h:200,art:["tree"],time:"약 1분",unit:"점",pass:600,best:"min",badge:"둘이 해도 좋아요",grade:[0,560,660,740],
   how:["카드를 두 장씩 뒤집어요.","같은 식물이 나오면 짝이 맞아 그대로 열려 있어요.","6쌍을 모두 찾으면 끝나요. 적게 뒤집을수록 점수가 높아요."]},
@@ -3531,11 +3531,12 @@ function match(mode){
 /* ---------- 7. drop (수박게임 방식) ---------- */
 const DR=[0,24,30,37,45,54,64,75,87,100,112];
 const DHUE=[0,30,150,175,345,48,355,330,100,140,160];
-const LVD=[null,["daisy","데이지"],["pansy","팬지"],["cornflower","수레국화"],["poppy","양귀비"],["tulip","튤립"],["anemone","아네모네"],["iris","붓꽃"],["lily","백합"],["hydrangea","수국"],["lotus","연꽃"]];
+/* 떨어지는 공은 줄기 없는 꽃송이(사용자 요청) — Higgsfield 놀이 시트 조각 */
+const LVD=[null,["gp:p4_10","분홍 꽃"],["gp:p4_11","노랑 꽃"],["gp:p4_12","파랑 꽃"],["gp:p4_13","민트 꽃"],["gp:p5_2","데이지"],["gp:p5_6","팬지"],["gp:p5_3","수선화"],["gp:p5_5","카네이션"],["gp:p5_4","수국"],["gp:p5_1","작약"]];
 function drop(){
   const g=G("drop");let W=360,H=540;const TOP=96;let bodies=[],next=1+Math.floor(Math.random()*3),x=0,score=0,maxL=1,raf,ready=true,overT=0,over=false,id=0,warn=false;
   app.innerHTML=`${nav(g.title)}<section class="game">
-    <div class="mtop"><div><p class="cap">점수</p><p class="h2" id="ds">0</p></div><div><p class="cap">가장 큰 식물</p><p class="h3" id="dm">씨앗</p></div><div><p class="cap">남은 시간</p><p class="h3" id="dt2">60초</p></div><div class="nextb"><p class="cap">다음</p><div id="dn" class="dball dnext"></div></div></div>
+    <div class="mtop"><div><p class="cap">점수</p><p class="h2" id="ds">0</p></div><div><p class="cap">가장 큰 꽃</p><p class="h3" id="dm">분홍 꽃</p></div><div><p class="cap">남은 시간</p><p class="h3" id="dt2">60초</p></div><div class="nextb"><p class="cap">다음</p><div id="dn" class="dball dnext"></div></div></div>
     <div class="dyard" id="dy"><div class="dbox" id="db"><div class="dline" id="dl"></div><div class="dguide" id="dgl"></div><div class="dball dghost" id="dg"></div></div></div>
     <p class="cap center-t" style="margin-top:12px">마당 위 원하는 곳을 누르면 씨앗이 떨어져요.</p>
   </section>`;
@@ -3601,7 +3602,7 @@ function bugs(){
   const g=G("bugs");let score=0,left=20,cur=[],tm,ti,over=false;
   app.innerHTML=`${nav(g.title)}<section class="game">
     <div class="mtop"><div><p class="cap">쫓아낸 벌레</p><p class="h2" id="bs">0</p></div><div style="text-align:right"><p class="cap">남은 시간</p><p class="h2" id="bt">20초</p></div></div>
-    <div class="holes" id="ho">${Array.from({length:9},(_,i)=>`<button class="hole" data-i="${i}" aria-label="매화나무 화분 ${i+1}"><span class="hpot">${art(["plumtree"],330)}</span><span class="hbug" id="hb${i}"></span></button>`).join("")}</div>
+    <div class="holes" id="ho">${Array.from({length:9},(_,i)=>`<button class="hole" data-i="${i}" aria-label="매화나무 화분 ${i+1}"><span class="hpot">${art(["gp:p2_9"])}</span><span class="hbug" id="hb${i}"></span></button>`).join("")}</div>
     <p class="cap center-t" style="margin-top:12px">화분에 올라온 벌레를 톡 눌러 쫓아내요. 노랑 나비는 친구라 그냥 두어요.</p></section>`;
   const holes=[...document.querySelectorAll(".hole")];
   const pop=()=>{if(over)return;const free=holes.map((h,i)=>i).filter(i=>!cur.includes(i));if(!free.length)return;const i=pick(free),fly=Math.random()<0.18;cur.push(i);
@@ -4260,7 +4261,7 @@ svg.si{display:block!important;fill:currentColor}
 <script src="garden.js?v=1796566950"></script>
 <script src="journey.js?v=1796510020"></script>
 <link rel="stylesheet" href="flow.css?v=7">
-<link rel="stylesheet" href="ds.css?v=168">
+<link rel="stylesheet" href="ds.css?v=172">
 <script src="flow-core.js?v=2"></script>
 <script src="flow-journey.js?v=12"></script>
 <script src="flow-report.js?v=15"></script>

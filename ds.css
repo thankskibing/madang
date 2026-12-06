@@ -622,3 +622,13 @@ html body .game .sbtn.lit{background:color-mix(in srgb,var(--c) 60%,#fff)!import
 html body .game .simon.watch .sbtn:not(.lit){opacity:.4}
 /* 놀이 판 배경: 하늘·잔디 줄무늬 대신 한 가지 부드러운 색 */
 html body .game .cbox,html body .game .kbox,html body .game .fbox,html body .game .holes,html body .game .dyard{background:linear-gradient(180deg,#F4FBF7,#E6F5EC)!important;box-shadow:none!important}
+/* 씨앗 떨어뜨리기: 코드로 그린 하늘·울타리 대신 바깥 판과 같은 부드러운 색 */
+html body .game .dbox{background:transparent!important}
+html body .game .dbin .art3d{width:100%;height:100%;object-fit:contain}
+/* 짝꿍 카드: 꽃 둘레 여백 */
+html body .game .mfront{padding:18% 16%;box-sizing:border-box}
+html body .game .mfront .art3d{width:100%;height:100%;object-fit:contain}
+html body .game .mfront{background:#F4FBF7!important;box-shadow:inset 0 0 0 1px #E3F1E8}
+/* 벌레 쫓기: 화분 그림(Higgsfield 시트), 벌레는 화분 위로 올라온다 */
+html body .game .hole .hpot{top:30%!important;left:8%!important;right:8%!important;bottom:0!important}
+html body .game .holes .hbug{top:-8%!important;left:14%!important;width:72%!important;height:62%!important;z-index:2}
