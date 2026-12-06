@@ -600,3 +600,4 @@ html body .fx-sec:not(.fx-title+.fx-sec),html body .sec-h{padding-top:20px!impor
 html body .fx-hd:has(>.fx-sub){justify-content:flex-start!important;align-items:baseline!important;column-gap:4px!important}/* 단계 제목 바로 옆에 부제 */
 html body .fx-hd>div>.fx-h+.fx-cap,html body .fx-h+.fx-desc{margin-top:4px!important}/* 섹션 설명은 서브타이틀 바로 아래 */
 html body .dchip.wx .dcic{margin-left:-2px!important}html body .dlv .dcic{margin-left:-4px!important}/* 칩 좌측 시각 간격 = 우측 간격(맑음 16, 여정 12) */
+html body #app>.pair-card+.mymenu{border-top:16px solid var(--grey100,#F2F4F6)!important;margin-left:-20px!important;margin-right:-20px!important;padding-left:20px!important;padding-right:20px!important}/* '이용' 타이틀을 지운 자리에 섹션 구분 띠 유지 */
