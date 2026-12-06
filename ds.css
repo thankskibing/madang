@@ -606,3 +606,6 @@ html body #app>.pair-card+.mymenu{padding-top:12px!important;padding-bottom:12px
 html body .stage-line b+span,html body .verdict .tx b+span{display:block!important;margin-top:4px!important;font-size:13px!important;line-height:18px!important;letter-spacing:-0.005em!important;color:#6B7684!important;font-weight:400!important}/* 마을 '이웃 5명'과 같은 설명 스타일 */
 html body .fx-hd:has(>div>.fx-cap)>.fx-sub{align-self:flex-start!important;line-height:24px!important;flex-shrink:0}/* 설명이 두 줄이어도 'N건'은 타이틀 줄에 */
 html body #app .fx-top+.fx-title,html body #app>.nav+.hero{padding-top:24px!important}html body #app>.hero+.card.my-prof,html body #app>.hero+.card.stat{margin-top:4px!important}html body #app>.hero+.card.my-prof{position:relative;top:-1px}/* 가장 큰 타이틀 위아래 24로 통일 */
+html body .ztl .box dt,html body .ztl .box dd{font-size:13px!important;line-height:18px!important;letter-spacing:-0.005em!important}/* 시술기록 항목: 가장 작은 글자 */
+html body #app .plan .flist li{font-size:13px!important;line-height:18px!important;letter-spacing:-0.005em!important}/* 이용 방식 혜택 목록: 가장 작은 글자 */
+html body .ztalk>p{font-size:13px!important;line-height:18px!important;letter-spacing:-0.005em!important}/* 상담 요약: 가장 작은 글자 */
